@@ -7,6 +7,8 @@ internal sealed record LiteSetupStatusDisplay(string Millennium, string Installe
 {
     public static string SummaryFor(LiteSetupStatus status)
     {
+        if (status.Connection.State == "millennium_paused") return "Millennium 已暂停，Steam 启动时不加载插件。";
+        if (status.Connection.State == "millennium_incomplete") return "Millennium 启动文件不完整，请检查安装。";
         if (status.Connection.State == "legacy_bridge") return "发现旧显示桥，等待迁移。";
         if (!status.MillenniumInstalled) return "尚未安装 Millennium。";
         if (!status.PluginInstalled) return "Millennium 已安装，lite 待安装。";
@@ -21,6 +23,9 @@ internal sealed record LiteSetupStatusDisplay(string Millennium, string Installe
     public static LiteSetupStatusDisplay From(LiteSetupStatus status)
     {
         var connection = status.Connection;
+        if (connection.State is "millennium_paused" or "millennium_incomplete")
+            return new(connection.State == "millennium_paused" ? "已暂停" : "文件不完整",
+                status.PluginInstalled ? "已安装" : "未安装", "等待 Millennium", "未连接", connection.Message);
         var enabled = !status.PluginInstalled ? "待安装"
             : !status.MillenniumInstalled ? "等待 Millennium"
             : status.PluginEnabled switch { true => "已启用", false => "未启用", null => "尚未确认" };

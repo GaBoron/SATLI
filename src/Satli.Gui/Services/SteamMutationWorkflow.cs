@@ -17,7 +17,7 @@ public sealed record SteamMutationOutcome(
 
 public interface ISteamProcessController
 {
-    bool IsRunning();
+    bool IsRunning(string? executablePath = null);
     Task ForceCloseAsync();
     Task<SteamRestartTarget> CloseForRestartAsync();
     Task RestartAsync(SteamRestartTarget target);

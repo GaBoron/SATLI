@@ -44,6 +44,7 @@ public sealed class LiteClient
 
     public async Task<LiteConnection> InspectAsync(CancellationToken cancellationToken = default)
     {
+        if (MillenniumInstallation.StartupProblem(_steam) is { } issue) return issue;
         if (File.Exists(Path.Combine(_steam, "millennium", "plugins", "satli.star")))
             return new("legacy_bridge", "发现旧 SATLI 显示桥。可先选择已管理译文发送到 lite；移除旧桥后再启用 lite，原快照和备份会保留。", []);
         if (!MillenniumInstallation.IsInstalled(_steam))

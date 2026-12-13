@@ -38,14 +38,32 @@ public static class MillenniumInstallation
         }
     }
 
+    public static bool NeedsInstallation(string steamDirectory)
+    {
+        if (StartupProblem(steamDirectory) is { } issue) throw new PreflightException(issue.Message);
+        if (IsInstalled(steamDirectory)) return false;
+        MillenniumStartup.RequireCompatibleSteam(steamDirectory);
+        return true;
+    }
+
+    internal static LiteConnection? StartupProblem(string steam)
+    {
+        if (MillenniumStartup.IsPaused(steam))
+            return new("millennium_paused", "Millennium 已暂停。请手动启动 Steam，所有 Millennium 插件和主题暂不加载。", []);
+        if (File.Exists(Path.Combine(steam, "millennium.dll"))) return null;
+        if (MillenniumStartup.HasBootstrap(steam) != File.Exists(MillenniumStartup.CorePath(steam)))
+            return new("millennium_incomplete", "启动文件与 Millennium 核心不齐全。请检查安全软件隔离记录或使用 Millennium 官方安装器修复，SATLI 不会覆盖现有文件。", []);
+        return null;
+    }
+
     public static bool IsInstalled(string steamDirectory)
     {
         if (string.IsNullOrWhiteSpace(steamDirectory)) return false;
         try
         {
             var steam = Path.GetFullPath(steamDirectory);
-            return File.Exists(Path.Combine(steam, "millennium", "lib", "millennium.dll"))
-                || File.Exists(Path.Combine(steam, "millennium.dll"));
+            return !MillenniumStartup.IsPaused(steam) && (File.Exists(Path.Combine(steam, "millennium.dll"))
+                || (MillenniumStartup.HasBootstrap(steam) && File.Exists(MillenniumStartup.CorePath(steam))));
         }
         catch (Exception exception) when (exception is ArgumentException or NotSupportedException or PathTooLongException)
         {

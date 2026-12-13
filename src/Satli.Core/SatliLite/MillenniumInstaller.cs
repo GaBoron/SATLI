@@ -9,7 +9,8 @@ public static class MillenniumInstaller
 {
     private static readonly SemaphoreSlim InstallGate = new(1, 1);
 
-    public static async Task<bool> EnsureInstalledAsync(string steamDirectory, HttpClient client,
+    public static async Task<(bool HostInstalled, LitePluginInstallResult Plugin)> InstallWithLiteAsync(
+        string steamDirectory, HttpClient client,
         string? cacheDirectory = null, CancellationToken cancellationToken = default, Func<bool>? steamRunning = null,
         Action<string>? onProgress = null)
     {
@@ -17,20 +18,30 @@ public static class MillenniumInstaller
         await InstallGate.WaitAsync(cancellationToken).ConfigureAwait(false);
         try
         {
-            if (MillenniumInstallation.IsInstalled(steamDirectory)) return false;
+            var installHost = MillenniumInstallation.NeedsInstallation(steamDirectory);
             RequireSteamStopped(steamRunning);
+            var plugin = await LitePluginInstaller.PrepareAsync(steamDirectory, client, cacheDirectory,
+                cancellationToken, onProgress).ConfigureAwait(false);
+            if (!installHost)
+            {
+                RequireSteamStopped(steamRunning);
+                if (MillenniumInstallation.NeedsInstallation(steamDirectory))
+                    throw new PreflightException("安装期间 Millennium 发生变化，请重新检查。");
+                return (false, LitePluginInstaller.Publish(steamDirectory, plugin, cancellationToken));
+            }
+
             var payload = await OfficialReleaseDownloader.DownloadAsync("SteamClientHomebrew/Millennium", tag =>
             {
-                if (!Version.TryParse(tag.TrimStart('v'), out var version) || version < new Version(3, 5, 0))
-                    throw new IntegrityException("SATLI-lite 需要 Millennium 3.5.0 或更高版本。");
+                // Older cached installers predate the Windows CDP shutdown fix (Millennium #986).
+                if (!Version.TryParse(tag.TrimStart('v'), out var version) || version < new Version(3, 7, 0))
+                    throw new IntegrityException("为避免旧版启动兼容性问题，新安装需要 Millennium 3.7.0 或更高版本。");
                 return $"millennium-{tag}-windows-x86_64.zip";
             }, client, cacheDirectory, cancellationToken, onProgress, ComponentReleaseFallbacks.Millennium).ConfigureAwait(false);
-            // Steam may have started, or another installer may have completed, during the download.
-            if (MillenniumInstallation.IsInstalled(steamDirectory)) return false;
+            if (!MillenniumInstallation.NeedsInstallation(steamDirectory))
+                throw new PreflightException("下载期间检测到新的 Millennium 安装，请重新检查。");
             RequireSteamStopped(steamRunning);
-            onProgress?.Invoke("正在安装已校验的 Millennium 组件。");
-            InstallArchive(payload, steamDirectory, cancellationToken, steamRunning);
-            return true;
+            onProgress?.Invoke("正在安装已校验的组件，最后写入 Millennium 启动文件。");
+            return (true, InstallArchive(payload, plugin, steamDirectory, cancellationToken, steamRunning));
         }
         finally { InstallGate.Release(); }
     }
@@ -41,7 +52,8 @@ public static class MillenniumInstaller
             throw new PreflightException("检测到 Steam 仍在运行，未写入 Millennium 组件。");
     }
 
-    private static void InstallArchive(byte[] payload, string steam, CancellationToken cancellationToken, Func<bool>? steamRunning)
+    private static LitePluginInstallResult InstallArchive(byte[] payload, byte[]? plugin, string steam,
+        CancellationToken cancellationToken, Func<bool>? steamRunning)
     {
         using var archive = new ZipArchive(new MemoryStream(payload), ZipArchiveMode.Read);
         if (archive.Entries.Count is < 1 or > 512) throw new IntegrityException("Millennium 安装包文件数量无效。");
@@ -91,8 +103,9 @@ public static class MillenniumInstaller
                 if (target.Length != file.Entry.Length) throw new IntegrityException("Millennium 文件解压不完整。");
                 target.Flush(true);
             }
-            // Publish the detection marker last, so a failed installation never appears complete.
-            foreach (var file in files.OrderBy(file => file.Relative == "millennium/lib/millennium.dll"))
+            // Steam loads wsock32.dll on startup. Keep it out of reach until all dependencies and lite are ready.
+            var bootstrap = files.Single(file => file.Relative == "wsock32.dll");
+            foreach (var file in files.Where(file => file.Relative != "wsock32.dll"))
             {
                 cancellationToken.ThrowIfCancellationRequested();
                 RequireSteamStopped(steamRunning);
@@ -101,6 +114,20 @@ public static class MillenniumInstaller
                 File.Move(Path.Combine(staging, file.Relative), file.Destination);
                 committed.Add(file.Destination);
             }
+            RequireSteamStopped(steamRunning);
+            var result = LitePluginInstaller.Publish(steam, plugin, cancellationToken);
+            if (!result.AlreadyInstalled) committed.Add(result.PluginPath);
+            cancellationToken.ThrowIfCancellationRequested();
+            foreach (var file in files.Where(file => file.Relative != "wsock32.dll"))
+            {
+                FileOperations.EnsureNoReparsePoints(file.Destination);
+                if (!File.Exists(file.Destination) || new FileInfo(file.Destination).Length != file.Entry.Length)
+                    throw new IntegrityException("Millennium 组件丢失或不完整，未启用启动文件。请检查安全软件的隔离记录。");
+            }
+            FileOperations.EnsureNoReparsePoints(bootstrap.Destination);
+            RequireSteamStopped(steamRunning);
+            File.Move(Path.Combine(staging, bootstrap.Relative), bootstrap.Destination);
+            return result;
         }
         catch
         {

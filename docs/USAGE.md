@@ -26,7 +26,7 @@ Steam 可能在更新后重建 BIN 缓存，因此更推荐使用 lite 显示译
 
 可以在“设置 → Steam 译文显示 → 安装 / 管理 SATLI-lite”检查或安装插件，也可在选择 JSON 安装时按提示操作。SATLI 会从官方 Release 下载并校验缺少的 [Millennium](https://github.com/SteamClientHomebrew/Millennium/releases/latest) 和 [lite](https://github.com/GaBoron/SATLI-lite/releases/latest)，无需另行下载安装器；本机已有组件时保留原安装，不重复下载或覆盖。
 
-确认安装后，SATLI 自动关闭 Steam、安装组件并重新启动；正常退出超时时会强制结束 Steam，无需再选择关闭方式。下载沿用 SATLI 的代理与 DNS 设置；GitHub 发布信息接口不可用时，改用已核实的官方固定版本。失败时可重试，已校验的安装包会保留供后续安装使用。
+自动安装 Millennium 需要 x64 版 Steam。请先保存游戏进度并退出游戏。确认安装后，SATLI 会关闭 Steam、安装组件并重新启动 Steam，正常退出超时时会强制结束 Steam。下载沿用 SATLI 的代理与 DNS 设置。GitHub 发布信息接口不可用时，改用已核实的官方固定版本。
 
 安装后，在 **Steam → Millennium → Plugins** 启用 SATLI lite，再回到 SATLI 点击“刷新状态”。连接成功后，刚才已确认的译文会自动继续安装；仍未连接时可完全重启 Steam 后刷新。已有译本需要覆盖时，仍会单独确认。
 
@@ -80,6 +80,14 @@ Microsoft Store 版通过商店更新；独立安装版可在“设置 → 软�
 “设置”支持系统代理、HTTP/SOCKS 代理、自定义 DNS、下载镜像、连接测试和离线模式，也可以调整翻译目录与文件下载源顺序。网络不可用时，本地扫描、编辑及已有缓存仍可使用。
 
 ## 常见问题
+
+**安装 lite 后 Steam 无法启动？**
+
+1. 完全退出 Steam。如果进程一直没有退出，可重启电脑，先不要打开 Steam。
+2. 在 SATLI 的“设置 → Steam 译文显示 → 安装 / 管理 SATLI-lite”中点击“Steam 无法启动？”，确认暂停 Millennium，再手动打开 Steam。暂停期间所有 Millennium 插件和主题都不会加载，设置和译文保留。
+3. 如果能打开 Steam，建议先保持暂停，检查 Steam 和 Millennium 的兼容性。需要重新启用时，完全退出 Steam，回到同一入口点击“恢复加载”。
+
+SATLI 仅支持暂停和恢复已核实的 Millennium 3.6.3 和 3.7.0 官方 Windows 启动文件。若文件无法识别或组件不完整，请使用 [Millennium 官方安装器](https://github.com/SteamClientHomebrew/Millennium) 检查，勿删除来源不明的同名文件。
 
 **独立安装版被安全软件拦截？** 优先使用 Microsoft Store 版；无法使用时，从官方 [Releases](https://github.com/GaBoron/SATLI/releases/latest) 下载，并使用 `Get-FileHash '.\SATLI-Setup-vX.Y.Z.exe' -Algorithm SHA256` 核对发布说明中的哈希。不要仅凭通用检测名称判断文件安全，也不建议关闭防护或将整个安装目录加入排除项；仍有告警可向安全软件厂商提交复核。
 

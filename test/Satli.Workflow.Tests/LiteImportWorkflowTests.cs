@@ -120,6 +120,7 @@ public sealed class LiteImportWorkflowTests
             var dll = Path.Combine(steam, "millennium", "lib", "millennium.dll");
             Directory.CreateDirectory(Path.GetDirectoryName(dll)!);
             File.WriteAllText(dll, "fixture");
+            File.WriteAllText(Path.Combine(steam, "wsock32.dll"), "fixture");
             var plugin = LitePluginInstaller.PluginPath(steam);
             Directory.CreateDirectory(Path.GetDirectoryName(plugin)!);
             File.WriteAllText(plugin, "fixture");

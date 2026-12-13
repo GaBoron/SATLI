@@ -18,10 +18,11 @@ public sealed class SteamProcessController : ISteamProcessController
 {
     private static readonly TimeSpan ExitTimeout = TimeSpan.FromSeconds(20);
 
-    public bool IsRunning()
+    public bool IsRunning(string? executablePath = null)
     {
         using var processes = new ProcessCollection(Process.GetProcessesByName("steam"));
-        return processes.Any(process => !SafeHasExited(process));
+        return processes.Any(process => !SafeHasExited(process) && (executablePath is null
+            || string.Equals(ExecutablePath(process), executablePath, StringComparison.OrdinalIgnoreCase)));
     }
 
     public async Task ForceCloseAsync()
@@ -90,7 +91,7 @@ public sealed class SteamProcessController : ISteamProcessController
         }
     }
 
-    public Task RestartAsync(SteamRestartTarget target)
+    public async Task RestartAsync(SteamRestartTarget target)
     {
         Process? process;
         if (!string.IsNullOrWhiteSpace(target.ExecutablePath)
@@ -99,10 +100,15 @@ public sealed class SteamProcessController : ISteamProcessController
             process = Process.Start(new ProcessStartInfo
             {
                 FileName = target.ExecutablePath,
+                WorkingDirectory = Path.GetDirectoryName(target.ExecutablePath)!,
                 Arguments = target.ShowWindow ? "" : "-silent",
                 UseShellExecute = true,
                 WindowStyle = target.ShowWindow ? ProcessWindowStyle.Normal : ProcessWindowStyle.Minimized,
             });
+        }
+        else if (target.ShowWindow)
+        {
+            throw new SteamProcessOperationException("未找到所选目录中的 steam.exe。");
         }
         else
         {
@@ -117,7 +123,8 @@ public sealed class SteamProcessController : ISteamProcessController
             throw new InvalidOperationException("Windows 未能启动 Steam 进程。");
         }
         process.Dispose();
-        return Task.CompletedTask;
+        // Allow the bootstrap to hand off to a replacement process before checking the selected installation.
+        if (target.ShowWindow) await Task.Delay(TimeSpan.FromSeconds(6));
     }
 
     private async Task WaitForExitAsync(string action)
@@ -144,20 +151,7 @@ public sealed class SteamProcessController : ISteamProcessController
         {
             foreach (var process in processes)
             {
-                try
-                {
-                    var path = process.MainModule?.FileName;
-                    if (!string.IsNullOrWhiteSpace(path))
-                    {
-                        return Path.GetFullPath(path);
-                    }
-                }
-                catch (Exception exception) when (
-                    exception is InvalidOperationException
-                        or System.ComponentModel.Win32Exception
-                        or NotSupportedException)
-                {
-                }
+                if (ExecutablePath(process) is { } path) return path;
             }
         }
 
@@ -166,6 +160,20 @@ public sealed class SteamProcessController : ISteamProcessController
         return string.IsNullOrWhiteSpace(configured)
             ? null
             : Path.GetFullPath(configured.Replace('/', Path.DirectorySeparatorChar));
+    }
+
+    private static string? ExecutablePath(Process process)
+    {
+        try
+        {
+            var path = process.MainModule?.FileName;
+            return string.IsNullOrWhiteSpace(path) ? null : Path.GetFullPath(path);
+        }
+        catch (Exception exception) when (exception is InvalidOperationException
+            or System.ComponentModel.Win32Exception or NotSupportedException)
+        {
+            return null;
+        }
     }
 
     private static bool SafeHasExited(Process process)

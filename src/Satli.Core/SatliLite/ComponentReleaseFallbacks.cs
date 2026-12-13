@@ -5,9 +5,9 @@ internal static class ComponentReleaseFallbacks
 {
     // Published asset metadata from the official release endpoints. Keep each tuple together when updating.
     public static readonly OfficialReleaseAsset Millennium = new(
-        "v3.6.3", "millennium-v3.6.3-windows-x86_64.zip", 4059400,
-        "d0363f4aa5bfa44aecf4643fe5af8fc35055d126a940fb46ef9158a4c261463d",
-        "https://github.com/SteamClientHomebrew/Millennium/releases/download/v3.6.3/millennium-v3.6.3-windows-x86_64.zip");
+        "v3.7.0", "millennium-v3.7.0-windows-x86_64.zip", 4765800,
+        "d85efc841fa92780823cc9c58d2041667d440e86a61857a231f9af329c04c31c",
+        "https://github.com/SteamClientHomebrew/Millennium/releases/download/v3.7.0/millennium-v3.7.0-windows-x86_64.zip");
 
     public static readonly OfficialReleaseAsset Lite = new(
         "v0.3.0", "satli-lite.star", 103491,

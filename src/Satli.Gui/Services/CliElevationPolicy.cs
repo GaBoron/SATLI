@@ -12,7 +12,7 @@ public static class CliElevationPolicy
         return arguments[0] switch
         {
             "install" or "restore" or "local-import" or "lite-install" => true,
-            "lite" when arguments.Count > 1 && arguments[1] == "retire-legacy" => true,
+            "lite" when arguments.Count > 1 && arguments[1] is "retire-legacy" or "pause-millennium" or "resume-millennium" => true,
             "schema" => RequiresSchemaElevation(arguments),
             _ => false,
         };

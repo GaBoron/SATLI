@@ -17,6 +17,18 @@ internal sealed partial class CommandDispatcher
         var ids = args.Positionals(2, "--data-dir", "--steam-dir", "--source", "--variant", "--language", "--replace-revision");
         var steam = SteamLocator.FindSteamDirectory(args.SteamDirectory);
         var client = new LiteClient(steam, args.DataDirectory);
+        if (raw[1] is "pause-millennium" or "resume-millennium")
+        {
+            if (ids.Count != 0) throw new UsageException("更改 Millennium 启动状态不接受 APP_ID");
+            RequireYes(args);
+            var pause = raw[1] == "pause-millennium";
+            MillenniumStartup.SetPaused(steam, pause);
+            var message = pause ? "已暂停 Millennium。请手动启动 Steam，所有插件和主题暂不加载。"
+                : "已恢复 Millennium 启动文件。请手动启动 Steam。";
+            _events.Emit(operation, "completed", new JsonObject { ["message"] = message, ["exit_code"] = 0 });
+            if (!_events.JsonLines) await _output.WriteLineAsync(message);
+            return 0;
+        }
         if (raw[1] == "retire-legacy")
         {
             if (ids.Count != 0) throw new UsageException("lite retire-legacy 不接受 APP_ID");
@@ -147,13 +159,12 @@ internal sealed partial class CommandDispatcher
         using var http = NetworkClient();
         _events.Emit("lite-install", "item-started", new JsonObject { ["message"] = "正在检查 Millennium 和 SATLI-lite，缺少时下载并校验官方组件" });
         void Progress(string message) => _events.Emit("lite-install", "item-progress", new JsonObject { ["message"] = message });
-        var hostInstalled = await MillenniumInstaller.EnsureInstalledAsync(steam, http, args.DataDirectory, onProgress: Progress);
+        var (hostInstalled, result) = await MillenniumInstaller.InstallWithLiteAsync(steam, http, args.DataDirectory, onProgress: Progress);
         _events.Emit("lite-install", "item-progress", new JsonObject
         {
             ["component"] = "millennium", ["installed"] = hostInstalled,
-            ["message"] = hostInstalled ? "Millennium 安装完成，正在准备 SATLI-lite。" : "已检测到 Millennium，保留现有安装。",
+            ["message"] = hostInstalled ? "Millennium 和 lite 已就绪，已写入启动文件。" : "已检测到 Millennium，保留现有安装。",
         });
-        var result = await LitePluginInstaller.InstallAsync(steam, http, cacheDirectory: args.DataDirectory, onProgress: Progress);
         var message = result.AlreadyInstalled
             ? "已发现 SATLI-lite，保留现有安装，不重复下载；后续更新由 lite 自身管理。请在 Steam → Millennium → Plugins 检查启用状态。"
             : "插件文件已校验并保存；请在 Steam → Millennium → Plugins 启用并重启 Steam。尚未应用译文。";

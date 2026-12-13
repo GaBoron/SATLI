@@ -26,30 +26,33 @@ public static class LitePluginInstaller
         return true;
     }
 
-    public static async Task<LitePluginInstallResult> InstallAsync(
-        string steamDirectory, HttpClient client, CancellationToken cancellationToken = default,
-        string? cacheDirectory = null, Action<string>? onProgress = null)
+    internal static async Task<byte[]?> PrepareAsync(string steamDirectory, HttpClient client,
+        string? cacheDirectory, CancellationToken cancellationToken, Action<string>? onProgress)
     {
-        steamDirectory = SteamLocator.ValidateSteamDirectory(steamDirectory);
-        if (!MillenniumInstallation.IsInstalled(steamDirectory))
-            throw new PreflightException("尚未安装 Millennium，请使用 SATLI 的安装 / 管理入口完成安装。");
         var destination = PluginPath(steamDirectory);
         FileOperations.EnsureNoReparsePoints(destination);
         if (Directory.Exists(destination)) throw new PreflightException("插件目标路径已被目录占用，请检查 Steam 路径。");
-        if (File.Exists(destination)) return new(destination, true); // lite owns its subsequent updates and private data.
+        if (File.Exists(destination)) return null; // lite owns its subsequent updates and private data.
         if (File.Exists(LegacyPluginPath(steamDirectory)))
             throw new PreflightException("发现旧 SATLI 显示桥。请退出 Steam 并确认移除旧桥后，再安装 lite。");
-        var bytes = await OfficialReleaseDownloader.DownloadAsync("GaBoron/SATLI-lite", _ => "satli-lite.star",
+        return await OfficialReleaseDownloader.DownloadAsync("GaBoron/SATLI-lite", _ => "satli-lite.star",
             client, cacheDirectory, cancellationToken, onProgress, ComponentReleaseFallbacks.Lite).ConfigureAwait(false);
+    }
+
+    internal static LitePluginInstallResult Publish(string steamDirectory, byte[]? bytes, CancellationToken cancellationToken)
+    {
+        var destination = PluginPath(steamDirectory);
         FileOperations.EnsureNoReparsePoints(destination);
+        if (File.Exists(destination)) return new(destination, true);
+        if (bytes is null) throw new PreflightException("安装期间 lite 文件发生变化，请重新检查。");
         Directory.CreateDirectory(Path.GetDirectoryName(destination)!);
         var temporary = destination + "." + Guid.NewGuid().ToString("N") + ".part";
         try
         {
             using (var output = new FileStream(temporary, FileMode.CreateNew, FileAccess.Write, FileShare.None,
-                65536, FileOptions.WriteThrough | FileOptions.Asynchronous))
+                65536, FileOptions.WriteThrough))
             {
-                await output.WriteAsync(bytes, cancellationToken).ConfigureAwait(false);
+                output.Write(bytes);
                 output.Flush(true);
             }
             cancellationToken.ThrowIfCancellationRequested();
