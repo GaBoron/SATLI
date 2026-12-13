@@ -4,19 +4,28 @@ on:
   workflow_dispatch:
     inputs:
       submit:
-        description: 构建后直接送审（取消勾选则只构建验证）
+        description: 已确认送审当前 main 对应的正式版（默认只构建）
         type: boolean
-        default: true
+        default: false
   pull_request:
     paths:
       - '.github/workflows/microsoft-store.yml'
       - 'scripts/build-store-msix.ps1'
-      - 'scripts/store-fixture.AppxManifest.xml'
+      - 'scripts/StoreResources.psm1'
+      - 'scripts/store*'
       - 'scripts/generate_app_icon.ps1'
+      - 'test/test_store*.py'
+      - 'LICENSE'
+      - 'THIRD_PARTY_NOTICES.md'
+      - 'README.md'
       - 'src/**'
 
 permissions:
   contents: read
+
+defaults:
+  run:
+    shell: pwsh
 
 jobs:
   verify:
@@ -30,12 +39,15 @@ jobs:
       - uses: actions/setup-dotnet@67a3573c9a986a3f9c594539f4ab511d57bb3ce9 # v4
         with:
           dotnet-version: '10.0.x'
-      - name: Verify Windows build and MSIX packaging with a CI-only identity
-        shell: powershell
+      - name: Test submission protections without Store access
+        run: |
+          python -m pip install pytest==9.2.0
+          python -m pytest test/test_store_submission.py
+      - name: Build and inspect MSIX with a test identity
         run: .\scripts\build-store-msix.ps1 -OutputDirectory (Join-Path $env:RUNNER_TEMP 'satli-store-ci') -Fixture
 
   store:
-    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && github.repository == 'GaBoron/SATLI'
     runs-on: windows-latest
     timeout-minutes: 40
     environment: microsoft-store
@@ -49,36 +61,44 @@ jobs:
       - uses: actions/setup-dotnet@67a3573c9a986a3f9c594539f4ab511d57bb3ce9 # v4
         with:
           dotnet-version: '10.0.x'
-      - name: Build unsigned Store MSIX from source
-        shell: powershell
+      - name: Build and inspect the Store MSIX
+        id: build
         env:
-          SATLI_STORE_MANIFEST: ${{ vars.SATLI_STORE_MANIFEST }}
+          SATLI_STORE_MANIFEST: ${{ secrets.SATLI_STORE_MANIFEST }}
+        run: .\scripts\build-store-msix.ps1 -OutputDirectory (Join-Path $env:RUNNER_TEMP 'satli-store')
+
+      - name: Require the matching stable release and standalone installer
+        if: inputs.submit
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.build.outputs.version }}
         run: |
-          .\scripts\build-store-msix.ps1 -OutputDirectory (Join-Path $env:RUNNER_TEMP 'satli-store')
+          $tag = "v$env:VERSION"
+          $repo = "repos/$env:GITHUB_REPOSITORY"
+          $ref = gh api "$repo/git/ref/tags/$tag" | ConvertFrom-Json
+          if ($LASTEXITCODE -ne 0) { throw 'Release tag not found.' }
+          $target = $ref.object
+          if ($target.type -eq 'tag') {
+            $annotated = gh api "$repo/git/tags/$($target.sha)" | ConvertFrom-Json
+            if ($LASTEXITCODE -ne 0) { throw 'Cannot resolve release tag.' }
+            $target = $annotated.object
+          }
+          if ($target.type -ne 'commit' -or $target.sha -ne $env:GITHUB_SHA) {
+            throw 'The selected commit does not match the release tag.'
+          }
+          $release = gh api "$repo/releases/tags/$tag" | ConvertFrom-Json
+          if ($LASTEXITCODE -ne 0 -or $release.tag_name -cne $tag -or $release.draft -or $release.prerelease -or
+              $release.assets.Count -ne 1 -or $release.assets[0].name -cne "SATLI-Setup-$tag.exe" -or
+              $release.assets[0].state -ne 'uploaded' -or $release.assets[0].size -le 0) {
+            throw 'Expected a stable GitHub release with only the matching installer.'
+          }
 
-      - name: Install Microsoft Store Developer CLI
+      - name: Submit the verified update without replacing existing drafts
         if: inputs.submit
-        uses: microsoft/microsoft-store-apppublisher@15abd1c50fcc164b19cb240fb04ef3c49bf715a2 # v1.1
-
-      - name: Submit SATLI to Microsoft Store
-        if: inputs.submit
-        shell: pwsh
         env:
+          SUBMIT: ${{ toJSON(inputs.submit) }}
+          PACKAGE: ${{ steps.build.outputs.package }}
           TENANT_ID: ${{ secrets.AZURE_AD_TENANT_ID }}
           CLIENT_ID: ${{ secrets.AZURE_AD_APPLICATION_CLIENT_ID }}
           CLIENT_SECRET: ${{ secrets.AZURE_AD_APPLICATION_SECRET }}
-          SELLER_ID: ${{ secrets.SELLER_ID }}
-        run: |
-          $ErrorActionPreference = 'Stop'
-          if (-not ($env:TENANT_ID -and $env:CLIENT_ID -and $env:CLIENT_SECRET -and $env:SELLER_ID)) {
-            throw 'Configure Microsoft Store credentials in the microsoft-store environment.'
-          }
-          $package = Join-Path $env:RUNNER_TEMP 'satli-store\SATLI.msix'
-          $hash = (Get-Content -Raw -LiteralPath "$package.sha256").Trim()
-          if ((Get-FileHash -LiteralPath $package -Algorithm SHA256).Hash -ine $hash) {
-            throw 'The packaged MSIX no longer matches the build checksum.'
-          }
-          msstore reconfigure --tenantId $env:TENANT_ID --sellerId $env:SELLER_ID --clientId $env:CLIENT_ID --clientSecret $env:CLIENT_SECRET
-          if ($LASTEXITCODE -ne 0) { throw 'Microsoft Store CLI configuration failed.' }
-          msstore publish $package --appId 9PB7V9S03K80
-          if ($LASTEXITCODE -ne 0) { throw 'Microsoft Store CLI submission failed.' }
+        run: python scripts/store_submission.py "$env:PACKAGE"

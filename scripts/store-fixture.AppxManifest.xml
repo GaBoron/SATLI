@@ -13,7 +13,7 @@
   <Dependencies>
     <TargetDeviceFamily Name="Windows.Desktop" MinVersion="10.0.19041.0" MaxVersionTested="10.0.26100.0" />
   </Dependencies>
-  <Resources><Resource Language="en-us" /></Resources>
+  <Resources><Resource Language="zh-CN" /></Resources>
   <Applications>
     <Application Id="App" Executable="SATLI.exe" EntryPoint="Windows.FullTrustApplication">
       <uap:VisualElements DisplayName="SATLI CI" Description="SATLI CI"
@@ -21,5 +21,8 @@
                          BackgroundColor="transparent" />
     </Application>
   </Applications>
-  <Capabilities><rescap:Capability Name="runFullTrust" /></Capabilities>
+  <Capabilities>
+    <rescap:Capability Name="runFullTrust" />
+    <Capability Name="internetClient" />
+  </Capabilities>
 </Package>
