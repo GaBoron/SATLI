@@ -1,17 +1,11 @@
-# Microsoft Store 手动发布
+# Microsoft Store 一键送审
 
-SATLI 的商店产品 ID 为 `9PB7V9S03K80`。此工作流只提交已有的 Store MSIX，不构建独立版 EXE，也不改商店文案或价格。仓库有意排除了本地 `store/` 及打包脚本，继续用原来的本地商店打包流程即可，无需把私有打包配置或包放进公开仓库。
+**Actions → 构建并送审 Microsoft Store → Run workflow**，选 `main` 后执行一次。默认从源码构建 x64 MSIX，再提交给微软认证。版本直接取 GUI 项目的 `<Version>`，例如 `4.0.1` 打成 `4.0.1.0`。无需自己打包或上传；普通提交、标签、GitHub Release 和 PR 不会送审。实际过审、上架时间以商店为准。
 
 ## 一次性配置
 
-1. 在 Partner Center 关联 Microsoft Entra 租户，在 Entra 注册专用应用，再在 Partner Center 的用户管理中添加该应用，并按微软的 [Actions 发布指南](https://learn.microsoft.com/en-us/windows/apps/publish/msstore-dev-cli/github-actions) 授予 Manager 角色。
-2. 在仓库 **Settings → Environments** 创建 `microsoft-store`，建议将部署分支限制为 `main`。加入以下环境 secrets：`AZURE_AD_TENANT_ID`、`AZURE_AD_APPLICATION_CLIENT_ID`、`AZURE_AD_APPLICATION_SECRET`、`SELLER_ID`。不要把值贴到聊天、Issue 或提交中。
+1. 在 GitHub 仓库 **Settings → Environments** 创建 `microsoft-store`，将部署分支限制为 `main`。
+2. 在这个环境添加变量 `SATLI_STORE_MANIFEST`，值为现有商店 x64 包的 **AppxManifest.xml** 全文。从原打包目录复制，或用 Windows SDK 的 `MakeAppx unpack` 从旧的 `.msix` 解包取出。如果手上是 `.msixupload`，先解开外层 ZIP 取内部 x64 MSIX。不要用独立版的 `app.manifest`。工作流保留原有包名、Publisher、应用 ID、权限和依赖，只替换版本，并用仓库图标生成常用商店包磁贴图片。若原清单引用未随源码提供的额外文件，需补齐后再发布。
+3. 在 Partner Center 关联 Microsoft Entra 租户并添加专用应用，按 [微软发布指南](https://learn.microsoft.com/en-us/windows/apps/publish/msstore-dev-cli/github-actions) 授权。给 `microsoft-store` 添加环境 Secrets：`AZURE_AD_TENANT_ID`、`AZURE_AD_APPLICATION_CLIENT_ID`、`AZURE_AD_APPLICATION_SECRET`、`SELLER_ID`。不要把凭据写入文件、聊天或提交。
 
-## 每次发布
-
-1. 在本地生成实际要送审的 `.msixupload` 或 `.msix`，取 SHA-256：`Get-FileHash -Algorithm SHA256 .\SATLI.msixupload`。
-2. 将包放在私有存储，在 `microsoft-store` 环境的 `STORE_PACKAGE_URL` secret 中填入短期、只读 HTTPS 下载链接。可使用私有对象存储的预签名链接。链接必须从 GitHub runner 可达，无需额外登录，跑完可撤销。
-3. 在 **Actions → Microsoft Store update → Run workflow** 选择 `main`，填 SHA-256、选正确的包类型，先保持 `submit` 不勾选。该次运行只验证文件哈希和容器，不登录、不联系 Microsoft Store。
-4. 准备送审时，确认没有需要保留的店铺草稿，再用同样的参数跑一次并勾选 `submit`。这会向微软提交认证，动作成功不代表已经上架。最终状态以合作伙伴中心为准。
-
-普通推送、新标签、GitHub Release 和 PR 均不会触发这个工作流。独立安装版发行流程不变。
+首次可取消勾选 `submit`，只构建真实商店包，不登录、不送审。正式执行前确认版本高于商店当前版本，而且没有需要保留的店铺草稿。商店包仅留在当次 runner，不作为公开制品上传。PR 的 Windows 检查使用独立测试包身份，不接触商店凭据或服务。独立安装版发行不受影响。
