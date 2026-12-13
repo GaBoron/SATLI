@@ -1,81 +1,60 @@
-name: Microsoft Store update
+name: 构建并送审 Microsoft Store
 
-# A source commit or GitHub Release must never trigger Store submission.
 on:
   workflow_dispatch:
     inputs:
-      sha256:
-        description: SHA-256 of the locally built Store package
-        required: true
-        type: string
-      package_type:
-        description: Package format
-        required: true
-        default: msixupload
-        type: choice
-        options:
-          - msixupload
-          - msix
       submit:
-        description: Send to Microsoft for certification (unchecked only validates the package)
-        default: false
+        description: 构建后直接送审（取消勾选则只构建验证）
         type: boolean
+        default: true
+  pull_request:
+    paths:
+      - '.github/workflows/microsoft-store.yml'
+      - 'scripts/build-store-msix.ps1'
+      - 'scripts/store-fixture.AppxManifest.xml'
+      - 'scripts/generate_app_icon.ps1'
+      - 'src/**'
 
-permissions: {}
-
-concurrency:
-  group: satli-microsoft-store
-  cancel-in-progress: false
+permissions:
+  contents: read
 
 jobs:
-  store:
-    if: github.ref == 'refs/heads/main'
+  verify:
+    if: github.event_name == 'pull_request'
     runs-on: windows-latest
     timeout-minutes: 25
-    environment: microsoft-store
     steps:
-      - name: Download and verify the Store package
-        shell: pwsh
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@67a3573c9a986a3f9c594539f4ab511d57bb3ce9 # v4
+        with:
+          dotnet-version: '10.0.x'
+      - name: Verify Windows build and MSIX packaging with a CI-only identity
+        shell: powershell
+        run: .\scripts\build-store-msix.ps1 -OutputDirectory (Join-Path $env:RUNNER_TEMP 'satli-store-ci') -Fixture
+
+  store:
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+    runs-on: windows-latest
+    timeout-minutes: 40
+    environment: microsoft-store
+    concurrency:
+      group: satli-microsoft-store
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@67a3573c9a986a3f9c594539f4ab511d57bb3ce9 # v4
+        with:
+          dotnet-version: '10.0.x'
+      - name: Build unsigned Store MSIX from source
+        shell: powershell
         env:
-          PACKAGE_URL: ${{ secrets.STORE_PACKAGE_URL }}
-          PACKAGE_TYPE: ${{ inputs.package_type }}
-          EXPECTED_HASH: ${{ inputs.sha256 }}
+          SATLI_STORE_MANIFEST: ${{ vars.SATLI_STORE_MANIFEST }}
         run: |
-          $ErrorActionPreference = 'Stop'
-          if ($env:EXPECTED_HASH -notmatch '^[0-9A-Fa-f]{64}$') {
-            throw 'Enter a complete 64-character SHA-256.'
-          }
-          if ($env:PACKAGE_TYPE -cnotin @('msixupload', 'msix')) {
-            throw 'Unsupported Store package type.'
-          }
-          $uri = $null
-          if (-not [Uri]::TryCreate($env:PACKAGE_URL, [UriKind]::Absolute, [ref]$uri) -or
-              $uri.Scheme -ne 'https' -or $uri.UserInfo) {
-            throw 'Set STORE_PACKAGE_URL to an HTTPS download link without userinfo.'
-          }
-          $package = Join-Path $env:RUNNER_TEMP "SATLI.$env:PACKAGE_TYPE"
-          try {
-            Invoke-WebRequest -Uri $uri -OutFile $package -TimeoutSec 300
-          } catch {
-            throw 'Could not download the Store package. Check that the private link is still valid.'
-          }
-          if ((Get-FileHash -LiteralPath $package -Algorithm SHA256).Hash -ine $env:EXPECTED_HASH) {
-            throw 'Package SHA-256 does not match. Nothing was sent to the Store.'
-          }
-          $zip = [IO.Compression.ZipFile]::OpenRead($package)
-          try {
-            if ($env:PACKAGE_TYPE -eq 'msix' -and -not $zip.GetEntry('AppxManifest.xml')) {
-              throw 'The file is not an MSIX package.'
-            }
-            if ($env:PACKAGE_TYPE -eq 'msixupload' -and
-                -not ($zip.Entries | Where-Object { $_.Name -match '\.(msix|msixbundle|appx|appxbundle)$' })) {
-              throw 'The upload archive does not contain an app package.'
-            }
-          } finally {
-            $zip.Dispose()
-          }
-          "STORE_PACKAGE=$package" >> $env:GITHUB_ENV
-          Write-Host 'Store package hash and container verified.'
+          .\scripts\build-store-msix.ps1 -OutputDirectory (Join-Path $env:RUNNER_TEMP 'satli-store')
 
       - name: Install Microsoft Store Developer CLI
         if: inputs.submit
@@ -92,9 +71,14 @@ jobs:
         run: |
           $ErrorActionPreference = 'Stop'
           if (-not ($env:TENANT_ID -and $env:CLIENT_ID -and $env:CLIENT_SECRET -and $env:SELLER_ID)) {
-            throw 'Microsoft Store credentials are not configured in the microsoft-store environment.'
+            throw 'Configure Microsoft Store credentials in the microsoft-store environment.'
+          }
+          $package = Join-Path $env:RUNNER_TEMP 'satli-store\SATLI.msix'
+          $hash = (Get-Content -Raw -LiteralPath "$package.sha256").Trim()
+          if ((Get-FileHash -LiteralPath $package -Algorithm SHA256).Hash -ine $hash) {
+            throw 'The packaged MSIX no longer matches the build checksum.'
           }
           msstore reconfigure --tenantId $env:TENANT_ID --sellerId $env:SELLER_ID --clientId $env:CLIENT_ID --clientSecret $env:CLIENT_SECRET
           if ($LASTEXITCODE -ne 0) { throw 'Microsoft Store CLI configuration failed.' }
-          msstore publish $env:STORE_PACKAGE --appId 9PB7V9S03K80
+          msstore publish $package --appId 9PB7V9S03K80
           if ($LASTEXITCODE -ne 0) { throw 'Microsoft Store CLI submission failed.' }
