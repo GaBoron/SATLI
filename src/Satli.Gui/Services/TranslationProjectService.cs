@@ -4,6 +4,7 @@ using Satli.Core.Formats;
 using Satli.Core.TranslationProjects;
 using Satli_Gui.Models;
 using AchievementTranslation = Satli.Core.Formats.AchievementTranslation;
+using Satli_Gui.Localization;
 
 namespace Satli_Gui.Services;
 
@@ -30,7 +31,7 @@ public sealed class TranslationProjectService
     {
         var project = inspection.Project ?? throw new InvalidOperationException();
         if (project.TargetLanguage != language)
-            throw new InvalidOperationException("目标语言与工程不一致。");
+            throw new InvalidOperationException(UiText.Get("ProjectTargetLanguageMismatch"));
         project.Edits = rows.ToDictionary(row => row.ApiName,
             row => new AchievementTranslation(row.TargetName, row.TargetDescription), StringComparer.Ordinal);
         await Store().SaveAsync(project);
@@ -43,7 +44,7 @@ public sealed class TranslationProjectService
         return await Task.Run(() =>
         {
             if (Path.GetFileName(output) != $"UserGameStatsSchema_{inspection.AppId}.json")
-                throw new InvalidDataException("JSON 文件名与 App ID 不一致。");
+                throw new InvalidDataException(UiText.Get("ProjectJsonFilenameAppIdMismatch"));
             var json = inspection.Project!.Build(forPublication: true);
             json["variant_id"] = variantId;
             var bytes = TranslationJsonExport.Serialize(json);
@@ -56,13 +57,13 @@ public sealed class TranslationProjectService
 
     public static async Task<TranslationProject> ImportAsync(string path, string gameName, string target)
     {
-        if (new FileInfo(path).Length > TranslationJson.MaximumBytes) throw new InvalidDataException("JSON 超过 32 MiB。");
+        if (new FileInfo(path).Length > TranslationJson.MaximumBytes) throw new InvalidDataException(UiText.Get("ProjectJsonTooLarge"));
         var bytes = await File.ReadAllBytesAsync(path);
         return await Task.Run(() =>
         {
             var appId = JsonNode.Parse(bytes)?["app_id"]?.GetValue<string>() ?? "";
             var json = TranslationJson.Parse(bytes, appId, allowIncomplete: true);
-            return TranslationProject.Create(json, string.IsNullOrWhiteSpace(gameName) ? $"Steam 游戏 {appId}" : gameName,
+            return TranslationProject.Create(json, string.IsNullOrWhiteSpace(gameName) ? UiText.Format("SteamGameNameFallback", appId) : gameName,
                 target, Path.GetFileName(path));
         });
     }

@@ -1,3 +1,5 @@
+using Satli_Gui.Localization;
+
 namespace Satli_Gui.Services;
 
 public sealed record UpdatePackageCleanupResult(
@@ -41,7 +43,7 @@ public sealed class UpdatePackageCleanupService
         {
             return new UpdatePackageCleanupResult(
                 [],
-                [$"无法读取更新目录 {_updateDirectory}：{exception.Message}"]);
+                [UiText.Format("UpdateDirectoryReadFailed", _updateDirectory, exception.Message)]);
         }
 
         foreach (var path in candidates)
@@ -59,7 +61,7 @@ public sealed class UpdatePackageCleanupService
             }
             catch (Exception exception) when (exception is IOException or UnauthorizedAccessException)
             {
-                failures.Add($"无法删除 {path}：{exception.Message}");
+                failures.Add(UiText.Format("UpdateCleanupDeleteFailed", path, exception.Message));
             }
         }
 

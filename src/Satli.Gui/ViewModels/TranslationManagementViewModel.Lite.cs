@@ -8,6 +8,7 @@ using Satli.Core.Imports;
 using CorePreviewRow = Satli.Core.Formats.AchievementPreviewRow;
 using Satli_Gui.Models;
 using Satli_Gui.Services;
+using Satli_Gui.Localization;
 
 namespace Satli_Gui.ViewModels;
 
@@ -17,7 +18,7 @@ public sealed partial class TranslationManagementViewModel
 
     public Task ApplyLiteAsync(XamlRoot root, GameItem game, string variantId = "", string language = "", bool local = false) =>
         RunLiteImportAsync(game, () => _lite.ApplyAsync(root, game, variantId, language, _settings(), local),
-            local ? "可信本地快照" : "在线 JSON");
+            local ? UiText.Get("TrustedLocalSnapshot") : UiText.Get("OnlineJson"));
 
     public Task SendEditedLiteAsync(XamlRoot root, GameItem game, string language, IReadOnlyList<CorePreviewRow> rows,
         string variantId = "local-edit") =>
@@ -28,26 +29,26 @@ public sealed partial class TranslationManagementViewModel
             var preview = await Task.Run(() => LitePreview(game, translation));
             return await _lite.ApplyTranslationAsync(root, game, translation, preview,
                 language, _settings(), "edited");
-        }, "编辑器当前译文");
+        }, UiText.Get("CurrentEditorTranslation"));
 
     public async Task ImportLiteFileAsync(XamlRoot root, string sourcePath)
     {
         if (!_operation.TryBegin()) return;
         try
         {
-            _operation.SetStatus("正在校验本地 BIN / ZIP 并准备发送…");
+            _operation.SetStatus(UiText.Get("VerifyingLocalFilesForLite"));
             await App.Logs.WriteAsync("信息", "SATLI-lite", "开始校验本地导入文件。");
             var artifact = await Task.Run(() => LocalImportReader.Read(sourcePath, requireAchievements: false));
             var translation = await Task.Run(() => LiteTranslation.FromBin(artifact.Payload, artifact.AppId));
             var game = ManagedGames.FirstOrDefault(item => item.AppId == artifact.AppId)
                 ?? Games.FirstOrDefault(item => item.AppId == artifact.AppId)
-                ?? new GameItem { AppId = artifact.AppId, GameName = $"Steam 游戏 {artifact.AppId}" };
+                ?? new GameItem { AppId = artifact.AppId, GameName = UiText.Format("SteamGameNameFallback", artifact.AppId) };
             var preview = await Task.Run(() => LitePreview(game, translation));
             var result = await _lite.ApplyTranslationAsync(root, game, translation, preview,
                 "", _settings(), "converted");
             await CompleteLiteImportAsync(game, result);
         }
-        catch (Exception exception) { await ReportLiteExceptionAsync("发送本地译文到 SATLI-lite", exception); }
+        catch (Exception exception) { await ReportLiteExceptionAsync(UiText.Get("SendLocalTranslationToLite"), exception); }
         finally { _operation.Complete(); }
     }
 
@@ -65,11 +66,11 @@ public sealed partial class TranslationManagementViewModel
         if (!_operation.TryBegin()) return;
         try
         {
-            _operation.SetStatus("正在准备 SATLI-lite 译文…");
+            _operation.SetStatus(UiText.Get("PreparingLiteTranslation"));
             await App.Logs.WriteAsync("信息", "SATLI-lite", $"开始准备导入。App ID={game.AppId}；来源={source}。");
             await CompleteLiteImportAsync(game, await action());
         }
-        catch (Exception exception) { await ReportLiteExceptionAsync("通过 SATLI-lite 应用", exception); }
+        catch (Exception exception) { await ReportLiteExceptionAsync(UiText.Get("ApplyUsingLite"), exception); }
         finally { _operation.Complete(); }
     }
 
@@ -93,7 +94,7 @@ public sealed partial class TranslationManagementViewModel
         if (exception is OperationCanceledException)
         {
             await App.Logs.WriteAsync("信息", "SATLI-lite", $"{operation}已取消等待；保留原请求及本地译文。");
-            ShowInfo("已取消等待；已投递请求仍可能继续处理，请刷新原请求状态。", InfoBarSeverity.Warning);
+            ShowInfo(UiText.Get("LiteWaitCancelled"), InfoBarSeverity.Warning);
         }
         else
         {
@@ -107,7 +108,7 @@ public sealed partial class TranslationManagementViewModel
         if (!_operation.TryBegin()) return;
         try
         {
-            _operation.SetStatus("正在查询 SATLI-lite 实际状态…");
+            _operation.SetStatus(UiText.Get("CheckingLiveLiteStatus"));
             await App.Logs.WriteAsync("信息", "SATLI-lite", $"开始刷新请求和游戏状态。App ID={game.AppId}。");
             var client = LiteWorkflowService.Client(_settings());
             var connection = await client.InspectAsync();
@@ -126,7 +127,7 @@ public sealed partial class TranslationManagementViewModel
             }
             else
             {
-                game.LiteStateText = previous is null ? "尚未连接" : "上次记录";
+                game.LiteStateText = previous is null ? UiText.Get("LiteStatusNeverConnected") : UiText.Get("LastRecordedStatus");
                 LiteLibraryMessage = connection.Message;
             }
             if (!game.LiteKnown) game.LiteStatusVisible = true;
@@ -134,7 +135,7 @@ public sealed partial class TranslationManagementViewModel
             await App.Logs.WriteAsync(observed?.State == "failed" ? "错误" : "信息", "SATLI-lite",
                 $"状态刷新完成。App ID={game.AppId}；连接={connection.State}；请求={observed?.State}；错误码={observed?.ErrorCode}。");
         }
-        catch (Exception exception) { await ReportLiteExceptionAsync("查询 SATLI-lite", exception); }
+        catch (Exception exception) { await ReportLiteExceptionAsync(UiText.Get("CheckSatliLite"), exception); }
         finally { _operation.Complete(); }
     }
 
@@ -148,8 +149,8 @@ public sealed partial class TranslationManagementViewModel
             game.LiteVariantId = result.App["variant_id"]?.ToString() ?? "";
             game.LiteLanguage = result.App["language"]?.ToString() ?? "";
         }
-        game.LiteStateText = result.Pending ? "等待 lite 处理" : !result.Succeeded ? $"处理失败：{result.ErrorCode}"
-            : historical ? "上次处理结果，可刷新确认" : game.LiteInstalled ? "已读取译文状态" : "尚未安装此游戏译文";
+        game.LiteStateText = result.Pending ? UiText.Get("WaitingForLiteProcessing") : !result.Succeeded ? UiText.Format("LiteProcessingFailedShort", result.ErrorCode)
+            : historical ? UiText.Get("LastLiteResultRefreshPrompt") : game.LiteInstalled ? UiText.Get("LiteTranslationStatusLoaded") : UiText.Get("LiteTranslationNotInstalled");
         game.LiteKnown = result.Pending || result.Operation == "import" || result.LastImport is not null
             || result.App?["exists"]?.GetValue<bool>() == true;
         var managed = ManagedGames.FirstOrDefault(item => item.AppId == game.AppId);
@@ -177,7 +178,7 @@ public sealed partial class TranslationManagementViewModel
             {
                 var legacyIds = (await client.LegacyAppIdsAsync()).ToHashSet(StringComparer.Ordinal);
                 foreach (var game in ManagedGames.Concat(Games).Where(game => legacyIds.Contains(game.AppId)))
-                    game.LiteStateText = "旧显示桥记录";
+                    game.LiteStateText = UiText.Get("LegacyDisplayBridgeRecord");
             }
             catch (Exception exception)
             {
@@ -192,7 +193,7 @@ public sealed partial class TranslationManagementViewModel
                     if (result is null) continue;
                     var game = ManagedGames.FirstOrDefault(item => item.AppId == appId)
                         ?? Games.FirstOrDefault(item => item.AppId == appId)
-                        ?? new GameItem { AppId = appId, GameName = $"Steam 游戏 {appId}" };
+                        ?? new GameItem { AppId = appId, GameName = UiText.Format("SteamGameNameFallback", appId) };
                     ObserveLite(game, result, historical: !result.Pending);
                 }
                 catch (Exception exception)

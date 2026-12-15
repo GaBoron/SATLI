@@ -1,4 +1,5 @@
 using Satli_Gui.Models;
+using Satli_Gui.Localization;
 
 namespace Satli_Gui.Services;
 
@@ -34,11 +35,11 @@ public sealed class NetworkProbeService
         {
             return new NetworkProbeResult(
                 false,
-                NetworkErrorMessage.Describe(exception, "连接软件更新服务"));
+                NetworkErrorMessage.Describe(exception, UiText.Get("ConnectToUpdateService")));
         }
         return new NetworkProbeResult(
             true,
-            $"网络连接正常：翻译目录（{catalogResult.Message}）和软件更新服务均可访问。");
+            UiText.Format("NetworkChecksPassed", catalogResult.Message));
     }
 
     private static async Task<NetworkProbeResult> TestCatalogSourcesAsync(
@@ -64,8 +65,8 @@ public sealed class NetworkProbeService
         return new NetworkProbeResult(
             false,
             NetworkErrorMessage.Describe(
-                lastError ?? new HttpRequestException("没有可用的索引下载源。"),
-                "连接翻译目录"));
+                lastError ?? new HttpRequestException(UiText.Get("NoCatalogSources")),
+                UiText.Get("ConnectToTranslationCatalog")));
     }
 
     private static async Task ProbeAsync(

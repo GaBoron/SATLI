@@ -1,5 +1,6 @@
 using System.Net;
 using Satli_Gui.Models;
+using Satli_Gui.Localization;
 
 namespace Satli_Gui.Services;
 
@@ -12,8 +13,8 @@ public static class NetworkSettingsValidator
     public static NetworkSettings Normalize(NetworkSettings? settings)
     {
         settings ??= new NetworkSettings();
-        var dnsMode = NormalizeChoice(settings.DnsMode, "system", "custom", "DNS 模式");
-        var proxyMode = NormalizeChoice(settings.ProxyMode, "system", "direct", "manual", "代理模式");
+        var dnsMode = NormalizeChoice(settings.DnsMode, "system", "custom", UiText.Get("DnsMode"));
+        var proxyMode = NormalizeChoice(settings.ProxyMode, "system", "direct", "manual", UiText.Get("ProxyMode"));
         var dnsServers = settings.DnsServers.Trim();
         if (dnsMode == "custom")
         {
@@ -27,11 +28,11 @@ public static class NetworkSettingsValidator
                 || proxyUri.Host.Length == 0
                 || proxyUri.Scheme is not ("http" or "https"))
             {
-                throw new ArgumentException("代理地址必须是完整的 http:// 或 https:// 地址，例如 http://127.0.0.1:7890。");
+                throw new ArgumentException(UiText.Get("ProxyAddressInvalid"));
             }
             if (!string.IsNullOrEmpty(proxyUri.UserInfo))
             {
-                throw new ArgumentException("请在用户名和密码输入框中填写代理凭据，不要把凭据写进代理地址。");
+                throw new ArgumentException(UiText.Get("ProxyCredentialsInAddress"));
             }
         }
 
@@ -56,7 +57,7 @@ public static class NetworkSettingsValidator
         }
         if (endpoints.Count == 0)
         {
-            throw new ArgumentException("自定义 DNS 至少需要填写一个服务器地址。");
+            throw new ArgumentException(UiText.Get("CustomDnsRequiresServer"));
         }
         return endpoints;
     }
@@ -75,7 +76,7 @@ public static class NetworkSettingsValidator
         {
             return new DnsServerEndpoint(address, endpoint.Port);
         }
-        throw new ArgumentException($"DNS 服务器“{value}”无效。请填写 IP 地址，可选端口格式为 1.1.1.1:53 或 [2606:4700:4700::1111]:53。");
+        throw new ArgumentException(UiText.Format("DnsServerInvalid", value));
     }
 
     private static string NormalizeChoice(string? value, string first, string second, string description)
@@ -85,7 +86,7 @@ public static class NetworkSettingsValidator
         {
             return normalized;
         }
-        throw new ArgumentException($"{description}无效。");
+        throw new ArgumentException(UiText.Format("InvalidNetworkField", description));
     }
 
     private static string NormalizeChoice(string? value, string first, string second, string third, string description)
@@ -95,7 +96,7 @@ public static class NetworkSettingsValidator
         {
             return normalized;
         }
-        throw new ArgumentException($"{description}无效。");
+        throw new ArgumentException(UiText.Format("InvalidNetworkField", description));
     }
 
 }

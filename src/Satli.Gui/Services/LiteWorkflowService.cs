@@ -8,6 +8,7 @@ using Satli.Core.SatliLite;
 using Satli.Core.State;
 using Satli.Core.Steam;
 using Satli_Gui.Models;
+using Satli_Gui.Localization;
 
 namespace Satli_Gui.Services;
 
@@ -41,7 +42,7 @@ internal sealed class LiteWorkflowService
         {
             var bytes = await File.ReadAllBytesAsync(path);
             if (bytes.Length > TranslationJson.MaximumBytes || FileOperations.Sha256(bytes) != expectedHash)
-                throw new InvalidDataException("JSON 缓存自校验后发生变化，请重新下载。");
+                throw new InvalidDataException(UiText.Get("LiteJsonCacheChanged"));
             return JsonNode.Parse(bytes)!.AsObject();
         });
         await App.Logs.WriteAsync("信息", "JSON 下载", $"JSON 已下载并校验。App ID={game.AppId}；成就={preview.AchievementCount}；语言={preview.Languages.Count}。");
@@ -90,7 +91,7 @@ internal sealed class LiteWorkflowService
     {
         if (language.Length == 0) language = await ChooseLanguageAsync(root, preview.Languages);
         if (language.Length == 0) return null;
-        if (!preview.Languages.Contains(language)) throw new InvalidDataException("译文不包含所选目标语言。");
+        if (!preview.Languages.Contains(language)) throw new InvalidDataException(UiText.Get("LiteTargetLanguageNotInTranslation"));
         if (!await ReplacementConfirmationDialog.ConfirmJsonAsync(root, preview, language)) return null;
         var client = Client(settings);
         return await new LiteImportWorkflow(client).ApplyAsync(game.AppId, translation, language, sourceKind,
@@ -99,11 +100,11 @@ internal sealed class LiteWorkflowService
             {
                 var dialog = new ContentDialog
                 {
-                    XamlRoot = root, Title = "确认覆盖 SATLI-lite 中的译本",
+                    XamlRoot = root, Title = UiText.Get("LiteConfirmOverwrite"),
                     Content = app["local_edits"]?.GetValue<bool>() == true
-                        ? "lite 已有本地编辑或外部导入的译本。继续将覆盖当前内容，并由 lite 保留历史。"
-                        : "lite 已保存此游戏的译本。继续将替换该译本，并由 lite 保留历史。",
-                    PrimaryButtonText = "覆盖并请求启用", CloseButtonText = "取消",
+                        ? UiText.Get("LiteOverwriteLocalChanges")
+                        : UiText.Get("LiteOverwriteSavedTranslation"),
+                    PrimaryButtonText = UiText.Get("LiteReplaceAndEnable"), CloseButtonText = UiText.Get("Cancel"),
                     DefaultButton = ContentDialogButton.Close,
                 };
                 return await dialog.ShowAsync() == ContentDialogResult.Primary;
@@ -117,43 +118,43 @@ internal sealed class LiteWorkflowService
     private static async Task<string> ChooseLanguageAsync(XamlRoot root, IReadOnlyList<string> languages)
     {
         var box = new ComboBox { ItemsSource = languages, SelectedItem = languages.Contains("schinese") ? "schinese" : languages.FirstOrDefault() };
-        var dialog = new ContentDialog { XamlRoot = root, Title = "选择发送到 SATLI-lite 的语言", Content = box,
-            PrimaryButtonText = "继续", CloseButtonText = "取消" };
+        var dialog = new ContentDialog { XamlRoot = root, Title = UiText.Get("LiteChooseLanguage"), Content = box,
+            PrimaryButtonText = UiText.Get("Continue"), CloseButtonText = UiText.Get("Cancel") };
         return await dialog.ShowAsync() == ContentDialogResult.Primary ? box.SelectedItem?.ToString() ?? "" : "";
     }
 
     public static string Describe(LiteResult result) => DescribeCurrent(result)
-        + (result.ProcessedAt is { } time ? $" 处理时间：{DateTimeOffset.FromUnixTimeSeconds(time).ToLocalTime():g}。" : "")
-        + (result.LastImport is { } last ? $" 最近发送：{DescribeCurrent(last)}" : "");
+        + (result.ProcessedAt is { } time ? UiText.Format("LiteProcessedAt", DateTimeOffset.FromUnixTimeSeconds(time).ToLocalTime()) : "")
+        + (result.LastImport is { } last ? UiText.Format("LiteLastSent", DescribeCurrent(last)) : "");
 
     private static string DescribeCurrent(LiteResult result) => result.Pending
-        ? $"请求 {result.RequestId} " + (result.State switch
+        ? UiText.Format("LiteRequestPrefix", result.RequestId) + (result.State switch
         {
-            "prepared" => "已保存待发送；请重试投递。",
-            "accepted" => "已被 lite 接收，等待最终处理结果。",
-            _ => "已投递，等待 Steam / lite 启动或处理。",
-        }) + "可刷新原请求；尚未确认导入或启用。"
-        : !result.Succeeded ? $"lite 处理失败：{result.ErrorCode}。{DescribeError(result.ErrorCode)}本地译文和 JSON 缓存已保留。"
-        : result.App?["exists"]?.GetValue<bool>() != true ? "已连接 · lite 尚未导入此游戏的译文"
-        : $"lite 已保存 · {result.App["variant_id"]} · {result.App["language"]} · "
-            + (result.App["effective_enabled"]?.GetValue<bool>() == true ? "显示配置已启用" : "显示未启用（请在 lite 中检查游戏及全局开关）")
-            + (result.App["local_edits"]?.GetValue<bool>() == true ? " · 本地编辑或外部导入受更新保护" : "")
-            + "。实际页面显示请在 Steam 中确认。";
+            "prepared" => UiText.Get("LiteSavedNotDelivered"),
+            "accepted" => UiText.Get("LiteReceivedPending"),
+            _ => UiText.Get("LiteDeliveredPending"),
+        }) + UiText.Get("LiteRefreshResultPending")
+        : !result.Succeeded ? UiText.Format("LiteRequestFailed", result.ErrorCode, DescribeError(result.ErrorCode))
+        : result.App?["exists"]?.GetValue<bool>() != true ? UiText.Get("LiteNotImported")
+        : UiText.Format("LiteSavedVariantLanguage", result.App["variant_id"], result.App["language"])
+            + (result.App["effective_enabled"]?.GetValue<bool>() == true ? UiText.Get("LiteDisplayEnabled") : UiText.Get("LiteDisplayDisabled"))
+            + (result.App["local_edits"]?.GetValue<bool>() == true ? UiText.Get("LiteLocalEditProtected") : "")
+            + UiText.Get("LiteVerifyDisplayInSteam");
 
     private static string DescribeError(string code) => code switch
     {
-        "CONFLICT" or "LOCAL_EDITS_CONFLICT" or "STALE_REVISION" => "请连接 lite 后重新发送，查询当前译本并再次确认覆盖。",
-        "UNSUPPORTED_PROTOCOL" => "请升级 SATLI 或 lite。",
-        "INVALID_TRANSLATION" or "APP_ID_MISMATCH" or "LANGUAGE_UNAVAILABLE" => "请检查译文格式和目标语言后重试。",
-        "STORAGE_ERROR" or "APPLY_FAILED" => "请检查插件存储权限及容量，刷新原请求后再决定是否重试。",
-        "REQUEST_ID_REUSED" => "请求标识已被其他内容占用，请重新发送并生成新请求。",
-        _ => "请刷新请求状态并检查 lite 日志。",
+        "CONFLICT" or "LOCAL_EDITS_CONFLICT" or "STALE_REVISION" => UiText.Get("LiteErrorReconnectAndConfirm"),
+        "UNSUPPORTED_PROTOCOL" => UiText.Get("LiteErrorUpgrade"),
+        "INVALID_TRANSLATION" or "APP_ID_MISMATCH" or "LANGUAGE_UNAVAILABLE" => UiText.Get("LiteErrorCheckFormat"),
+        "STORAGE_ERROR" or "APPLY_FAILED" => UiText.Get("LiteErrorCheckStorage"),
+        "REQUEST_ID_REUSED" => UiText.Get("LiteErrorRequestIdConflict"),
+        _ => UiText.Get("LiteErrorCheckLogs"),
     };
 
     public static string DescribeUpdate(GameItem game, JsonObject app)
     {
         var variant = game.Variants.FirstOrDefault(item => item.VariantId == app["variant_id"]?.ToString());
-        if (variant is null) return game.Variants.Count == 0 ? "目录信息未加载，更新状态待核对。" : "目录中没有此译本，更新状态需核对。";
+        if (variant is null) return game.Variants.Count == 0 ? UiText.Get("LiteCatalogStatusNotLoaded") : UiText.Get("LiteCatalogStatusMissingTranslation");
         string? identity;
         string latest;
         if (variant.JsonVersion == 2)
@@ -172,7 +173,7 @@ internal sealed class LiteWorkflowService
             identity = app["source_sha256"]?.ToString();
         }
         if (app["origin"]?["kind"]?.ToString() == "local_edit" || string.IsNullOrEmpty(identity) || latest.Length == 0)
-            return "本地或未知来源，更新状态需在 lite 中核对。";
-        return identity == latest ? "与当前目录版本一致。" : "社区目录已有不同版本；应用前仍需确认覆盖。";
+            return UiText.Get("LiteLocalOrUnknownSource");
+        return identity == latest ? UiText.Get("LiteMatchesCatalog") : UiText.Get("LiteCatalogHasDifferentVersion");
     }
 }

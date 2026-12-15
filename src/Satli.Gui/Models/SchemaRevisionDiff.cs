@@ -1,3 +1,5 @@
+using Satli_Gui.Localization;
+
 namespace Satli_Gui.Models;
 
 public enum RevisionDiffKind
@@ -115,5 +117,5 @@ public sealed class SchemaRevisionDiff
     private static RevisionDiffValue Baseline(string value) =>
         new(DisplayValue(value), DisplayValue(value), RevisionDiffKind.Unchanged);
 
-    private static string DisplayValue(string value) => string.IsNullOrEmpty(value) ? "（空）" : value;
+    private static string DisplayValue(string value) => string.IsNullOrEmpty(value) ? UiText.Get("EmptyRevisionValue") : value;
 }

@@ -3,6 +3,7 @@
     x:Class="Satli_Gui.Controls.DownloadSourceSettingsControl"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:i18n="using:Satli_Gui.Localization"
     xmlns:models="using:Satli_Gui.Models">
     <UserControl.Resources>
         <Style x:Key="ReorderableSourceListItemStyle" TargetType="ListViewItem">
@@ -21,17 +22,17 @@
                         <ColumnDefinition Width="Auto" />
                     </Grid.ColumnDefinitions>
                     <StackPanel Spacing="3">
-                        <TextBlock Text="索引下载顺序" Style="{StaticResource BodyStrongTextBlockStyle}" />
+                        <TextBlock Text="{i18n:Loc Key=IndexDownloadOrder}" Style="{StaticResource BodyStrongTextBlockStyle}" />
                         <TextBlock
-                            Text="拖动调整顺序；获取翻译目录时从上到下尝试，并优先使用 v2 Catalog。"
+                            Text="{i18n:Loc Key=DragToReorderCatalogSourcesAreTried}"
                             Foreground="{ThemeResource TextFillColorSecondaryBrush}"
                             TextWrapping="Wrap" />
                     </StackPanel>
                     <Button
                         Grid.Column="1"
-                        Content="恢复默认"
+                        Content="{i18n:Loc Key=RestoreDefaults}"
                         Click="ResetIndexOrder_Click"
-                        AutomationProperties.Name="恢复默认索引下载顺序" />
+                        AutomationProperties.Name="{i18n:Loc Key=RestoreTheDefaultIndexDownloadOrder}" />
                 </Grid>
                 <ListView
                     x:Name="IndexSourceList"
@@ -63,8 +64,8 @@
                                     DragDelta="SourceThumb_DragDelta"
                                     DragCompleted="SourceThumb_DragCompleted"
                                     KeyDown="SourceThumb_KeyDown"
-                                    ToolTipService.ToolTip="拖动调整顺序；也可用上下方向键"
-                                    AutomationProperties.Name="调整下载源顺序">
+                                    ToolTipService.ToolTip="{i18n:Loc Key=DragToReorderOrUseTheUp}"
+                                    AutomationProperties.Name="{i18n:Loc Key=ReorderDownloadSources}">
                                     <Thumb.Template>
                                         <ControlTemplate TargetType="Thumb">
                                             <Grid Background="Transparent">
@@ -103,17 +104,17 @@
                         <ColumnDefinition Width="Auto" />
                     </Grid.ColumnDefinitions>
                     <StackPanel Spacing="3">
-                        <TextBlock Text="翻译文件下载顺序" Style="{StaticResource BodyStrongTextBlockStyle}" />
+                        <TextBlock Text="{i18n:Loc Key=TranslationFileDownloadOrder}" Style="{StaticResource BodyStrongTextBlockStyle}" />
                         <TextBlock
-                            Text="拖动调整顺序；下载并校验 BIN 文件时从上到下尝试。"
+                            Text="{i18n:Loc Key=DragToReorderSourcesAreTriedFrom}"
                             Foreground="{ThemeResource TextFillColorSecondaryBrush}"
                             TextWrapping="Wrap" />
                     </StackPanel>
                     <Button
                         Grid.Column="1"
-                        Content="恢复默认"
+                        Content="{i18n:Loc Key=RestoreDefaults}"
                         Click="ResetFileOrder_Click"
-                        AutomationProperties.Name="恢复默认文件下载顺序" />
+                        AutomationProperties.Name="{i18n:Loc Key=RestoreTheDefaultFileDownloadOrder}" />
                 </Grid>
                 <ListView
                     x:Name="FileSourceList"
@@ -145,8 +146,8 @@
                                     DragDelta="SourceThumb_DragDelta"
                                     DragCompleted="SourceThumb_DragCompleted"
                                     KeyDown="SourceThumb_KeyDown"
-                                    ToolTipService.ToolTip="拖动调整顺序；也可用上下方向键"
-                                    AutomationProperties.Name="调整下载源顺序">
+                                    ToolTipService.ToolTip="{i18n:Loc Key=DragToReorderOrUseTheUp}"
+                                    AutomationProperties.Name="{i18n:Loc Key=ReorderDownloadSources}">
                                     <Thumb.Template>
                                         <ControlTemplate TargetType="Thumb">
                                             <Grid Background="Transparent">

@@ -3,6 +3,7 @@ using Microsoft.UI.Xaml.Automation;
 using Microsoft.UI.Xaml.Controls;
 using Satli_Gui.Models;
 using Windows.System;
+using Satli_Gui.Localization;
 
 namespace Satli_Gui.Services;
 
@@ -15,7 +16,7 @@ public static class TranslationPetitionDialogService
     {
         if (App.ViewModel.Settings.Offline)
         {
-            App.ViewModel.ShowInfo("离线模式下无法提交 GitHub 翻译请愿。", InfoBarSeverity.Warning);
+            App.ViewModel.ShowInfo(UiText.Get("TranslationPetitionOffline"), InfoBarSeverity.Warning);
             return;
         }
 
@@ -51,12 +52,12 @@ public static class TranslationPetitionDialogService
                 $"目标语言={normalized.TargetLanguages}；文件={Path.GetFileName(draft.ZipPath)}。",
                 detailed: true);
             App.ViewModel.ShowInfo(
-                "翻译请愿表单已自动填写，ZIP 也已在资源管理器中选中；请将 ZIP 拖到上传区域后提交 Issue。",
+                UiText.Get("TranslationPetitionDraftReady"),
                 InfoBarSeverity.Success);
         }
         catch (Exception exception)
         {
-            App.ViewModel.ShowInfo($"无法准备翻译请愿：{exception.Message}", InfoBarSeverity.Error);
+            App.ViewModel.ShowInfo(UiText.Format("TranslationPetitionPreparationFailed", exception.Message), InfoBarSeverity.Error);
             await App.Logs.WriteExceptionDetailsAsync("翻译请愿", exception);
         }
     }
@@ -68,37 +69,37 @@ public static class TranslationPetitionDialogService
         var workflow = new TranslationPetitionWorkflowService();
         var gameName = new TextBox
         {
-            Header = "游戏名",
-            PlaceholderText = "Steam 商店中的游戏名",
+            Header = UiText.Get("GameName"),
+            PlaceholderText = UiText.Get("SteamStoreGameName"),
             Text = game?.GameName ?? string.Empty,
             MaxLength = 200,
         };
         var appId = new TextBox
         {
             Header = "Steam App ID",
-            PlaceholderText = "例如：123456",
+            PlaceholderText = UiText.Get("ExampleAppId"),
             Text = game?.AppId ?? string.Empty,
             IsReadOnly = game is not null,
             MaxLength = 20,
         };
         var targetLanguages = new TextBox
         {
-            Header = "希望翻译到的语言",
+            Header = UiText.Get("RequestedTargetLanguages"),
             PlaceholderText = "schinese",
             Text = "schinese",
         };
         var notes = new TextBox
         {
-            Header = "备注（可选）",
-            PlaceholderText = "可填写术语偏好、参考资料或其他希望译者注意的内容。",
+            Header = UiText.Get("NotesOptional"),
+            PlaceholderText = UiText.Get("PetitionNotesPlaceholder"),
             AcceptsReturn = true,
             TextWrapping = TextWrapping.Wrap,
             MinHeight = 96,
         };
-        AutomationProperties.SetName(gameName, "游戏名");
+        AutomationProperties.SetName(gameName, UiText.Get("GameName"));
         AutomationProperties.SetName(appId, "Steam App ID");
-        AutomationProperties.SetName(targetLanguages, "希望翻译到的语言");
-        AutomationProperties.SetName(notes, "翻译请愿备注");
+        AutomationProperties.SetName(targetLanguages, UiText.Get("RequestedTargetLanguages"));
+        AutomationProperties.SetName(notes, UiText.Get("TranslationRequestNotes"));
 
         var validation = new TextBlock
         {
@@ -111,9 +112,9 @@ public static class TranslationPetitionDialogService
             IsOpen = true,
             IsClosable = false,
             Severity = InfoBarSeverity.Informational,
-            Title = "使用 GitHub 网页表单",
-            Message = "应用会导出并校验原始 schema ZIP，自动填写确定的 Issue 字段并打开附件位置。"
-                + "最后请把选中的 ZIP 拖到上传区域，并在浏览器中确认提交。",
+            Title = UiText.Get("UseGitHubWebForm"),
+            Message = UiText.Get("TranslationPetitionFlow")
+                + UiText.Get("TranslationPetitionUploadInstruction"),
         });
         content.Children.Add(gameName);
         content.Children.Add(appId);
@@ -122,7 +123,7 @@ public static class TranslationPetitionDialogService
         content.Children.Add(validation);
         var contributionButton = new Button
         {
-            Content = "已经完成翻译？改为贡献翻译",
+            Content = UiText.Get("ContributeInstead"),
             HorizontalAlignment = HorizontalAlignment.Left,
         };
         contributionButton.Click += async (_, _) => await Launcher.LaunchUriAsync(ContributionUri);
@@ -131,10 +132,10 @@ public static class TranslationPetitionDialogService
         var dialog = new ContentDialog
         {
             XamlRoot = xamlRoot,
-            Title = "请求社区翻译",
+            Title = UiText.Get("RequestACommunityTranslation"),
             Content = content,
-            PrimaryButtonText = "导出 ZIP 并准备 Issue",
-            CloseButtonText = "取消",
+            PrimaryButtonText = UiText.Get("ExportZipAndPrepareIssue"),
+            CloseButtonText = UiText.Get("Cancel"),
             DefaultButton = ContentDialogButton.Primary,
         };
         dialog.Resources["ContentDialogMaxWidth"] = 660d;
@@ -173,8 +174,8 @@ public static class TranslationPetitionDialogService
     private static string? PickDestination(string appId) =>
         NativeFilePickerService.PickSaveFile(
             App.WindowHandle,
-            "导出翻译请愿 ZIP",
+            UiText.Get("ExportTranslationRequestZip"),
             $"UserGameStatsSchema_{appId}.zip",
-            "ZIP 压缩文件",
+            UiText.Get("ZipArchive"),
             ".zip");
 }

@@ -4,6 +4,7 @@ using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Satli_Gui.Models;
 using Satli_Gui.Services;
+using Satli_Gui.Localization;
 
 namespace Satli_Gui.ViewModels;
 
@@ -45,10 +46,10 @@ public sealed class MainViewModel : ObservableObject
         };
         Translations.UpdatesDetected += (count, usedCache) => ShowInfo(
             usedCache
-                ? $"根据本地目录缓存发现 {count} 个可更新译本。"
-                : $"发现 {count} 个可更新译本。",
+                ? UiText.Format("UpdatesFoundInCache", count)
+                : UiText.Format("TranslationUpdatesFound", count),
             InfoBarSeverity.Informational,
-            "查看可更新",
+            UiText.Get("ViewTranslationUpdates"),
             () =>
             {
                 Translations.ShowUpdates();
@@ -63,7 +64,7 @@ public sealed class MainViewModel : ObservableObject
     public string CurrentSteamDirectory => !string.IsNullOrWhiteSpace(Settings.SteamDirectory)
         ? Settings.SteamDirectory
         : string.IsNullOrWhiteSpace(Translations.DetectedSteamDirectory)
-            ? "尚未检测到 Steam 目录"
+            ? UiText.Get("SteamFolderNotDetected")
             : Translations.DetectedSteamDirectory;
     public string CurrentDataDirectory => !string.IsNullOrWhiteSpace(Settings.DataDirectory)
         ? Settings.DataDirectory
@@ -71,8 +72,8 @@ public sealed class MainViewModel : ObservableObject
     public bool UsesStoreManagedUpdates => _distributionService.UsesStoreManagedUpdates;
     public string DistributionChannelName => _distributionService.Channel switch
     {
-        ApplicationDistributionChannel.MicrosoftStore => "Microsoft Store 版",
-        _ => "独立安装版",
+        ApplicationDistributionChannel.MicrosoftStore => UiText.Get("MicrosoftStoreEdition"),
+        _ => UiText.Get("StandaloneEdition"),
     };
     public Uri? LatestReleasePage
     {
@@ -240,7 +241,7 @@ public sealed class MainViewModel : ObservableObject
             return null;
         }
         IsInfoOpen = false;
-        Operation.SetStatus("正在检查软件更新…");
+        Operation.SetStatus(UiText.Get("CheckingSoftwareUpdates"));
         var stopwatch = Stopwatch.StartNew();
         await App.Logs.WriteAsync(
             "调试",
@@ -280,7 +281,7 @@ public sealed class MainViewModel : ObservableObject
         }
         catch (Exception exception)
         {
-            var message = NetworkErrorMessage.Describe(exception, "检查软件更新");
+            var message = NetworkErrorMessage.Describe(exception, UiText.Get("CheckForSoftwareUpdates"));
             await App.Logs.WriteAsync("警告", "更新", message);
             await App.Logs.WriteAsync(
                 "调试",

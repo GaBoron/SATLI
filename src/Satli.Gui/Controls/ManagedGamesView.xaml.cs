@@ -9,6 +9,7 @@ using Satli_Gui.Services;
 using Satli_Gui.ViewModels;
 using Windows.Foundation;
 using Windows.System;
+using Satli_Gui.Localization;
 
 namespace Satli_Gui.Controls;
 
@@ -128,9 +129,9 @@ public sealed partial class ManagedGamesView : UserControl
                 XamlRoot,
                 previews,
                 force
-                    ? $"确认强制恢复 {selected.Count} 个游戏并归档当前文件"
-                    : $"确认恢复 {selected.Count} 个游戏",
-                force ? "确认归档并恢复" : "确认恢复"))
+                    ? UiText.Format("ConfirmForceRestoreGames", selected.Count)
+                    : UiText.Format("ConfirmRestoreGames", selected.Count),
+                force ? UiText.Get("ConfirmArchiveAndRestore") : UiText.Get("ConfirmRestore")))
         {
             await _steamMutations.ExecuteAsync(
                 XamlRoot,
@@ -151,7 +152,7 @@ public sealed partial class ManagedGamesView : UserControl
             await ReplacementConfirmationDialog.ShowReadOnlyAsync(
                 XamlRoot,
                 [preview],
-                $"查看当前翻译 · {game.GameName}");
+                UiText.Format("ViewCurrentTranslationForGame", game.GameName));
         }
     }
 

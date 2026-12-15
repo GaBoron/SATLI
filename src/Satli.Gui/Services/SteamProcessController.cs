@@ -1,5 +1,6 @@
 using System.Diagnostics;
 using Microsoft.Win32;
+using Satli_Gui.Localization;
 
 namespace Satli_Gui.Services;
 
@@ -40,7 +41,7 @@ public sealed class SteamProcessController : ISteamProcessController
                 {
                 }
             }
-            await WaitForExitAsync("强制关闭");
+            await WaitForExitAsync(UiText.Get("ForceClose"));
         }
         catch (SteamProcessOperationException)
         {
@@ -49,7 +50,7 @@ public sealed class SteamProcessController : ISteamProcessController
         catch (Exception exception)
         {
             throw new SteamProcessOperationException(
-                $"无法强制关闭 Steam：{exception.Message}", exception);
+                UiText.Format("SteamForceCloseFailed", exception.Message), exception);
         }
     }
 
@@ -77,7 +78,7 @@ public sealed class SteamProcessController : ISteamProcessController
                 });
             }
             shutdownRequest?.Dispose();
-            await WaitForExitAsync("正常关闭");
+            await WaitForExitAsync(UiText.Get("CloseNormally"));
             return new SteamRestartTarget(executablePath);
         }
         catch (SteamProcessOperationException)
@@ -87,7 +88,7 @@ public sealed class SteamProcessController : ISteamProcessController
         catch (Exception exception)
         {
             throw new SteamProcessOperationException(
-                $"无法正常关闭 Steam：{exception.Message}", exception);
+                UiText.Format("SteamNormalCloseFailed", exception.Message), exception);
         }
     }
 
@@ -108,7 +109,7 @@ public sealed class SteamProcessController : ISteamProcessController
         }
         else if (target.ShowWindow)
         {
-            throw new SteamProcessOperationException("未找到所选目录中的 steam.exe。");
+            throw new SteamProcessOperationException(UiText.Get("SteamExeMissing"));
         }
         else
         {
@@ -120,7 +121,7 @@ public sealed class SteamProcessController : ISteamProcessController
         }
         if (process is null)
         {
-            throw new InvalidOperationException("Windows 未能启动 Steam 进程。");
+            throw new InvalidOperationException(UiText.Get("SteamProcessStartFailed"));
         }
         process.Dispose();
         // Allow the bootstrap to hand off to a replacement process before checking the selected installation.
@@ -142,7 +143,7 @@ public sealed class SteamProcessController : ISteamProcessController
             await Task.Delay(200);
         }
         throw new SteamProcessOperationException(
-            $"Steam 在等待 20 秒后仍未完成{action}，未执行后续操作。", timedOut: true);
+            UiText.Format("SteamActionTimedOut", action), timedOut: true);
     }
 
     private static string? FindExecutablePath()

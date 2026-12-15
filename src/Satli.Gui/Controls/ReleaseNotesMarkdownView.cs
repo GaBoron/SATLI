@@ -3,6 +3,7 @@ using Microsoft.UI.Xaml.Controls;
 using Microsoft.Web.WebView2.Core;
 using Satli_Gui.Services;
 using Windows.System;
+using Satli_Gui.Localization;
 
 namespace Satli_Gui.Controls;
 
@@ -18,7 +19,7 @@ public sealed class ReleaseNotesMarkdownView : Grid
     public ReleaseNotesMarkdownView(string markdown, Uri baseUri)
     {
         _markdown = string.IsNullOrWhiteSpace(markdown)
-            ? "此版本未提供发布说明。"
+            ? UiText.Get("NoReleaseNotes")
             : markdown;
         _baseUri = baseUri;
 

@@ -1,6 +1,7 @@
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Satli_Gui.Models;
+using Satli_Gui.Localization;
 
 namespace Satli_Gui.Services;
 
@@ -10,10 +11,10 @@ internal static class OnlineInstallationDialog
 {
     public static async Task<OnlineInstallationChoice?> ChooseAsync(XamlRoot root, GameItem game)
     {
-        if (game.Variants.Count == 0) throw new InvalidOperationException("此游戏没有在线译本");
-        var variant = new ComboBox { Header = "译本版本", ItemsSource = game.Variants, SelectedItem = game.SelectedVariant };
-        var method = new ComboBox { Header = "安装方式", HorizontalAlignment = HorizontalAlignment.Stretch };
-        var language = new ComboBox { Header = "语言", HorizontalAlignment = HorizontalAlignment.Stretch };
+        if (game.Variants.Count == 0) throw new InvalidOperationException(UiText.Get("NoOnlineTranslationForGame"));
+        var variant = new ComboBox { Header = UiText.Get("TranslationVersion2"), ItemsSource = game.Variants, SelectedItem = game.SelectedVariant };
+        var method = new ComboBox { Header = UiText.Get("InstallationMethod"), HorizontalAlignment = HorizontalAlignment.Stretch };
+        var language = new ComboBox { Header = UiText.Get("Language"), HorizontalAlignment = HorizontalAlignment.Stretch };
         var description = new TextBlock { TextWrapping = TextWrapping.Wrap };
         var content = new StackPanel { Spacing = 12, MinWidth = 420, MaxWidth = 560 };
         content.Children.Add(new TextBlock { Text = game.GameName, TextWrapping = TextWrapping.Wrap });
@@ -21,8 +22,8 @@ internal static class OnlineInstallationDialog
         content.Children.Add(method);
         content.Children.Add(language);
         content.Children.Add(description);
-        var dialog = new ContentDialog { XamlRoot = root, Title = "安装翻译", Content = content,
-            PrimaryButtonText = "使用 lite", CloseButtonText = "取消" };
+        var dialog = new ContentDialog { XamlRoot = root, Title = UiText.Get("InstallTranslation"), Content = content,
+            PrimaryButtonText = UiText.Get("UseLite"), CloseButtonText = UiText.Get("Cancel") };
         bool IsBin() => (method.SelectedItem as ComboBoxItem)?.Tag?.ToString() == "bin";
         void UpdateMethod()
         {
@@ -30,9 +31,9 @@ internal static class OnlineInstallationDialog
             var bin = IsBin();
             language.Visibility = bin || selected is null ? Visibility.Collapsed : Visibility.Visible;
             description.Text = selected is null ? LegacyBinInstallation.LockedMessage
-                : bin ? "旧方式：备份并写入本机成就文件，可能不生效或被 Steam 覆盖。"
-                : "使用 SATLI-lite 在 Steam 中显示译文；缺少 Millennium 时由 SATLI 一并下载安装。";
-            dialog.PrimaryButtonText = bin ? "安装 BIN" : "使用 lite";
+                : bin ? UiText.Get("LegacyInstallationWarning")
+                : UiText.Get("LiteInstallationDescription");
+            dialog.PrimaryButtonText = bin ? UiText.Get("InstallBin") : UiText.Get("UseLite");
             dialog.IsPrimaryButtonEnabled = selected?.IsEnabled == true;
         }
         void UpdateVariant()
@@ -43,14 +44,14 @@ internal static class OnlineInstallationDialog
             method.Items.Add(new ComboBoxItem { Content = "JSON（lite）", Tag = "json", IsEnabled = option.HasJson });
             var binItem = new ComboBoxItem
             {
-                Content = !option.HasBin ? "BIN（此译本未提供）" : unlocked ? "BIN（旧方式）" : "BIN（已锁定）",
+                Content = !option.HasBin ? UiText.Get("BinNotAvailableForVariant") : unlocked ? UiText.Get("BinLegacy") : UiText.Get("BinLocked"),
                 Tag = "bin", IsEnabled = option.HasBin && unlocked,
             };
             ToolTipService.SetToolTip(binItem, !unlocked ? LegacyBinInstallation.LockedMessage
-                : "旧方式会写入 Steam 成就缓存，可能不生效或被覆盖。");
+                : UiText.Get("LegacyWritesSteamCache"));
             method.Items.Add(binItem);
             method.SelectedIndex = option.HasJson ? 0 : option.HasBin && unlocked ? 1 : -1;
-            method.PlaceholderText = "BIN 已锁定，请在设置中解锁";
+            method.PlaceholderText = UiText.Get("UnlockBinInSettings");
             language.ItemsSource = option.Languages.Select(SteamLanguageCatalog.CreateOption).ToArray();
             language.DisplayMemberPath = nameof(SteamLanguageOption.DisplayName);
             language.SelectedIndex = Math.Max(0, option.Languages.ToList().IndexOf("schinese"));
@@ -78,13 +79,13 @@ internal static class OnlineInstallationDialog
             else
             {
                 var previews = await model.PreviewInstallAsync([game]);
-                if (previews is not null && await ReplacementConfirmationDialog.ShowAsync(root, previews, "确认安装本地 BIN", "安装 BIN"))
+                if (previews is not null && await ReplacementConfirmationDialog.ShowAsync(root, previews, UiText.Get("ConfirmLocalBinInstall"), UiText.Get("InstallBin")))
                     await new SteamMutationDialogService().ExecuteAsync(root, () => model.InstallAsync([game]));
             }
         }
         catch (Exception exception)
         {
-            App.ViewModel.ShowInfo($"安装未完成：{exception.Message}", InfoBarSeverity.Error);
+            App.ViewModel.ShowInfo(UiText.Format("TranslationInstallFailed", exception.Message), InfoBarSeverity.Error);
             await App.Logs.WriteExceptionDetailsAsync("在线译本安装", exception);
         }
     }

@@ -1,6 +1,7 @@
 using CommunityToolkit.Mvvm.ComponentModel;
 using Microsoft.UI.Xaml;
 using Satli_Gui.Models;
+using Satli_Gui.Localization;
 
 namespace Satli_Gui.ViewModels;
 
@@ -65,7 +66,7 @@ public sealed class GameLoadingProgress : ObservableObject
     {
         if (satliEvent.Event == "plan" && TryReadInt(satliEvent, "count", out var count))
         {
-            SetProgress(0, count, count == 0 ? "没有需要加载的游戏" : $"正在加载游戏 0/{count}");
+            SetProgress(0, count, count == 0 ? UiText.Get("NoGamesToLoad") : UiText.Format("LoadingGameCountFromZero", count));
             return;
         }
 
@@ -74,8 +75,8 @@ public sealed class GameLoadingProgress : ObservableObject
             && TryReadInt(satliEvent, "total", out var total))
         {
             var message = satliEvent.Payload.TryGetProperty("message", out var value)
-                ? value.GetString() ?? $"正在加载游戏 {current}/{total}"
-                : $"正在加载游戏 {current}/{total}";
+                ? value.GetString() ?? UiText.Format("LoadingGameCount", current, total)
+                : UiText.Format("LoadingGameCount", current, total);
             SetProgress(current, total, message);
             return;
         }
@@ -85,7 +86,7 @@ public sealed class GameLoadingProgress : ObservableObject
             var itemPosition = TryReadInt(satliEvent, "position", out var position)
                 ? position
                 : Math.Min((int)Maximum, (int)Value + 1);
-            SetProgress(itemPosition, (int)Maximum, $"正在加载游戏 {itemPosition}/{(int)Maximum}");
+            SetProgress(itemPosition, (int)Maximum, UiText.Format("LoadingGameCount", itemPosition, (int)Maximum));
         }
     }
 

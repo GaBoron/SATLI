@@ -1,4 +1,5 @@
 using System.IO.Compression;
+using Satli_Gui.Localization;
 
 namespace Satli_Gui.Services;
 
@@ -13,7 +14,7 @@ internal static class SchemaZipArchive
             || !files[0].FullName.Equals(expectedMember, StringComparison.Ordinal))
         {
             throw new InvalidDataException(
-                $"ZIP 必须只包含根目录下的 {expectedMember}。");
+                UiText.Format("ZipSingleRootFile", expectedMember));
         }
         using var stream = files[0].Open();
         using var memory = new MemoryStream();

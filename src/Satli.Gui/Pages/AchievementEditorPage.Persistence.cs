@@ -3,6 +3,7 @@ using Microsoft.UI.Xaml.Controls;
 using Satli.Core;
 using Satli_Gui.Models;
 using Satli_Gui.Services;
+using Satli_Gui.Localization;
 
 namespace Satli_Gui.Pages;
 
@@ -25,7 +26,7 @@ public sealed partial class AchievementEditorPage
                     : await TranslationProjectService.ExportAsync(_inspection, _targetLanguage,
                         _inspection.Rows, destination.Output, destination.VariantId);
                 await TranslationJsonExportService.LogCompletedAsync(_inspection.AppId, destination);
-                App.ViewModel.ShowInfo($"已导出翻译 JSON：{result.Output}", InfoBarSeverity.Success);
+                App.ViewModel.ShowInfo(UiText.Format("TranslationJsonExported", result.Output), InfoBarSeverity.Success);
             }
             catch (Exception exception)
             {
@@ -39,7 +40,7 @@ public sealed partial class AchievementEditorPage
     private async void SendLite_Click(object sender, RoutedEventArgs e)
     {
         if (_inspection is null || _game is null) return;
-        if (!await ConfirmIncompleteAsync("发送到 SATLI-lite"))
+        if (!await ConfirmIncompleteAsync(UiText.Get("SendToSATLILite")))
         {
             await App.Logs.WriteAsync("信息", "SATLI-lite", "用户取消发送编辑器译文。");
             return;
@@ -51,7 +52,7 @@ public sealed partial class AchievementEditorPage
             try { await Task.Run(() => project.Build(forPublication: true)); }
             catch (Exception exception)
             {
-                App.ViewModel.ShowInfo($"译文校验未通过：{exception.Message}", InfoBarSeverity.Error);
+                App.ViewModel.ShowInfo(UiText.Format("TranslationValidationFailed", exception.Message), InfoBarSeverity.Error);
                 await App.Logs.WriteAsync(exception is IntegrityException ? "警告" : "错误", "SATLI-lite",
                     "发送前的 JSON 工程校验未通过，请检查界面提示。");
                 await App.Logs.WriteAsync("详细", "SATLI-lite",
@@ -83,14 +84,14 @@ public sealed partial class AchievementEditorPage
             App.ViewModel.ShowInfo(LegacyBinInstallation.LockedMessage, InfoBarSeverity.Warning);
             return false;
         }
-        if (!await ConfirmIncompleteAsync("保存到本机"))
+        if (!await ConfirmIncompleteAsync(UiText.Get("SaveLocally")))
         {
             return false;
         }
         if (!await ConfirmAsync(
-                "写回本地成就文件",
-                "应用会在写回前创建可恢复备份。",
-                "确认写回"))
+                UiText.Get("ConfirmLocalAchievementWrite"),
+                UiText.Get("LocalWriteCreatesBackup"),
+                UiText.Get("ConfirmWriteBack")))
         {
             return false;
         }
@@ -116,8 +117,8 @@ public sealed partial class AchievementEditorPage
                     detailed: true);
                 App.ViewModel.ShowInfo(
                     string.IsNullOrWhiteSpace(result.RevisionWarning)
-                        ? $"已保存本地编辑并记录 Git 修订：修改 {result.ChangedFields} 个字段；备份位于 {result.Backup}"
-                        : $"已保存本地编辑：修改 {result.ChangedFields} 个字段；{result.RevisionWarning}",
+                        ? UiText.Format("LocalEditSavedWithRevision", result.ChangedFields, result.Backup)
+                        : UiText.Format("LocalEditSavedWithWarning", result.ChangedFields, result.RevisionWarning),
                     string.IsNullOrWhiteSpace(result.RevisionWarning)
                         ? InfoBarSeverity.Success
                         : InfoBarSeverity.Warning);
@@ -156,7 +157,7 @@ public sealed partial class AchievementEditorPage
     private async Task ExportAsync(string format)
     {
         if (_project is not null) return;
-        if (!await ConfirmIncompleteAsync(format == "bin" ? "导出 BIN" : "导出投稿 ZIP"))
+        if (!await ConfirmIncompleteAsync(format == "bin" ? UiText.Get("ExportBIN") : UiText.Get("ExportSubmissionZIP")))
         {
             return;
         }
@@ -182,8 +183,8 @@ public sealed partial class AchievementEditorPage
                 detailed: true);
             App.ViewModel.ShowInfo(
                 string.IsNullOrWhiteSpace(result.RevisionWarning)
-                    ? $"已导出并记录 Git 修订：{result.Output}"
-                    : $"已导出：{result.Output}；{result.RevisionWarning}",
+                    ? UiText.Format("ExportedWithRevision", result.Output)
+                    : UiText.Format("ExportedWithWarning", result.Output, result.RevisionWarning),
                 string.IsNullOrWhiteSpace(result.RevisionWarning)
                     ? InfoBarSeverity.Success
                     : InfoBarSeverity.Warning);
@@ -196,7 +197,7 @@ public sealed partial class AchievementEditorPage
 
     private Task OfferContributionAsync(SchemaEditResult result) =>
         _contributions.OfferAsync(XamlRoot, _game!, result, _project is null ? null :
-            $"来源：{_project.Source}\n获取时间：{_project.RetrievedAt:O}\n请人工审校译文；公开列表可能不含隐藏或未公开成就。");
+            UiText.Format("ProjectSourceDetails", _project.Source, _project.RetrievedAt));
     private async Task<bool> SaveDraftCheckpointAsync(bool recordHistory = true, bool force = false)
     {
         _autosave.Stop();
@@ -225,14 +226,14 @@ public sealed partial class AchievementEditorPage
                     _draftNeedsRevision = !string.IsNullOrWhiteSpace(revision.RevisionWarning);
                     if (_draftNeedsRevision)
                     {
-                        App.ViewModel.ShowInfo($"草稿已保存；{revision.RevisionWarning}", InfoBarSeverity.Warning);
+                        App.ViewModel.ShowInfo(UiText.Format("DraftSavedWithWarning", revision.RevisionWarning), InfoBarSeverity.Warning);
                         await App.Logs.WriteAsync("警告", "成就草稿", "草稿已保存，但修订历史记录未完成。");
                     }
                 }
             }
             _editState.Accept(language, snapshot);
             UpdateStatus();
-            StatusText.Text += " · 草稿已保存";
+            StatusText.Text += UiText.Get("DraftSavedSuffix");
             await App.Logs.WriteAsync("信息", "成就草稿", $"草稿已保存；成就={snapshot.Length}。");
             await App.Logs.WriteAsync("详细", "成就草稿",
                 $"草稿检查点。App ID={_inspection.AppId}；目标语言={language}。", detailed: true);
@@ -241,7 +242,7 @@ public sealed partial class AchievementEditorPage
         }
         catch (Exception exception)
         {
-            App.ViewModel.ShowInfo($"草稿保存失败：{exception.Message}", InfoBarSeverity.Error);
+            App.ViewModel.ShowInfo(UiText.Format("DraftSaveFailed", exception.Message), InfoBarSeverity.Error);
             await App.Logs.WriteAsync("错误", "成就草稿", $"保存失败；异常类型={exception.GetType().Name}。");
             return false;
         }
@@ -255,14 +256,14 @@ public sealed partial class AchievementEditorPage
             var extension = format == "bin" ? ".bin" : ".zip";
             return NativeFilePickerService.PickSaveFile(
                 App.WindowHandle,
-                format == "bin" ? "导出 Steam 成就 schema" : "导出投稿 ZIP",
+                format == "bin" ? UiText.Get("ExportSteamAchievementSchema") : UiText.Get("ExportSubmissionZIP"),
                 $"UserGameStatsSchema_{_inspection!.AppId}{extension}",
-                format == "bin" ? "Steam 成就 schema" : "投稿 ZIP",
+                format == "bin" ? UiText.Get("SteamAchievementSchema") : UiText.Get("SubmissionZip"),
                 extension);
         }
         catch (Exception exception)
         {
-            App.ViewModel.ShowInfo($"无法打开保存位置选择器：{exception.Message}", InfoBarSeverity.Error);
+            App.ViewModel.ShowInfo(UiText.Format("SavePickerFailed", exception.Message), InfoBarSeverity.Error);
             await App.Logs.WriteExceptionDetailsAsync("文件选择器", exception);
             return null;
         }

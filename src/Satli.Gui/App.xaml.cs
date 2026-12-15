@@ -6,6 +6,7 @@ using Microsoft.UI.Xaml.Media;
 using Microsoft.UI.Xaml.Navigation;
 using Microsoft.Windows.AppLifecycle;
 using Satli_Gui.Services;
+using Satli_Gui.Localization;
 using Satli_Gui.ViewModels;
 
 // To learn more about WinUI, the WinUI project structure,
@@ -33,7 +34,8 @@ public partial class App : Application
     public static Microsoft.UI.Dispatching.DispatcherQueue DispatcherQueue { get; private set; } = null!;
     public static LogService Logs { get; } = new();
     internal static GameInventoryPreloader InventoryPreloader { get; } = new(logs: Logs);
-    public static MainViewModel ViewModel { get; } = new();
+    private static readonly Lazy<MainViewModel> ViewModelInstance = new(() => new MainViewModel());
+    public static MainViewModel ViewModel => ViewModelInstance.Value;
 
     /// <summary>
     /// The native window handle (HWND). Use for file pickers,
@@ -60,6 +62,7 @@ public partial class App : Application
         }
         try
         {
+            UiText.Initialize(new SettingsService().ReadUiLanguage());
             InitializeComponent();
         }
         catch (Exception exception)

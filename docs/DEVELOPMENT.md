@@ -2,6 +2,16 @@
 
 [返回项目首页](../README.md) · [使用指南](USAGE.md)
 
+## 界面语言
+
+桌面界面可在 **设置 → 首选项 → 界面语言** 切换，重启后生效。默认跟随 Windows：中文系统使用简体中文，其余使用英文。界面语言与 Steam 成就的目标语言、译文内容及语言代码相互独立。
+
+- 桌面程序的翻译资源在 `src/Satli.Gui/Localization/Strings.resx`（简体中文及回退）和 `Strings.en-US.resx`（英文）。
+- XAML 使用 `{i18n:Loc Key=ResourceKey}`，C# 使用 `UiText.Get` 或 `UiText.Format`。新增界面文案时，两份资源使用同一键名和相同的格式参数。
+- 缺少英文词条时使用简体中文回退。成就原文、译文、自定义加载提示、GitHub 表单字段及诊断日志不会随界面语言改写。
+
+## 命令行
+
 `src/Satli.Cli.Host` 是面向源码开发与自动化的命令入口，不随桌面安装包分发。普通使用者请使用图形界面。
 
 在仓库根目录执行以下示例，按需替换 Steam 目录、SATLI 数据目录和输入文件：

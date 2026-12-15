@@ -1,6 +1,7 @@
 using System.Buffers.Binary;
 using System.Text.Json;
 using Satli_Gui.Serialization;
+using Satli_Gui.Localization;
 
 namespace Satli_Gui.Services;
 
@@ -21,7 +22,7 @@ internal static class ElevatedCliProtocol
         return JsonSerializer.Deserialize(
             payload,
             SatliJsonSerializerContext.Default.CliInvocation)
-            ?? throw new InvalidDataException("管理员工作进程收到空请求。");
+            ?? throw new InvalidDataException(UiText.Get("ElevatedWorkerEmptyRequest"));
     }
 
     public static Task WriteResponseAsync(Stream stream, ElevatedCliResponse response) =>
@@ -37,14 +38,14 @@ internal static class ElevatedCliProtocol
         return JsonSerializer.Deserialize(
             payload,
             SatliJsonSerializerContext.Default.ElevatedCliResponse)
-            ?? throw new InvalidDataException("管理员工作进程返回空响应。");
+            ?? throw new InvalidDataException(UiText.Get("ElevatedWorkerEmptyResponse"));
     }
 
     private static async Task WriteAsync(Stream stream, byte[] payload)
     {
         if (payload.Length > MaximumMessageBytes)
         {
-            throw new InvalidDataException("管理员工作进程消息超过安全大小上限。");
+            throw new InvalidDataException(UiText.Get("ElevatedWorkerPayloadTooLarge"));
         }
 
         var header = new byte[sizeof(int)];
@@ -61,7 +62,7 @@ internal static class ElevatedCliProtocol
         var length = BinaryPrimitives.ReadInt32LittleEndian(header);
         if (length <= 0 || length > MaximumMessageBytes)
         {
-            throw new InvalidDataException("管理员工作进程消息长度无效。");
+            throw new InvalidDataException(UiText.Get("ElevatedWorkerInvalidLength"));
         }
 
         var payload = new byte[length];

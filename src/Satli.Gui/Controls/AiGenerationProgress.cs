@@ -3,6 +3,7 @@ using System.Text;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Satli.Core.TranslationProjects;
+using Satli_Gui.Localization;
 
 namespace Satli_Gui.Controls;
 
@@ -19,7 +20,7 @@ internal sealed class AiGenerationProgress : StackPanel, IDisposable
     {
         IsTextSelectionEnabled = true,
         TextWrapping = TextWrapping.Wrap,
-        Text = "等待服务返回思考文本或摘要；部分接口或模型不提供。",
+        Text = UiText.Get("AiWaitingForReasoning"),
     };
     private readonly ScrollViewer _summaryScroll = new()
     {
@@ -27,9 +28,9 @@ internal sealed class AiGenerationProgress : StackPanel, IDisposable
         VerticalScrollBarVisibility = ScrollBarVisibility.Auto,
         Padding = new Thickness(0, 8, 12, 8),
     };
-    private readonly CheckBox _followLatest = new() { Content = "跟随最新内容", IsChecked = true, MinWidth = 0 };
+    private readonly CheckBox _followLatest = new() { Content = UiText.Get("AiFollowLatest"), IsChecked = true, MinWidth = 0 };
     private readonly StringBuilder _summary = new();
-    private string _stage = "正在连接服务";
+    private string _stage = UiText.Get("AiConnecting");
     private string _counts;
     private long _lastEvent;
     private int _characters;
@@ -38,7 +39,7 @@ internal sealed class AiGenerationProgress : StackPanel, IDisposable
     public AiGenerationProgress(int total, double availableHeight)
     {
         Spacing = 12;
-        _counts = $"待生成 {total} 项。";
+        _counts = UiText.Format("AiItemsToGenerate", total);
         Children.Add(new ProgressBar { IsIndeterminate = true });
         Children.Add(_stageText);
         Children.Add(_countsText);
@@ -46,7 +47,7 @@ internal sealed class AiGenerationProgress : StackPanel, IDisposable
         var summaryHeader = new Grid();
         summaryHeader.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
         summaryHeader.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
-        summaryHeader.Children.Add(new TextBlock { Text = "服务提供的思考过程 / 摘要", VerticalAlignment = VerticalAlignment.Center });
+        summaryHeader.Children.Add(new TextBlock { Text = UiText.Get("AiReasoningSummary"), VerticalAlignment = VerticalAlignment.Center });
         Grid.SetColumn(_followLatest, 1);
         summaryHeader.Children.Add(_followLatest);
         Children.Add(summaryHeader);
@@ -90,8 +91,8 @@ internal sealed class AiGenerationProgress : StackPanel, IDisposable
     {
         lock (_gate)
         {
-            _counts = $"已校验 {progress.Completed}/{progress.Total} 项；失败 {progress.Failed} 项。";
-            _stage = "批次已完成并保存";
+            _counts = UiText.Format("AiProgressValidated", progress.Completed, progress.Total, progress.Failed);
+            _stage = UiText.Get("AiBatchSaved");
             _lastEvent = _elapsed.ElapsedMilliseconds;
             if (_summary.Length > 0) { _summary.AppendLine().AppendLine(); _summaryChanged = true; }
         }
@@ -104,9 +105,9 @@ internal sealed class AiGenerationProgress : StackPanel, IDisposable
             _stageText.Text = _stage;
             _countsText.Text = _counts;
             var quiet = Math.Max(0, (_elapsed.ElapsedMilliseconds - _lastEvent) / 1000);
-            _clockText.Text = $"已用时 {_elapsed.Elapsed:mm\\:ss}"
-                + (quiet > 0 ? $" · 未收到新响应 {quiet} 秒" : "")
-                + (_characters > 0 ? $" · 本批已接收 {_characters} 字符" : "");
+            _clockText.Text = UiText.Format("AiElapsed", _elapsed.Elapsed)
+                + (quiet > 0 ? UiText.Format("AiResponseSilence", quiet) : "")
+                + (_characters > 0 ? UiText.Format("AiCharactersReceived", _characters) : "");
             if (!_summaryChanged) return;
             _summaryText.Text = _summary.ToString();
             _summaryChanged = false;

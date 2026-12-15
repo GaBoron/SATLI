@@ -4,6 +4,7 @@ using System.IO.Pipes;
 using System.Security.AccessControl;
 using System.Security.Principal;
 using Satli_Gui.Models;
+using Satli_Gui.Localization;
 
 namespace Satli_Gui.Services;
 
@@ -17,14 +18,14 @@ internal sealed class ElevatedCliRunner
         var processPath = Environment.ProcessPath;
         if (string.IsNullOrWhiteSpace(processPath))
         {
-            throw new InvalidOperationException("无法确定管理员工作进程的程序路径。");
+            throw new InvalidOperationException(UiText.Get("ElevatedWorkerPathUnknown"));
         }
 
         var pipeName = $"satli-elevated-{Guid.NewGuid():N}";
         using var pipe = CreatePipe(
             pipeName,
             WindowsIdentity.GetCurrent().User
-                ?? throw new InvalidOperationException("无法确定当前 Windows 用户。"));
+                ?? throw new InvalidOperationException(UiText.Get("ElevatedWorkerUnknownUser")));
         var startInfo = new ProcessStartInfo
         {
             FileName = processPath,
@@ -35,16 +36,16 @@ internal sealed class ElevatedCliRunner
         startInfo.ArgumentList.Add(ElevatedCliWorker.ActivationArgument);
         startInfo.ArgumentList.Add(pipeName);
 
-        onDiagnostic?.Invoke("该操作需要写入 Steam 文件，正在请求管理员权限。");
+        onDiagnostic?.Invoke(UiText.Get("SteamWritesRequireElevation"));
         Process process;
         try
         {
             process = Process.Start(startInfo)
-                ?? throw new InvalidOperationException("无法启动管理员工作进程。");
+                ?? throw new InvalidOperationException(UiText.Get("ElevatedWorkerStartFailed"));
         }
         catch (Win32Exception exception) when (exception.NativeErrorCode == 1223)
         {
-            throw new OperationCanceledException("已取消管理员权限请求。", exception);
+            throw new OperationCanceledException(UiText.Get("ElevationCancelled"), exception);
         }
 
         using (process)
@@ -60,14 +61,14 @@ internal sealed class ElevatedCliRunner
             {
                 await process.WaitForExitAsync();
                 throw new InvalidOperationException(
-                    $"管理员工作进程未返回结果（退出码 {process.ExitCode}）。",
+                    UiText.Format("ElevationResultMissing", process.ExitCode),
                     exception);
             }
 
             await process.WaitForExitAsync();
             foreach (var diagnostic in response.Diagnostics)
             {
-                onDiagnostic?.Invoke($"管理员工作进程：{diagnostic}");
+                onDiagnostic?.Invoke(UiText.Format("ElevatedWorkerDiagnostic", diagnostic));
             }
             foreach (var satliEvent in response.Events)
             {
@@ -118,7 +119,7 @@ internal sealed class ElevatedCliRunner
         if (completed == exit && !pipe.IsConnected)
         {
             throw new InvalidOperationException(
-                $"管理员工作进程在建立安全连接前退出（退出码 {process.ExitCode}）。");
+                UiText.Format("ElevationWorkerEarlyExit", process.ExitCode));
         }
         await connection;
     }

@@ -1,4 +1,5 @@
-<Page xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:models="using:Satli_Gui.Models" x:Class="Satli_Gui.Pages.TranslationProjectsPage">
+<Page xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:i18n="using:Satli_Gui.Localization" xmlns:models="using:Satli_Gui.Models" x:Class="Satli_Gui.Pages.TranslationProjectsPage">
     <Grid Padding="32,24,32,16" RowSpacing="16">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
@@ -7,20 +8,20 @@
             <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
         <StackPanel Spacing="4">
-            <TextBlock Text="翻译制作" Style="{StaticResource TitleTextBlockStyle}"/>
-            <TextBlock Text="导入 JSON、获取公开原文或继续校对已保存的译文。" Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextWrapping="Wrap"/>
+            <TextBlock Text="{i18n:Loc Key=TranslationProjects}" Style="{StaticResource TitleTextBlockStyle}"/>
+            <TextBlock Text="{i18n:Loc Key=ImportJSONRetrievePublicSourceTextOr}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextWrapping="Wrap"/>
         </StackPanel>
         <CommandBar Grid.Row="1" DefaultLabelPosition="Right">
             <CommandBar.Content>
-                <AutoSuggestBox x:Name="SearchBox" Width="280" PlaceholderText="搜索游戏或 App ID" QueryIcon="Find" TextChanged="Search_Changed"/>
+                <AutoSuggestBox x:Name="SearchBox" Width="280" PlaceholderText="{i18n:Loc Key=SearchByGameOrAppID}" QueryIcon="Find" TextChanged="Search_Changed"/>
             </CommandBar.Content>
-            <AppBarButton Icon="Add" Label="公开数据新建" Click="Public_Click"/>
-            <AppBarButton Icon="OpenFile" Label="导入 JSON" Click="Import_Click"/>
-            <AppBarButton Icon="Download" Label="在线译本" Click="Catalog_Click"/>
+            <AppBarButton Icon="Add" Label="{i18n:Loc Key=NewFromPublicData}" Click="Public_Click"/>
+            <AppBarButton Icon="OpenFile" Label="{i18n:Loc Key=ImportJSON}" Click="Import_Click"/>
+            <AppBarButton Icon="Download" Label="{i18n:Loc Key=OnlineTranslations}" Click="Catalog_Click"/>
         </CommandBar>
         <StackPanel Grid.Row="2" Spacing="8">
             <ProgressBar x:Name="Busy" IsIndeterminate="True" Visibility="Collapsed"/>
-            <Button x:Name="CancelButton" Content="取消获取" Click="Cancel_Click" Visibility="Collapsed"/>
+            <Button x:Name="CancelButton" Content="{i18n:Loc Key=CancelFetch}" Click="Cancel_Click" Visibility="Collapsed"/>
             <TextBlock x:Name="StatusText" TextWrapping="Wrap"/>
         </StackPanel>
         <Grid Grid.Row="3">
@@ -48,11 +49,11 @@
                                 </StackPanel>
                                 <TextBlock Grid.Column="1" Text="{x:Bind Status}" VerticalAlignment="Center"/>
                                 <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
-                                    <Button Content="继续编辑" Tag="{x:Bind}" Click="Resume_Click"/>
-                                    <Button Content="更多">
+                                    <Button Content="{i18n:Loc Key=ContinueEditing}" Tag="{x:Bind}" Click="Resume_Click"/>
+                                    <Button Content="{i18n:Loc Key=More}">
                                         <Button.Flyout>
                                             <MenuFlyout>
-                                                <MenuFlyoutItem Text="用 JSON 更新来源" Tag="{x:Bind}" Click="UpdateSource_Click"/>
+                                                <MenuFlyoutItem Text="{i18n:Loc Key=UpdateSourceFromJSON}" Tag="{x:Bind}" Click="UpdateSource_Click"/>
                                             </MenuFlyout>
                                         </Button.Flyout>
                                     </Button>
@@ -62,7 +63,7 @@
                     </DataTemplate>
                 </ListView.ItemTemplate>
             </ListView>
-            <TextBlock x:Name="EmptyText" Text="还没有译文草稿。可导入 JSON，或从公开数据新建。" TextWrapping="Wrap" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Visibility="Collapsed"/>
+            <TextBlock x:Name="EmptyText" Text="{i18n:Loc Key=NoTranslationDraftsYetImportJSONOr}" TextWrapping="Wrap" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Visibility="Collapsed"/>
         </Grid>
     </Grid>
 </Page>

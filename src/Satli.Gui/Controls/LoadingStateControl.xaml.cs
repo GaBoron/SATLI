@@ -2,6 +2,7 @@ using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Input;
 using Satli_Gui.Services;
+using Satli_Gui.Localization;
 
 namespace Satli_Gui.Controls;
 
@@ -71,7 +72,7 @@ public sealed partial class LoadingStateControl : UserControl
         }
         catch (Exception exception)
         {
-            TipText.Text = "Tip：成就们正在排队点名……";
+            TipText.Text = UiText.Get("TipTheAchievementsAreLiningUpFor");
             await App.Logs.WriteExceptionDetailsAsync("加载提示", exception);
         }
     }
@@ -81,7 +82,7 @@ public sealed partial class LoadingStateControl : UserControl
         _loadingTips ??= new LoadingTipService(App.ViewModel.CurrentDataDirectory);
         if (!await _loadingTips.OpenForEditingAsync())
         {
-            App.ViewModel.ShowInfo("无法打开加载提示文件。", InfoBarSeverity.Warning);
+            App.ViewModel.ShowInfo(UiText.Get("OpenLoadingTipsFailed"), InfoBarSeverity.Warning);
         }
         e.Handled = true;
     }

@@ -2,6 +2,7 @@ using Microsoft.UI.Windowing;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Navigation;
+using Satli_Gui.Localization;
 
 namespace Satli_Gui.Pages;
 
@@ -67,7 +68,7 @@ public sealed partial class AchievementEditorPage
             Title = title,
             Content = new TextBlock { Text = message, TextWrapping = TextWrapping.Wrap },
             PrimaryButtonText = primary,
-            CloseButtonText = "取消",
+            CloseButtonText = UiText.Get("Cancel"),
             DefaultButton = ContentDialogButton.Close,
         };
         return await dialog.ShowAsync() == ContentDialogResult.Primary;
@@ -88,7 +89,7 @@ public sealed partial class AchievementEditorPage
         }
         catch (Exception exception)
         {
-            App.ViewModel.ShowInfo($"成就编辑操作失败：{exception.Message}", InfoBarSeverity.Error);
+            App.ViewModel.ShowInfo(UiText.Format("AchievementEditFailed", exception.Message), InfoBarSeverity.Error);
             await App.Logs.WriteExceptionDetailsAsync("成就编辑", exception);
         }
         finally

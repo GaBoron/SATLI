@@ -2,6 +2,7 @@ using System.Text.Json;
 using Microsoft.UI.Xaml.Controls;
 using Satli_Gui.Models;
 using Satli_Gui.Services;
+using Satli_Gui.Localization;
 
 namespace Satli_Gui.ViewModels;
 
@@ -30,12 +31,12 @@ public sealed partial class TranslationManagementViewModel
             }
             else if (UpdateAvailableCount == 0 || !refreshCatalog)
             {
-                ShowInfo($"扫描完成，匹配到 {Games.Count} 个可用翻译。", InfoBarSeverity.Success);
+                ShowInfo(UiText.Format("ScanFoundTranslations", Games.Count), InfoBarSeverity.Success);
             }
         }
         catch (Exception exception)
         {
-            ShowException("扫描", exception);
+            ShowException(UiText.Get("Scan"), exception);
         }
         finally
         {
@@ -46,7 +47,7 @@ public sealed partial class TranslationManagementViewModel
 
     public async Task<IReadOnlyList<ReplacementPreview>?> PreviewInstallAsync(
         IReadOnlyList<GameItem> selected) =>
-        await PreviewCatalogEntriesAsync(selected, "正在读取待安装文件内容…");
+        await PreviewCatalogEntriesAsync(selected, UiText.Get("ReadingFilesToInstall"));
 
     public async Task<IReadOnlyList<ReplacementPreview>?> PreviewCatalogAsync(GameItem game)
     {
@@ -55,7 +56,7 @@ public sealed partial class TranslationManagementViewModel
         {
             var result = await RunPreviewAsync(
                 _arguments.CatalogJson(game, variant.VariantId, useCatalogCache: true),
-                $"正在读取云端成就（{variant.VariantId}）…");
+                UiText.Format("ReadingOnlineAchievementsVariant", variant.VariantId));
             if (result is null)
             {
                 return null;
@@ -70,7 +71,7 @@ public sealed partial class TranslationManagementViewModel
         }
 
         if (previews.Count == 0)
-            ShowInfo("当前目录未提供 JSON 预览，请刷新目录。", InfoBarSeverity.Warning);
+            ShowInfo(UiText.Get("CatalogNoJsonPreview"), InfoBarSeverity.Warning);
         return previews;
     }
 
@@ -88,7 +89,7 @@ public sealed partial class TranslationManagementViewModel
     {
         var result = await RunPreviewAsync(
             _arguments.SchemaInspect(game.AppId),
-            "正在读取当前翻译内容…");
+            UiText.Get("ReadingCurrentTranslation"));
         if (result is null)
         {
             return null;
@@ -99,7 +100,7 @@ public sealed partial class TranslationManagementViewModel
         }
         catch (Exception exception)
         {
-            ShowException("查看当前翻译", exception);
+            ShowException(UiText.Get("ViewCurrentTranslation"), exception);
             return null;
         }
     }
@@ -119,7 +120,7 @@ public sealed partial class TranslationManagementViewModel
                 selected.Select(item => item.AppId));
             var result = await RunCliAsync(
                 _arguments.Install(selected, dryRun: false, yes: true, previewContent: false),
-                "正在安装翻译…");
+                UiText.Get("InstallingTranslation"));
             var summary = InstallOperationSummary.TryCreate(result);
             if (summary is not null)
             {
@@ -142,12 +143,12 @@ public sealed partial class TranslationManagementViewModel
                 return false;
             }
             await ReloadAfterMutationAsync();
-            ShowInfo("所选翻译已安装。", InfoBarSeverity.Success);
+            ShowInfo(UiText.Get("SelectedTranslationInstalled"), InfoBarSeverity.Success);
             return true;
         }
         catch (Exception exception)
         {
-            ShowException("安装", exception);
+            ShowException(UiText.Get("Install"), exception);
             return false;
         }
         finally
@@ -162,7 +163,7 @@ public sealed partial class TranslationManagementViewModel
     {
         var result = await RunPreviewAsync(
             _arguments.Restore(selected, dryRun: true, yes: false, force, previewContent: true),
-            "正在读取待恢复文件内容…");
+            UiText.Get("ReadingFilesToRestore"));
         return result is null ? null : TryParsePreviews(result, selected);
     }
 
@@ -178,19 +179,19 @@ public sealed partial class TranslationManagementViewModel
                 selected.Select(item => item.AppId));
             var result = await RunCliAsync(
                 _arguments.Restore(selected, dryRun: false, yes: true, force, previewContent: false),
-                force ? "正在强制恢复并归档当前文件…" : "正在恢复安装前文件…");
+                force ? UiText.Get("ForceRestoringArchiving") : UiText.Get("RestoringPreInstallFile"));
             if (!result.IsSuccess)
             {
                 ShowResultError(result);
                 return false;
             }
             await ReloadAfterMutationAsync();
-            ShowInfo(force ? "已归档当前文件并完成恢复。" : "已恢复安装前文件。", InfoBarSeverity.Success);
+            ShowInfo(force ? UiText.Get("FileArchivedAndRestored") : UiText.Get("PreInstallFileRestored"), InfoBarSeverity.Success);
             return true;
         }
         catch (Exception exception)
         {
-            ShowException("恢复", exception);
+            ShowException(UiText.Get("Restore"), exception);
             return false;
         }
         finally
@@ -209,18 +210,18 @@ public sealed partial class TranslationManagementViewModel
         {
             var result = await RunCliAsync(
                 _arguments.PetitionExport(appId, outputPath),
-                $"正在导出 App ID {appId} 的翻译请愿文件…");
+                UiText.Format("ExportingPetitionForApp", appId));
             if (!result.IsSuccess)
             {
                 ShowResultError(result);
                 return false;
             }
-            ShowInfo($"翻译请愿 ZIP 已导出：{outputPath}", InfoBarSeverity.Success);
+            ShowInfo(UiText.Format("PetitionZipExported", outputPath), InfoBarSeverity.Success);
             return true;
         }
         catch (Exception exception)
         {
-            ShowException("导出请愿文件", exception);
+            ShowException(UiText.Get("ExportPetitionFiles"), exception);
             return false;
         }
         finally
@@ -247,7 +248,7 @@ public sealed partial class TranslationManagementViewModel
         }
         catch (Exception exception)
         {
-            ShowException("预览", exception);
+            ShowException(UiText.Get("Preview"), exception);
             return null;
         }
         finally
@@ -266,20 +267,20 @@ public sealed partial class TranslationManagementViewModel
         }
         catch (Exception exception)
         {
-            ShowException("替换预览", exception);
+            ShowException(UiText.Get("ReplacementPreview"), exception);
             return null;
         }
     }
 
     private async Task<bool> RefreshCatalogCoreAsync()
     {
-        var result = await RunCliAsync(_arguments.CacheRefresh(), "正在刷新云端翻译索引…");
+        var result = await RunCliAsync(_arguments.CacheRefresh(), UiText.Get("RefreshingOnlineTranslationCatalog"));
         if (result.IsSuccess)
         {
             return true;
         }
         ShowInfo(
-            "云端索引刷新失败，将尝试使用已验证的本地缓存。" + Environment.NewLine + ResultError(result),
+            UiText.Get("CatalogRefreshFailedUseCache") + Environment.NewLine + ResultError(result),
             InfoBarSeverity.Warning);
         return false;
     }
@@ -291,7 +292,7 @@ public sealed partial class TranslationManagementViewModel
         {
             ShowInfo(steamLibraryWarning, InfoBarSeverity.Warning);
         }
-        var result = await RunCliAsync(arguments, "正在扫描本地 Steam 数据…");
+        var result = await RunCliAsync(arguments, UiText.Get("ScanningLocalSteamData"));
         if (!result.IsSuccess)
         {
             throw new InvalidOperationException(ResultError(result));
@@ -315,7 +316,7 @@ public sealed partial class TranslationManagementViewModel
 
     private async Task LoadManagedCoreAsync(bool forceOffline = false)
     {
-        var result = await RunCliAsync(_arguments.Status(forceOffline), "正在读取安装状态…");
+        var result = await RunCliAsync(_arguments.Status(forceOffline), UiText.Get("ReadingInstallationStatus"));
         if (!result.IsSuccess)
         {
             throw new InvalidOperationException(ResultError(result));

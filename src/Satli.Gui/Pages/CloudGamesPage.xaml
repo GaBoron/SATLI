@@ -3,6 +3,7 @@
     x:Class="Satli_Gui.Pages.CloudGamesPage"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:i18n="using:Satli_Gui.Localization"
     xmlns:controls="using:Satli_Gui.Controls"
     xmlns:models="using:Satli_Gui.Models">
     <Grid Padding="32,24,32,16" RowSpacing="16">
@@ -14,8 +15,8 @@
             <RowDefinition Height="Auto" />
         </Grid.RowDefinitions>
         <StackPanel Spacing="4">
-            <TextBlock Text="云端游戏" Style="{StaticResource TitleTextBlockStyle}" />
-            <TextBlock Text="查看云端翻译目录收录的全部翻译及其当前状态。" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+            <TextBlock Text="{i18n:Loc Key=OnlineGames}" Style="{StaticResource TitleTextBlockStyle}" />
+            <TextBlock Text="{i18n:Loc Key=BrowseTranslationsInTheOnlineCatalogAnd}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
         </StackPanel>
         <CommandBar Grid.Row="1" DefaultLabelPosition="Right" IsDynamicOverflowEnabled="True">
             <CommandBar.Content>
@@ -26,7 +27,7 @@
                         Height="40"
                         VerticalAlignment="Center"
                         Style="{StaticResource ToolbarSearchBoxStyle}"
-                        PlaceholderText="搜索游戏名称或 App ID"
+                        PlaceholderText="{i18n:Loc Key=SearchByGameNameOrAppID}"
                         QueryIcon="Find"
                         Text="{x:Bind ViewModel.SearchText, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
                     <ComboBox
@@ -38,7 +39,7 @@
                         SelectedItem="{x:Bind ViewModel.SelectedFilterOption, Mode=TwoWay}" />
                 </StackPanel>
             </CommandBar.Content>
-            <AppBarButton Icon="Refresh" Label="刷新索引" Click="Refresh_Click" />
+            <AppBarButton Icon="Refresh" Label="{i18n:Loc Key=RefreshCatalog}" Click="Refresh_Click" />
         </CommandBar>
         <ProgressBar
             Grid.Row="2"
@@ -46,7 +47,7 @@
             IsIndeterminate="{x:Bind ViewModel.Loading.IsIndeterminate, Mode=OneWay}"
             Maximum="{x:Bind ViewModel.Loading.Maximum, Mode=OneWay}"
             Value="{x:Bind ViewModel.Loading.Value, Mode=OneWay}"
-            AutomationProperties.Name="云端游戏加载进度" />
+            AutomationProperties.Name="{i18n:Loc Key=OnlineGameLoadingProgress}" />
         <Grid Grid.Row="3">
         <ListView
             ItemsSource="{x:Bind ViewModel.VisibleGames, Mode=OneWay}"
@@ -82,11 +83,11 @@
                                 HasBin="{x:Bind HasBinAsset}"
                                 HasJson="{x:Bind HasJsonAsset}" />
                             <CommandBar Grid.Column="2" VerticalAlignment="Center" DefaultLabelPosition="Right" IsDynamicOverflowEnabled="True">
-                                <AppBarButton Icon="Download" Label="安装" Click="Install_Click" Tag="{x:Bind}" AutomationProperties.Name="选择 BIN 或 JSON 安装方式" />
-                                <AppBarButton Icon="View" Label="查看成就" Click="ViewAchievements_Click" Tag="{x:Bind}" IsEnabled="{x:Bind HasJsonAsset}" />
+                                <AppBarButton Icon="Download" Label="{i18n:Loc Key=Install}" Click="Install_Click" Tag="{x:Bind}" AutomationProperties.Name="{i18n:Loc Key=ChooseBINOrJSONInstallation}" />
+                                <AppBarButton Icon="View" Label="{i18n:Loc Key=ViewAchievements}" Click="ViewAchievements_Click" Tag="{x:Bind}" IsEnabled="{x:Bind HasJsonAsset}" />
                                 <CommandBar.SecondaryCommands>
-                                    <AppBarButton Icon="Refresh" Label="查询 lite 状态" Click="LiteStatus_Click" Tag="{x:Bind}" />
-                                    <AppBarButton Icon="Help" Label="报告" Click="Report_Click" Tag="{x:Bind}" />
+                                    <AppBarButton Icon="Refresh" Label="{i18n:Loc Key=CheckLiteStatus}" Click="LiteStatus_Click" Tag="{x:Bind}" />
+                                    <AppBarButton Icon="Help" Label="{i18n:Loc Key=Report}" Click="Report_Click" Tag="{x:Bind}" />
                                 </CommandBar.SecondaryCommands>
                             </CommandBar>
                         </Grid>
@@ -101,8 +102,8 @@
                 Spacing="8"
                 Visibility="{x:Bind ViewModel.EmptyStateVisibility, Mode=OneWay}">
                 <FontIcon Glyph="&#xE8FD;" FontSize="32" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
-                <TextBlock Text="当前分类或搜索条件下没有云端游戏" Style="{StaticResource SubtitleTextBlockStyle}" />
-                <TextBlock Text="可切换已安装或未安装分类，也可修改搜索条件。" HorizontalAlignment="Center" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                <TextBlock Text="{i18n:Loc Key=NoOnlineGamesMatchThisFilterOr}" Style="{StaticResource SubtitleTextBlockStyle}" />
+                <TextBlock Text="{i18n:Loc Key=SwitchBetweenInstalledAndUninstalledGamesOr}" HorizontalAlignment="Center" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
             </StackPanel>
         </Grid>
         <TextBlock Grid.Row="4" Text="{x:Bind ViewModel.StatusMessage, Mode=OneWay}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Style="{StaticResource CaptionTextBlockStyle}" />

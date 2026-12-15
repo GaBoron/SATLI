@@ -3,6 +3,7 @@ using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Satli_Gui.Models;
 using Satli_Gui.Services;
+using Satli_Gui.Localization;
 
 namespace Satli_Gui.Pages;
 
@@ -148,16 +149,16 @@ public sealed partial class AchievementEditorPage
             return true;
         }
         return await ConfirmAsync(
-            "目标语言内容不完整",
-            $"缺少名称 {gaps.MissingNames} 项，缺少说明 {gaps.MissingDescriptions} 项。仍要{action}吗？",
-            "继续");
+            UiText.Get("TargetLanguageIncomplete"),
+            UiText.Format("TargetLanguageGaps", gaps.MissingNames, gaps.MissingDescriptions, action),
+            UiText.Get("Continue"));
     }
 
     private void UpdateStatus()
     {
         if (_inspection is null)
         {
-            StatusText.Text = "正在加载…";
+            StatusText.Text = UiText.Get("LoadingEllipsis");
             return;
         }
         StatusText.Text = AchievementEditorPresentation.BuildStatus(

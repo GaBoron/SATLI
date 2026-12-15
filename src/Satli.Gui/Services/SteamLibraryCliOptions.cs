@@ -1,4 +1,5 @@
 using Satli_Gui.Models;
+using Satli_Gui.Localization;
 
 namespace Satli_Gui.Services;
 
@@ -15,7 +16,7 @@ public static class SteamLibraryCliOptions
         }
         if (!SteamLibrarySettingsValidator.IsConfigured(steamLibrary))
         {
-            return "Steam 游戏库补全已开启，但 API Key 或 SteamID64 尚未填写完整；本次仅使用本地扫描。";
+            return UiText.Get("SteamLibraryCredentialsIncomplete");
         }
         arguments.Add("--include-owned-games");
         arguments.Add("--owned-account");

@@ -1,4 +1,5 @@
-<UserControl xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" x:Class="Satli_Gui.Controls.AiSettingsControl">
+<UserControl xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:i18n="using:Satli_Gui.Localization" x:Class="Satli_Gui.Controls.AiSettingsControl">
     <StackPanel Spacing="8">
         <Border Style="{StaticResource SettingsCardStyle}">
             <StackPanel>
@@ -8,19 +9,19 @@
                         <ColumnDefinition Width="Auto"/>
                     </Grid.ColumnDefinitions>
                     <StackPanel Spacing="3" VerticalAlignment="Center">
-                        <TextBlock Text="AI 服务" Style="{StaticResource BodyStrongTextBlockStyle}"/>
-                        <TextBlock Text="连接你选择的服务商或兼容接口。" Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextWrapping="Wrap"/>
+                        <TextBlock Text="{i18n:Loc Key=AIService}" Style="{StaticResource BodyStrongTextBlockStyle}"/>
+                        <TextBlock Text="{i18n:Loc Key=ConnectToYourChosenProviderOrA}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextWrapping="Wrap"/>
                     </StackPanel>
-                    <ComboBox Grid.Column="1" x:Name="ProtocolBox" Width="260" VerticalAlignment="Center" SelectedIndex="0" SelectionChanged="Protocol_Changed" AutomationProperties.Name="AI 接口类型">
+                    <ComboBox Grid.Column="1" x:Name="ProtocolBox" Width="260" VerticalAlignment="Center" SelectedIndex="0" SelectionChanged="Protocol_Changed" AutomationProperties.Name="{i18n:Loc Key=AIAPIType}">
                         <ComboBoxItem Content="OpenAI Responses" Tag="responses"/>
-                        <ComboBoxItem Content="OpenAI Chat Completions / 兼容接口" Tag="chat"/>
-                        <ComboBoxItem Content="Anthropic Messages / 兼容接口" Tag="anthropic"/>
+                        <ComboBoxItem Content="{i18n:Loc Key=OpenAIChatCompletionsCompatibleAPI}" Tag="chat"/>
+                        <ComboBoxItem Content="{i18n:Loc Key=AnthropicMessagesCompatibleAPI}" Tag="anthropic"/>
                     </ComboBox>
                 </Grid>
                 <Border Height="1" Background="{ThemeResource CardStrokeColorDefaultBrush}"/>
                 <StackPanel Padding="20,16" Spacing="12">
-                    <TextBox x:Name="EndpointBox" Header="接口地址" PlaceholderText="完整 HTTPS 地址"/>
-                    <TextBox x:Name="ModelBox" Header="模型" PlaceholderText="服务商提供的模型 ID"/>
+                    <TextBox x:Name="EndpointBox" Header="{i18n:Loc Key=APIEndpoint}" PlaceholderText="{i18n:Loc Key=FullHTTPSURL}"/>
+                    <TextBox x:Name="ModelBox" Header="{i18n:Loc Key=Model}" PlaceholderText="{i18n:Loc Key=ModelIDProvidedByTheService}"/>
                 </StackPanel>
             </StackPanel>
         </Border>
@@ -32,25 +33,25 @@
                         <ColumnDefinition Width="Auto"/>
                     </Grid.ColumnDefinitions>
                     <StackPanel Spacing="3" VerticalAlignment="Center">
-                        <TextBlock Text="API 密钥" Style="{StaticResource BodyStrongTextBlockStyle}"/>
+                        <TextBlock Text="{i18n:Loc Key=APIKey}" Style="{StaticResource BodyStrongTextBlockStyle}"/>
                         <TextBlock x:Name="KeyStatus" Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextWrapping="Wrap"/>
                     </StackPanel>
-                    <PasswordBox Grid.Column="1" x:Name="KeyBox" Width="260" VerticalAlignment="Center" PlaceholderText="留空保留已保存密钥" AutomationProperties.Name="AI API 密钥"/>
+                    <PasswordBox Grid.Column="1" x:Name="KeyBox" Width="260" VerticalAlignment="Center" PlaceholderText="{i18n:Loc Key=LeaveBlankToKeepTheSavedKey}" AutomationProperties.Name="{i18n:Loc Key=AIAPIKey}"/>
                 </Grid>
-                <TextBlock Margin="20,0,20,16" Text="仅当前 Windows 用户可解密。更换服务地址或接口类型时需重新填写。" Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextWrapping="Wrap"/>
+                <TextBlock Margin="20,0,20,16" Text="{i18n:Loc Key=OnlyTheCurrentWindowsUserCanDecrypt}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextWrapping="Wrap"/>
             </StackPanel>
         </Border>
         <Border Style="{StaticResource SettingsCardStyle}">
             <StackPanel Padding="20,16" Spacing="8">
-                <CheckBox x:Name="StructuredBox" Content="优先使用结构化译文输出" IsChecked="True"/>
-                <CheckBox x:Name="SearchBox" Content="允许联网查证术语（Responses / Anthropic）"/>
-                <TextBlock Text="调用和搜索可能产生费用，仅向所选服务发送游戏信息及多语言成就文本。生成结果需人工校对。" Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextWrapping="Wrap"/>
+                <CheckBox x:Name="StructuredBox" Content="{i18n:Loc Key=PreferStructuredTranslationOutput}" IsChecked="True"/>
+                <CheckBox x:Name="SearchBox" Content="{i18n:Loc Key=AllowWebLookupForTerminologyResponsesAnthropic}"/>
+                <TextBlock Text="{i18n:Loc Key=RequestsAndSearchesMayIncurChargesOnly}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextWrapping="Wrap"/>
             </StackPanel>
         </Border>
         <StackPanel Orientation="Horizontal" Spacing="8" Margin="0,4,0,0">
-            <Button Content="保存 AI 设置" Click="Save_Click"/>
-            <Button Content="清除密钥" Click="Clear_Click"/>
-            <Button x:Name="TestButton" Content="测试模型（会调用 API）" Click="Test_Click"/>
+            <Button Content="{i18n:Loc Key=SaveAISettings}" Click="Save_Click"/>
+            <Button Content="{i18n:Loc Key=ClearKey}" Click="Clear_Click"/>
+            <Button x:Name="TestButton" Content="{i18n:Loc Key=TestModelCallsTheAPI}" Click="Test_Click"/>
         </StackPanel>
         <TextBlock x:Name="StatusText" Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextWrapping="Wrap"/>
     </StackPanel>

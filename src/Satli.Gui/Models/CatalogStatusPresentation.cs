@@ -1,40 +1,42 @@
+using Satli_Gui.Localization;
+
 namespace Satli_Gui.Models;
 
 public static class CatalogStatusPresentation
 {
     public static string Label(string status) => Normalize(status) switch
     {
-        "current" => "可用",
-        "possibly-outdated" or "outdated" or "stale" => "可能过期",
-        "possibly-ineffective" or "possibly-not-working" or "may-not-work" => "可能不生效",
-        "ineffective" or "not-working" or "broken" or "invalid" => "已失效",
-        "pending" or "pending-review" or "under-review" or "reviewing" => "审核中",
-        "unavailable" or "disabled" => "不可用",
-        "deprecated" or "retired" => "已停用",
-        "unlisted" or "missing" => "未收录",
-        "unknown" => "收录状态未知",
-        _ => "未知状态",
+        "current" => UiText.Get("CatalogStatusCurrent"),
+        "possibly-outdated" or "outdated" or "stale" => UiText.Get("CatalogStatusPossiblyOutdated"),
+        "possibly-ineffective" or "possibly-not-working" or "may-not-work" => UiText.Get("CatalogStatusPossiblyIneffective"),
+        "ineffective" or "not-working" or "broken" or "invalid" => UiText.Get("CatalogStatusBroken"),
+        "pending" or "pending-review" or "under-review" or "reviewing" => UiText.Get("CatalogStatusPending"),
+        "unavailable" or "disabled" => UiText.Get("CatalogStatusUnavailable"),
+        "deprecated" or "retired" => UiText.Get("CatalogStatusRetired"),
+        "unlisted" or "missing" => UiText.Get("CatalogStatusUnlisted"),
+        "unknown" => UiText.Get("CatalogStatusNotKnown"),
+        _ => UiText.Get("CatalogStatusUnrecognized"),
     };
 
     public static string Warning(string status) => Normalize(status) switch
     {
         "possibly-outdated" or "outdated" or "stale" =>
-            "该翻译可能已经过期，安装前请确认它仍适用于当前游戏版本。",
+            UiText.Get("CatalogOutdatedWarning"),
         "possibly-ineffective" or "possibly-not-working" or "may-not-work" =>
-            "该翻译可能无法在当前游戏版本中生效。",
+            UiText.Get("CatalogIneffectiveWarning"),
         "ineffective" or "not-working" or "broken" or "invalid" =>
-            "该翻译已标记为失效，不建议安装。",
+            UiText.Get("CatalogBrokenWarning"),
         "pending" or "pending-review" or "under-review" or "reviewing" =>
-            "该翻译仍在审核中，当前不建议安装。",
+            UiText.Get("CatalogPendingWarning"),
         "unavailable" or "disabled" =>
-            "该翻译当前不可用。",
+            UiText.Get("CatalogUnavailableWarning"),
         "deprecated" or "retired" =>
-            "该翻译已经停用，不建议继续安装。",
+            UiText.Get("CatalogRetiredWarning"),
         "unlisted" or "missing" =>
-            "云端索引未收录，当前没有可安装的社区翻译。",
+            UiText.Get("CatalogUnlistedWarning"),
         "unknown" =>
-            "当前无法读取云端翻译目录，因此不能确认该游戏是否已经收录。",
-        _ => "云端索引返回了未识别的状态，当前不建议安装。",
+            UiText.Get("CatalogUnknownWarning"),
+        _ => UiText.Get("CatalogUnrecognizedWarning"),
     };
 
     private static string Normalize(string status) =>

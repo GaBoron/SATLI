@@ -2,6 +2,7 @@ using System.Text;
 using System.Text.Json;
 using Satli.Core.FileSystem;
 using Satli_Gui.Models;
+using Satli_Gui.Localization;
 using Satli_Gui.Serialization;
 
 namespace Satli_Gui.Services;
@@ -27,6 +28,26 @@ public sealed class SettingsService
 
     public string SettingsPath => _path;
 
+    internal string ReadUiLanguage()
+    {
+        // Select the UI resources before creating any XAML or view models.
+        // Do not decrypt credentials or run settings migrations for this lookup.
+        try
+        {
+            using var stream = File.OpenRead(_path);
+            using var document = JsonDocument.Parse(stream);
+            return document.RootElement.ValueKind == JsonValueKind.Object
+                && document.RootElement.TryGetProperty(nameof(GuiSettings.UiLanguage), out var value)
+                && value.ValueKind == JsonValueKind.String
+                ? UiText.Normalize(value.GetString())
+                : UiText.SystemLanguage;
+        }
+        catch (Exception exception) when (exception is IOException or UnauthorizedAccessException or JsonException)
+        {
+            return UiText.SystemLanguage;
+        }
+    }
+
     public async Task<GuiSettings> LoadAsync()
     {
         if (!File.Exists(_path))
@@ -51,6 +72,7 @@ public sealed class SettingsService
                 migratedDataDirectory,
                 StringComparison.Ordinal);
             settings.DataDirectory = migratedDataDirectory;
+            settings.UiLanguage = UiText.Normalize(settings.UiLanguage);
             var material = WindowMaterialService.Normalize(settings.Material);
             requiresRewrite |= !string.Equals(settings.Material, material, StringComparison.Ordinal);
             settings.Material = material;
@@ -102,6 +124,7 @@ public sealed class SettingsService
                     DataDirectory = settings.DataDirectory,
                     Offline = settings.Offline,
                     UseLegacyBinInstallation = settings.UseLegacyBinInstallation,
+                    UiLanguage = UiText.Normalize(settings.UiLanguage),
                     Theme = settings.Theme,
                     Material = WindowMaterialService.Normalize(settings.Material),
                     LoggingEnabled = settings.LoggingEnabled,

@@ -1,5 +1,6 @@
 using System.Text.RegularExpressions;
 using Satli_Gui.Models;
+using Satli_Gui.Localization;
 
 namespace Satli_Gui.Services;
 
@@ -35,7 +36,7 @@ public static partial class AchievementEditorPresentation
         language = value?.Trim().ToLowerInvariant() ?? string.Empty;
         if (!LanguagePattern().IsMatch(language) || language is "token" or "tokens")
         {
-            error = $"无效的 Steam 语言代码：{language}";
+            error = UiText.Format("InvalidSteamLanguageCode", language);
             return false;
         }
         error = string.Empty;
@@ -69,9 +70,9 @@ public static partial class AchievementEditorPresentation
         bool hasUnsavedChanges)
     {
         var gaps = CountGaps(rows);
-        return $"目标语言 {targetLanguage} · 显示 {visibleCount}/{rows.Count} · " +
-            $"缺少名称 {gaps.MissingNames} · 缺少说明 {gaps.MissingDescriptions}" +
-            (hasUnsavedChanges ? " · 有未保存修改" : string.Empty);
+        return UiText.Format("AchievementFilterSummary", targetLanguage, visibleCount, rows.Count) +
+            UiText.Format("AchievementMissingFields", gaps.MissingNames, gaps.MissingDescriptions) +
+            (hasUnsavedChanges ? UiText.Get("AchievementHasUnsavedChanges") : string.Empty);
     }
 
     [GeneratedRegex("^[a-z][a-z0-9_]{1,31}$", RegexOptions.CultureInvariant)]

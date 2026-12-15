@@ -3,6 +3,7 @@ using Microsoft.UI.Xaml.Automation;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Media;
 using Satli_Gui.Models;
+using Satli_Gui.Localization;
 
 namespace Satli_Gui.Services;
 
@@ -31,11 +32,11 @@ public static class ReplacementConfirmationDialog
             previews,
             title,
             confirmText: null,
-            readOnlyExplanation: "预览所选译本的成就名称与描述。");
+            readOnlyExplanation: UiText.Get("TranslationPreviewIntro"));
 
     public static Task<bool> ConfirmJsonAsync(XamlRoot root, ReplacementPreview preview, string language) =>
-        ShowCoreAsync(root, [preview], $"使用 lite · {preview.GameName}", "应用 JSON",
-            $"将向 SATLI-lite 导入并请求启用 {language} 译文。此操作不修改 Steam BIN，也不创建 BIN 安装或备份记录。若 lite 已有译本，下一步会单独确认覆盖。");
+        ShowCoreAsync(root, [preview], UiText.Format("UseLiteForGame", preview.GameName), UiText.Get("ApplyJson"),
+            UiText.Format("ApplyLiteJsonExplanation", language));
 
     private static async Task<bool> ShowCoreAsync(
         XamlRoot xamlRoot,
@@ -59,8 +60,8 @@ public static class ReplacementConfirmationDialog
         var explanation = new TextBlock
         {
             Text = readOnlyExplanation ?? (confirmText is null
-                ? readOnlyExplanation ?? "下表来自 Steam 当前使用的 BIN 文件，并已通过 Binary KeyValues 字节级 roundtrip 校验。语言列表由该 BIN 的名称和说明字段自动扫描生成。"
-                : "下表来自即将写入的 BIN 文件，并已通过 Binary KeyValues 字节级 roundtrip 校验。语言列表由该 BIN 的名称和说明字段自动扫描生成。"),
+                ? readOnlyExplanation ?? UiText.Get("CurrentBinPreviewSource")
+                : UiText.Get("ReplacementBinPreviewSource")),
             TextWrapping = TextWrapping.Wrap,
             Foreground = Application.Current.Resources["TextFillColorSecondaryBrush"] as Brush,
         };
@@ -70,7 +71,7 @@ public static class ReplacementConfirmationDialog
             DisplayMemberPath = nameof(SteamLanguageOption.DisplayName),
             HorizontalAlignment = HorizontalAlignment.Left,
         };
-        AutomationProperties.SetName(languageBox, "选择成就显示语言");
+        AutomationProperties.SetName(languageBox, UiText.Get("SelectAchievementDisplayLanguage"));
         var languageBar = new StackPanel
         {
             Orientation = Orientation.Horizontal,
@@ -79,7 +80,7 @@ public static class ReplacementConfirmationDialog
         };
         languageBar.Children.Add(new TextBlock
         {
-            Text = "显示语言",
+            Text = UiText.Get("AchievementDisplayLanguage"),
             VerticalAlignment = VerticalAlignment.Center,
         });
         languageBar.Children.Add(languageBox);
@@ -88,11 +89,11 @@ public static class ReplacementConfirmationDialog
         {
             VerticalAlignment = VerticalAlignment.Stretch,
         };
-        var previous = new Button { Content = "上一页" };
-        var next = new Button { Content = "下一页" };
+        var previous = new Button { Content = UiText.Get("PreviousPage") };
+        var next = new Button { Content = UiText.Get("NextPage") };
         var pageText = new TextBlock { VerticalAlignment = VerticalAlignment.Center };
-        AutomationProperties.SetName(previous, "显示上一个游戏");
-        AutomationProperties.SetName(next, "显示下一个游戏");
+        AutomationProperties.SetName(previous, UiText.Get("ShowPreviousGame"));
+        AutomationProperties.SetName(next, UiText.Get("ShowNextGame"));
 
         void RenderTable()
         {
@@ -108,9 +109,9 @@ public static class ReplacementConfirmationDialog
         {
             var preview = previews[page];
             heading.Text = preview.DeletesTarget
-                ? $"{preview.GameName} · App ID {preview.AppId} · 将删除当前文件"
-                : $"{preview.GameName} · App ID {preview.AppId} · {preview.VariantId} · {preview.AchievementCount} 项成就";
-            pageText.Text = $"第 {page + 1} / {previews.Count} 页";
+                ? UiText.Format("RestoreWillDeleteFile", preview.GameName, preview.AppId)
+                : UiText.Format("GamePreviewSummary", preview.GameName, preview.AppId, preview.VariantId, preview.AchievementCount);
+            pageText.Text = UiText.Format("PageNumberFormat", page + 1, previews.Count);
             previous.IsEnabled = page > 0;
             next.IsEnabled = page + 1 < previews.Count;
 
@@ -193,7 +194,7 @@ public static class ReplacementConfirmationDialog
             Title = title,
             Content = content,
             PrimaryButtonText = confirmText ?? string.Empty,
-            CloseButtonText = confirmText is null ? "关闭" : "取消",
+            CloseButtonText = confirmText is null ? UiText.Get("Close") : UiText.Get("Cancel"),
             DefaultButton = confirmText is null ? ContentDialogButton.Close : ContentDialogButton.Primary,
         };
 
@@ -235,13 +236,13 @@ public static class ReplacementConfirmationDialog
                 IsOpen = true,
                 IsClosable = false,
                 Severity = InfoBarSeverity.Warning,
-                Title = "恢复目标为空",
-                Message = "安装前不存在原始 BIN 文件。确认恢复后，软件将删除 SATLI 安装的当前文件。",
+                Title = UiText.Get("NoOriginalBinToRestore"),
+                Message = UiText.Get("RestoreDeletesInstalledBin"),
             };
         }
 
         var rows = new StackPanel { Spacing = 1 };
-        rows.Children.Add(BuildRow("#", "成就 ID", "名称", "说明", isHeader: true));
+        rows.Children.Add(BuildRow("#", UiText.Get("AchievementId"), UiText.Get("AchievementName"), UiText.Get("AchievementDescription"), isHeader: true));
         foreach (var row in preview.Rows)
         {
             var translation = row.TranslationFor(language);
@@ -256,7 +257,7 @@ public static class ReplacementConfirmationDialog
         {
             rows.Children.Add(new TextBlock
             {
-                Text = "此 BIN 中没有识别到成就记录。",
+                Text = UiText.Get("NoAchievementsInBin"),
                 Padding = new Thickness(10),
                 TextWrapping = TextWrapping.Wrap,
             });

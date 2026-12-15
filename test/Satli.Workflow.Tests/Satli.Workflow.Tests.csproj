@@ -12,6 +12,12 @@
     <PackageReference Include="xunit" Version="2.9.3" />
     <PackageReference Include="xunit.runner.visualstudio" Version="3.1.5" PrivateAssets="all" />
     <ProjectReference Include="../../src/Satli.Core/Satli.Core.csproj" />
+    <!-- These workflows are source-linked so the tests can run without launching WinUI. -->
+    <Compile Include="../../src/Satli.Gui/Localization/UiText.cs" Link="UiText.cs" />
+    <EmbeddedResource Include="../../src/Satli.Gui/Localization/Strings.resx"
+                      ManifestResourceName="Satli_Gui.Localization.Strings" />
+    <EmbeddedResource Include="../../src/Satli.Gui/Localization/Strings.en-US.resx"
+                      ManifestResourceName="Satli_Gui.Localization.Strings.en-US" />
     <Compile Include="../../src/Satli.Gui/Services/SteamMutationWorkflow.cs" Link="SteamMutationWorkflow.cs" />
     <Compile Include="../../src/Satli.Gui/Services/SteamProcessController.cs" Link="SteamProcessController.cs" />
     <Compile Include="../../src/Satli.Gui/Services/LiteComponentSetupWorkflow.cs" Link="LiteComponentSetupWorkflow.cs" />

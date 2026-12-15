@@ -5,6 +5,7 @@ using Microsoft.UI.Xaml.Navigation;
 using Satli.Core.TranslationProjects;
 using Satli_Gui.Models;
 using Satli_Gui.Services;
+using Satli_Gui.Localization;
 
 namespace Satli_Gui.Pages;
 
@@ -12,10 +13,10 @@ public sealed partial class TranslationProjectsPage : Page
 {
     private CancellationTokenSource? _operation;
     private readonly TextBox AppIdBox = new() { Header = "Steam App ID" };
-    private readonly TextBox GameNameBox = new() { Header = "游戏名称（可选）" };
-    private readonly TextBox VariantBox = new() { Header = "译本版本", Text = "default" };
-    private readonly ComboBox TargetBox = new() { Header = "目标语言", DisplayMemberPath = "DisplayName", HorizontalAlignment = HorizontalAlignment.Stretch };
-    private readonly TextBox SourceLanguageBox = new() { Header = "原文语言（1–4 种，以逗号分隔）", Text = "english" };
+    private readonly TextBox GameNameBox = new() { Header = UiText.Get("GameNameOptional") };
+    private readonly TextBox VariantBox = new() { Header = UiText.Get("TranslationVersion2"), Text = "default" };
+    private readonly ComboBox TargetBox = new() { Header = UiText.Get("TargetLanguage"), DisplayMemberPath = "DisplayName", HorizontalAlignment = HorizontalAlignment.Stretch };
+    private readonly TextBox SourceLanguageBox = new() { Header = UiText.Get("SourceLanguagesInput"), Text = "english" };
     private readonly StackPanel CreationForm = new() { Spacing = 12 };
     private IReadOnlyList<TranslationProjectItem> _projects = [];
 
@@ -49,7 +50,7 @@ public sealed partial class TranslationProjectsPage : Page
             ApplySearch();
             if (result.Failed > 0)
             {
-                StatusText.Text = $"有 {result.Failed} 个草稿无法读取，原文件已保留。";
+                StatusText.Text = UiText.Format("UnreadableDraftsKept", result.Failed);
                 await App.Logs.WriteAsync("警告", "翻译制作", $"跳过无法读取的草稿：{result.Failed} 个。");
             }
         }
@@ -78,8 +79,8 @@ public sealed partial class TranslationProjectsPage : Page
             XamlRoot = XamlRoot,
             Title = title,
             Content = new ScrollViewer { Content = CreationForm, MaxHeight = 470 },
-            PrimaryButtonText = "继续",
-            CloseButtonText = "取消",
+            PrimaryButtonText = UiText.Get("Continue"),
+            CloseButtonText = UiText.Get("Cancel"),
             DefaultButton = ContentDialogButton.Close
         };
         try { return await dialog.ShowAsync() == ContentDialogResult.Primary; }
@@ -92,19 +93,19 @@ public sealed partial class TranslationProjectsPage : Page
         var variant = VariantBox.Text.Trim();
         if (!uint.TryParse(appId, out var id) || id == 0 || id.ToString() != appId
             || !System.Text.RegularExpressions.Regex.IsMatch(variant, @"\A[a-z0-9][a-z0-9-]{0,63}\z"))
-            throw new InvalidDataException("请输入有效的 App ID 和译本版本。");
+            throw new InvalidDataException(UiText.Get("InvalidAppIdOrVariant"));
         return new TranslationProject
         {
             AppId = appId,
             VariantId = variant,
             TargetLanguage = Target,
-            GameName = string.IsNullOrWhiteSpace(GameNameBox.Text) ? $"Steam 游戏 {appId}" : GameNameBox.Text.Trim(),
+            GameName = string.IsNullOrWhiteSpace(GameNameBox.Text) ? UiText.Format("SteamGameNameFallback", appId) : GameNameBox.Text.Trim(),
         };
     }
 
     private async void Public_Click(object sender, RoutedEventArgs e)
     {
-        if (!await ConfigureAsync("从 Steam 公开数据新建", true, true)) return;
+        if (!await ConfigureAsync(UiText.Get("NewProjectFromSteamData"), true, true)) return;
         await RunAsync(async token =>
         {
             var pending = NewPending();
@@ -113,7 +114,7 @@ public sealed partial class TranslationProjectsPage : Page
             await TranslationProjectService.Store().SaveAsync(pending);
             try
             {
-                if (App.ViewModel.Settings.Offline) throw new InvalidOperationException("当前为离线模式，请导入 JSON 或关闭离线模式后重试。");
+                if (App.ViewModel.Settings.Offline) throw new InvalidOperationException(UiText.Get("OfflineProjectSource"));
                 using var client = NetworkHttpClientFactory.Create(App.ViewModel.Settings.Network);
                 using var timeout = CancellationTokenSource.CreateLinkedTokenSource(token);
                 timeout.CancelAfter(TimeSpan.FromSeconds(60));
@@ -133,16 +134,16 @@ public sealed partial class TranslationProjectsPage : Page
             }
             catch (Exception exception) when (exception is not OperationCanceledException)
             {
-                pending.PreparationError = "公开数据获取失败，请补充 JSON 来源。";
+                pending.PreparationError = UiText.Get("PublicSourceFetchFailed");
                 await TranslationProjectService.Store().SaveAsync(pending);
-                throw new InvalidOperationException($"无法建立公开数据草稿：{exception.Message}；待补充来源的草稿已保存。", exception);
+                throw new InvalidOperationException(UiText.Format("PublicDraftMissingSourceSaved", exception.Message), exception);
             }
         });
     }
 
     private async void Import_Click(object sender, RoutedEventArgs e)
     {
-        if (!await ConfigureAsync("导入 JSON 译文", false)) return;
+        if (!await ConfigureAsync(UiText.Get("ImportJsonTranslation"), false)) return;
         await RunAsync(async token =>
         {
             var path = PickJson();
@@ -154,7 +155,7 @@ public sealed partial class TranslationProjectsPage : Page
 
     private async void Catalog_Click(object sender, RoutedEventArgs e)
     {
-        if (!await ConfigureAsync("从在线译本创建草稿", true)) return;
+        if (!await ConfigureAsync(UiText.Get("NewDraftFromOnlineTranslation"), true)) return;
         await RunAsync(async token =>
         {
             var pending = NewPending();
@@ -191,7 +192,7 @@ public sealed partial class TranslationProjectsPage : Page
             VariantBox.Text = item.Project.VariantId;
             TargetBox.SelectedItem = ((IEnumerable<SteamLanguageOption>)TargetBox.ItemsSource)
                 .FirstOrDefault(option => option.Code == item.Project.TargetLanguage);
-            StatusText.Text = "草稿尚无可信成就列表。可重新获取公开数据，或用 JSON 更新所选来源。";
+            StatusText.Text = UiText.Get("DraftNoTrustedAchievementList");
             return;
         }
         Frame.Navigate(typeof(AchievementEditorPage), item.Project);
@@ -207,15 +208,15 @@ public sealed partial class TranslationProjectsPage : Page
             if (path is null) return;
             var imported = await TranslationProjectService.ImportAsync(path, item.Project.GameName, item.Project.TargetLanguage);
             if (imported.AppId != item.Project.AppId || imported.VariantId != item.Project.VariantId)
-                throw new InvalidDataException("JSON 的 App ID / Variant 与所选草稿不一致。");
+                throw new InvalidDataException(UiText.Get("JsonIdVariantMismatch"));
             var dialog = new ContentDialog
             {
                 XamlRoot = XamlRoot,
-                Title = "确认来源更新",
+                Title = UiText.Get("ConfirmProjectSourceUpdate"),
                 Content = item.Project.DescribeChanges(imported.Original!)
-                    + "\n仅按完全相同的 API ID 保留人工译文，请重新校对原文变化的项目。旧草稿及已移除项目的修改会继续保留。",
-                PrimaryButtonText = "另存并保留编辑",
-                CloseButtonText = "取消",
+                    + UiText.Get("KeepMatchingProjectEdits"),
+                PrimaryButtonText = UiText.Get("SaveAsAndKeepEdits"),
+                CloseButtonText = UiText.Get("Cancel"),
                 DefaultButton = ContentDialogButton.Close,
             };
             if (await dialog.ShowAsync() != ContentDialogResult.Primary) return;
@@ -224,7 +225,7 @@ public sealed partial class TranslationProjectsPage : Page
     }
 
     private static string? PickJson() => NativeFilePickerService.PickOpenFile(App.WindowHandle,
-        "导入翻译 JSON", ("翻译 JSON", "*.json"));
+        UiText.Get("ImportTranslationJson"), (UiText.Get("TranslationJson"), "*.json"));
 
     private void Cancel_Click(object sender, RoutedEventArgs e) => _operation?.Cancel();
 
@@ -235,12 +236,12 @@ public sealed partial class TranslationProjectsPage : Page
         _operation = cancellation;
         foreach (var control in CreationForm.Children.OfType<Control>()) control.IsEnabled = false;
         Busy.Visibility = CancelButton.Visibility = Visibility.Visible;
-        StatusText.Text = "正在准备译文来源…";
+        StatusText.Text = UiText.Get("PreparingTranslationSource");
         await App.Logs.WriteAsync("信息", "翻译制作", "开始准备或更新草稿来源。");
         try { await action(cancellation.Token); }
         catch (OperationCanceledException)
         {
-            StatusText.Text = "已取消或超时。已保存的草稿保留，可重新获取或补充 JSON。";
+            StatusText.Text = UiText.Get("ProjectSourceCancelled");
             await App.Logs.WriteAsync("信息", "翻译制作", "来源准备已取消或超时。");
         }
         catch (Exception exception)

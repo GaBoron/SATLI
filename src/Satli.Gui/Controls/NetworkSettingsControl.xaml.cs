@@ -1,6 +1,7 @@
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Satli_Gui.Models;
+using Satli_Gui.Localization;
 
 namespace Satli_Gui.Controls;
 
@@ -47,7 +48,7 @@ public sealed partial class NetworkSettingsControl : UserControl
     public void SetTestState(bool isRunning, string message)
     {
         TestConnectionButton.IsEnabled = !isRunning;
-        TestConnectionButton.Content = isRunning ? "正在测试…" : "测试网络连接";
+        TestConnectionButton.Content = isRunning ? UiText.Get("TestingConnection") : UiText.Get("TestNetworkConnection");
         TestStatusText.Text = message;
     }
 

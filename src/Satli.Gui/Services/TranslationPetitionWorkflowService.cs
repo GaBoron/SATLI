@@ -2,6 +2,7 @@ using System.Diagnostics;
 using System.Globalization;
 using Satli_Gui.Models;
 using Windows.System;
+using Satli_Gui.Localization;
 
 namespace Satli_Gui.Services;
 
@@ -24,13 +25,13 @@ public sealed class TranslationPetitionWorkflowService
         var appId = input.AppId.Trim();
         if (string.IsNullOrWhiteSpace(gameName))
         {
-            throw new ArgumentException("请填写 Steam 商店中的游戏名。");
+            throw new ArgumentException(UiText.Get("EnterSteamStoreGameName"));
         }
         if (appId.Length > 20
             || !ulong.TryParse(appId, NumberStyles.None, CultureInfo.InvariantCulture, out var parsed)
             || parsed == 0)
         {
-            throw new ArgumentException("Steam App ID 必须是有效的正整数。");
+            throw new ArgumentException(UiText.Get("SteamAppIdMustBePositive"));
         }
 
         var languages = input.TargetLanguages
@@ -41,7 +42,7 @@ public sealed class TranslationPetitionWorkflowService
         if (languages.Length == 0
             || languages.Any(language => language.Length > 32 || !language.All(IsLanguageCodeCharacter)))
         {
-            throw new ArgumentException("目标语言必须使用 Steam 语言代码，多个代码用逗号分隔。");
+            throw new ArgumentException(UiText.Get("PetitionTargetLanguageCodes"));
         }
 
         return new TranslationPetitionInput(
@@ -60,11 +61,11 @@ public sealed class TranslationPetitionWorkflowService
         var expectedName = $"UserGameStatsSchema_{normalized.AppId}.zip";
         if (!Path.GetFileName(fullPath).Equals(expectedName, StringComparison.OrdinalIgnoreCase))
         {
-            throw new InvalidDataException($"请愿文件必须命名为 {expectedName}。");
+            throw new InvalidDataException(UiText.Format("PetitionFilenameRequired", expectedName));
         }
         if (!File.Exists(fullPath))
         {
-            throw new FileNotFoundException("找不到刚导出的请愿 ZIP。", fullPath);
+            throw new FileNotFoundException(UiText.Get("PetitionExportedZipNotFound"), fullPath);
         }
 
         _ = SchemaZipArchive.ReadSingleSchema(fullPath, normalized.AppId);
@@ -88,7 +89,7 @@ public sealed class TranslationPetitionWorkflowService
     {
         if (!await Launcher.LaunchUriAsync(draft.IssueFormUri))
         {
-            throw new InvalidOperationException("系统未能打开 GitHub 翻译请愿表单。");
+            throw new InvalidOperationException(UiText.Get("OpenTranslationPetitionFailed"));
         }
         var startInfo = new ProcessStartInfo("explorer.exe") { UseShellExecute = true };
         startInfo.ArgumentList.Add($"/select,{draft.ZipPath}");

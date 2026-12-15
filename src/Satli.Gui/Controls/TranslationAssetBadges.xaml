@@ -2,16 +2,17 @@
 <UserControl
     x:Class="Satli_Gui.Controls.TranslationAssetBadges"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:i18n="using:Satli_Gui.Localization">
     <StackPanel Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
         <Border x:Name="BinBadge" Visibility="Collapsed" Padding="8,1" CornerRadius="12" BorderThickness="1"
                 Background="{ThemeResource BinBadgeBackground}" BorderBrush="{ThemeResource BinBadgeStroke}"
-                ToolTipService.ToolTip="可安装本地 BIN">
+                ToolTipService.ToolTip="{i18n:Loc Key=SupportsLocalBINInstallation}">
             <TextBlock Text="BIN" FontSize="11" FontWeight="SemiBold" Foreground="{ThemeResource BinBadgeForeground}" />
         </Border>
         <Border x:Name="JsonBadge" Visibility="Collapsed" Padding="8,1" CornerRadius="12" BorderThickness="1"
                 Background="{ThemeResource JsonBadgeBackground}" BorderBrush="{ThemeResource JsonBadgeStroke}"
-                ToolTipService.ToolTip="可使用 lite 应用 JSON">
+                ToolTipService.ToolTip="{i18n:Loc Key=SupportsApplyingJSONWithLite}">
             <TextBlock Text="JSON" FontSize="11" FontWeight="SemiBold" Foreground="{ThemeResource JsonBadgeForeground}" />
         </Border>
     </StackPanel>

@@ -3,6 +3,7 @@ using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Satli.Core;
 using Satli_Gui.Models;
+using Satli_Gui.Localization;
 
 namespace Satli_Gui.Services;
 
@@ -16,7 +17,7 @@ public static partial class TranslationJsonExportService
         await App.Logs.WriteAsync("信息", "翻译 JSON", "开始准备独立翻译 JSON 导出。");
         var variantBox = new TextBox
         {
-            Header = "译本版本 ID（variant_id）",
+            Header = UiText.Get("TranslationVariantId"),
             Text = string.IsNullOrWhiteSpace(variantId) ? "default" : variantId,
             MaxLength = 64,
         };
@@ -24,7 +25,7 @@ public static partial class TranslationJsonExportService
         var content = new StackPanel { Spacing = 12 };
         content.Children.Add(new TextBlock
         {
-            Text = "导出当前数据中的全部语言，按成就 API name 对应。名称和描述分别校验：所有语言均有内容，或全部为空。JSON 仅含显示文本，不能取代完整 Steam BIN。",
+            Text = UiText.Get("StandaloneJsonExportDescription"),
             TextWrapping = TextWrapping.Wrap,
         });
         content.Children.Add(variantBox);
@@ -32,10 +33,10 @@ public static partial class TranslationJsonExportService
         var dialog = new ContentDialog
         {
             XamlRoot = root,
-            Title = $"导出翻译 JSON · {appId}",
+            Title = UiText.Format("ExportTranslationJsonForApp", appId),
             Content = content,
-            PrimaryButtonText = "选择保存位置",
-            CloseButtonText = "取消",
+            PrimaryButtonText = UiText.Get("ChooseSaveLocation"),
+            CloseButtonText = UiText.Get("Cancel"),
             DefaultButton = ContentDialogButton.Primary,
         };
         dialog.PrimaryButtonClick += (_, args) =>
@@ -43,7 +44,7 @@ public static partial class TranslationJsonExportService
             if (!VariantPattern().IsMatch(variantBox.Text))
             {
                 args.Cancel = true;
-                error.Text = "版本 ID 必须为 1–64 个小写字母、数字或连字符，首字符不能为连字符；版本与语言分别设置。";
+                error.Text = UiText.Get("TranslationVariantIdRules");
             }
         };
         if (await dialog.ShowAsync() != ContentDialogResult.Primary)
@@ -51,8 +52,8 @@ public static partial class TranslationJsonExportService
             await App.Logs.WriteAsync("信息", "翻译 JSON", "用户取消 JSON 导出。");
             return null;
         }
-        var output = NativeFilePickerService.PickSaveFile(App.WindowHandle, "导出翻译 JSON",
-            $"UserGameStatsSchema_{appId}.json", "翻译 JSON", ".json");
+        var output = NativeFilePickerService.PickSaveFile(App.WindowHandle, UiText.Get("ExportTranslationJSON"),
+            $"UserGameStatsSchema_{appId}.json", UiText.Get("TranslationJson"), ".json");
         if (output is null)
         {
             await App.Logs.WriteAsync("信息", "翻译 JSON", "用户取消选择 JSON 保存位置。");
@@ -68,7 +69,7 @@ public static partial class TranslationJsonExportService
         {
             var destination = await PickAsync(root, appId, variantId);
             if (destination is null) return;
-            App.ViewModel.ShowInfo("正在校验并导出翻译 JSON…", InfoBarSeverity.Informational);
+            App.ViewModel.ShowInfo(UiText.Get("ValidatingExportingTranslationJson"), InfoBarSeverity.Informational);
             arguments.AddRange(["--format", "json", "--output", destination.Output,
                 "--variant-id", destination.VariantId, "--jsonl"]);
             var settings = App.ViewModel.Settings;
@@ -84,12 +85,12 @@ public static partial class TranslationJsonExportService
                 || payload.GetProperty("variant_id").GetString() != destination.VariantId
                 || !Path.GetFullPath(payload.GetProperty("output").GetString()!).Equals(
                     Path.GetFullPath(destination.Output), StringComparison.OrdinalIgnoreCase))
-                throw new InvalidDataException("JSON 导出回执与所选内容不一致。");
+                throw new InvalidDataException(UiText.Get("JsonExportReceiptMismatch"));
             var exported = SchemaEditorService.ParseResult(payload);
             await LogCompletedAsync(appId, destination);
-            App.ViewModel.ShowInfo($"已导出翻译 JSON：{destination.Output}", InfoBarSeverity.Success);
+            App.ViewModel.ShowInfo(UiText.Format("TranslationJsonExported", destination.Output), InfoBarSeverity.Success);
             await new ContributionWorkflowService().OfferAsync(root,
-                game ?? new GameItem { AppId = appId, GameName = $"Steam 游戏 {appId}" }, exported);
+                game ?? new GameItem { AppId = appId, GameName = UiText.Format("SteamGameNameFallback", appId) }, exported);
         }
         catch (Exception exception)
         {
@@ -106,7 +107,7 @@ public static partial class TranslationJsonExportService
 
     public static async Task ReportFailureAsync(Exception exception)
     {
-        App.ViewModel.ShowInfo($"翻译 JSON 导出失败：{exception.Message}", InfoBarSeverity.Error);
+        App.ViewModel.ShowInfo(UiText.Format("TranslationJsonExportFailed", exception.Message), InfoBarSeverity.Error);
         await App.Logs.WriteAsync("警告", "翻译 JSON", "翻译 JSON 未能导出，请检查界面中的校验结果。");
         await App.Logs.WriteAsync("详细", "翻译 JSON",
             $"异常类型={exception.GetType().Name}；HRESULT=0x{exception.HResult:X8}。", detailed: true);

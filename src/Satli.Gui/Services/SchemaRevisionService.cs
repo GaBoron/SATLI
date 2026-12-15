@@ -1,4 +1,5 @@
 using Satli_Gui.Models;
+using Satli_Gui.Localization;
 
 namespace Satli_Gui.Services;
 
@@ -38,7 +39,7 @@ public sealed class SchemaRevisionService
                 StringComparison.OrdinalIgnoreCase));
         if (parent is null)
         {
-            throw new InvalidDataException("找不到此修订记录的父内容，无法生成 Git 差异预览。");
+            throw new InvalidDataException(UiText.Get("RevisionParentMissing"));
         }
         var parentPayload = await ShowPayloadAsync(game, parent);
         return new SchemaRevisionDiff(
@@ -60,7 +61,7 @@ public sealed class SchemaRevisionService
         {
             AppId = game.AppId,
             GameName = game.GameName,
-            VariantId = "当前文件",
+            VariantId = UiText.Get("CurrentFile"),
             Action = "replace",
         };
         return [current, target];
@@ -104,7 +105,7 @@ public sealed class SchemaRevisionService
         {
             throw new InvalidOperationException(
                 string.IsNullOrWhiteSpace(result.ErrorMessage)
-                    ? $"SATLI 修订操作失败，退出码 {result.ExitCode}。"
+                    ? UiText.Format("SatliRevisionOperationFailed", result.ExitCode)
                     : result.ErrorMessage);
         }
         return result;
@@ -127,7 +128,7 @@ public sealed class SchemaRevisionService
         {
             AppId = game.AppId,
             GameName = game.GameName,
-            VariantId = $"目标修订 {revision.ShortCommit}",
+            VariantId = UiText.Format("TargetRevision", revision.ShortCommit),
             Action = "replace",
         };
 
@@ -136,7 +137,7 @@ public sealed class SchemaRevisionService
         string operation) =>
         result.Events.LastOrDefault(item =>
             item.Operation == operation && item.Event == "item-succeeded")?.Payload
-        ?? throw new InvalidDataException($"SATLI 未返回 {operation} 结果。");
+        ?? throw new InvalidDataException(UiText.Format("SatliRevisionResultMissing", operation));
 
     private static void AddConfiguredPaths(List<string> arguments)
     {

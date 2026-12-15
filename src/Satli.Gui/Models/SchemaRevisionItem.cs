@@ -1,6 +1,7 @@
 using System.Globalization;
 using System.Text.Json;
 using Microsoft.UI.Xaml;
+using Satli_Gui.Localization;
 
 namespace Satli_Gui.Models;
 
@@ -25,13 +26,13 @@ public sealed class SchemaRevisionItem
 
     public string ActionText => Action switch
     {
-        "draft" => "自动保存草稿",
-        "apply" => "保存到本机",
-        "export" => "导出",
-        "restore" => "恢复编辑",
-        "activate" => "设为当前",
-        "legacy-import" => "导入旧历史",
-        "legacy-unavailable" => "旧记录不可用",
+        "draft" => UiText.Get("RevisionAutosavedDraft"),
+        "apply" => UiText.Get("SaveLocally"),
+        "export" => UiText.Get("Export"),
+        "restore" => UiText.Get("RevisionRestoreEdit"),
+        "activate" => UiText.Get("MakeCurrent"),
+        "legacy-import" => UiText.Get("RevisionImportedHistory"),
+        "legacy-unavailable" => UiText.Get("RevisionOldUnavailable"),
         _ => Action,
     };
 
@@ -45,18 +46,18 @@ public sealed class SchemaRevisionItem
                     DateTimeStyles.AssumeUniversal,
                     out var created))
             {
-                return created.ToLocalTime().ToString("yyyy年M月d日 HH:mm:ss", CultureInfo.CurrentCulture);
+                return created.ToLocalTime().ToString(UiText.Get("RevisionTimestampFormat"), CultureInfo.CurrentCulture);
             }
-            return string.IsNullOrWhiteSpace(CreatedAt) ? "未知时间" : CreatedAt;
+            return string.IsNullOrWhiteSpace(CreatedAt) ? UiText.Get("RevisionUnknownTime") : CreatedAt;
         }
     }
 
     public string SummaryText =>
-        $"{ActionText} · {TargetLanguage} · {AchievementCount} 个成就";
+        UiText.Format("RevisionSummary", ActionText, TargetLanguage, AchievementCount);
 
     public string HashText => IsAvailable
         ? $"commit {ShortCommit} · SHA-256 {SchemaSha256}"
-        : $"成品已丢失 · 原记录 SHA-256 {SchemaSha256}";
+        : UiText.Format("RevisionArtifactMissing", SchemaSha256);
     public bool CanPreview => IsAvailable;
     public bool CanActivate => IsAvailable && !IsCurrent && BinInstallationEnabled;
     public Visibility CurrentVisibility => IsCurrent ? Visibility.Visible : Visibility.Collapsed;

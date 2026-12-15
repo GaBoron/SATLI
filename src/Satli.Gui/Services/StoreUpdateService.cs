@@ -1,4 +1,5 @@
 using Windows.Services.Store;
+using Satli_Gui.Localization;
 
 namespace Satli_Gui.Services;
 
@@ -87,7 +88,7 @@ internal sealed class StoreUpdateService
                 ProductPageUri,
                 null,
                 string.Empty,
-                $"当前已是 Microsoft Store 提供的最新版本 v{currentText}。",
+                UiText.Format("StoreAlreadyCurrent", currentText),
                 IsMicrosoftStoreUpdate: true);
         }
 
@@ -119,14 +120,12 @@ internal sealed class StoreUpdateService
             null,
             releaseNotes,
             string.IsNullOrWhiteSpace(latestText)
-                ? "Microsoft Store 中有可用更新。"
-                : $"Microsoft Store 中有新版本 v{latestText}。",
+                ? UiText.Get("StoreUpdateAvailableSentence")
+                : UiText.Format("StoreNewVersionAvailableSentence", latestText),
             IsMicrosoftStoreUpdate: true);
     }
 
-    private const string MissingReleaseNotesMessage =
-        "已检测到 Microsoft Store 软件包更新。此版本的详细更新内容暂时无法读取，"
-        + "请在 Microsoft Store 产品页查看。";
+    private var MissingReleaseNotesMessage = UiText.Get("StoreUpdateWithoutNotes");
 
     private async Task<UpdateCheckResult?> TryGetReleaseMetadataAsync(
         CancellationToken cancellationToken)

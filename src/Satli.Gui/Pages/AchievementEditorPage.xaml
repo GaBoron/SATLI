@@ -3,6 +3,7 @@
     x:Class="Satli_Gui.Pages.AchievementEditorPage"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:i18n="using:Satli_Gui.Localization"
     xmlns:controls="using:Satli_Gui.Controls"
     xmlns:models="using:Satli_Gui.Models">
     <Page.Resources>
@@ -27,11 +28,11 @@
             <Button Click="Back_Click" VerticalAlignment="Top" Height="40" Padding="12,0">
                 <StackPanel Orientation="Horizontal" Spacing="7">
                     <FontIcon Glyph="&#xE72B;" FontSize="15" />
-                    <TextBlock Text="返回" VerticalAlignment="Center" />
+                    <TextBlock Text="{i18n:Loc Key=Back}" VerticalAlignment="Center" />
                 </StackPanel>
             </Button>
             <StackPanel Grid.Column="1" Spacing="3">
-                <TextBlock x:Name="TitleText" Text="成就编辑器" Style="{StaticResource TitleTextBlockStyle}" />
+                <TextBlock x:Name="TitleText" Text="{i18n:Loc Key=AchievementEditor}" Style="{StaticResource TitleTextBlockStyle}" />
                 <TextBlock x:Name="MetadataText" Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextWrapping="Wrap" />
             </StackPanel>
         </Grid>
@@ -46,22 +47,22 @@
                 <AutoSuggestBox
                     x:Name="SearchBox"
                     Width="240"
-                    Header="搜索"
+                    Header="{i18n:Loc Key=Search}"
                     Style="{StaticResource ToolbarSearchBoxStyle}"
-                    PlaceholderText="成就 ID 或文本"
+                    PlaceholderText="{i18n:Loc Key=AchievementIDOrText}"
                     QueryIcon="Find"
                     TextChanged="SearchBox_TextChanged" />
                 <ComboBox
                     x:Name="ReferenceLanguageBox"
                     Width="170"
-                    Header="对照语言"
+                    Header="{i18n:Loc Key=ReferenceLanguage}"
                     Style="{StaticResource ToolbarComboBoxStyle}"
                     DisplayMemberPath="DisplayName"
                     SelectionChanged="ReferenceLanguageBox_SelectionChanged" />
                 <ComboBox
                     x:Name="TargetLanguageBox"
                     Width="170"
-                    Header="目标语言"
+                    Header="{i18n:Loc Key=TargetLanguage}"
                     Style="{StaticResource ToolbarComboBoxStyle}"
                     IsEditable="True"
                     DisplayMemberPath="DisplayName"
@@ -69,13 +70,13 @@
                     LostFocus="TargetLanguageBox_LostFocus" />
             </StackPanel>
             <CommandBar Grid.Column="1" VerticalAlignment="Bottom" DefaultLabelPosition="Right" IsDynamicOverflowEnabled="True">
-                <AppBarButton x:Name="SaveButton" Icon="Save" Label="保存到本机" Click="Save_Click" />
-                <AppBarButton Icon="Edit" Label="AI 翻译" Click="AiTranslate_Click" />
-                <AppBarButton Icon="Send" Label="发送到 SATLI-lite" Click="SendLite_Click" />
-                <AppBarButton Icon="Download" Label="导出翻译 JSON" Click="ExportJson_Click" />
-                <AppBarButton x:Name="ExportBinButton" Icon="Download" Label="导出 BIN" Click="ExportBin_Click" />
-                <AppBarButton x:Name="ExportZipButton" Icon="Folder" Label="导出投稿 ZIP" Click="ExportZip_Click" />
-                <AppBarButton x:Name="HistoryButton" Icon="Clock" Label="修订历史" Click="History_Click" />
+                <AppBarButton x:Name="SaveButton" Icon="Save" Label="{i18n:Loc Key=SaveLocally}" Click="Save_Click" />
+                <AppBarButton Icon="Edit" Label="{i18n:Loc Key=AITranslation}" Click="AiTranslate_Click" />
+                <AppBarButton Icon="Send" Label="{i18n:Loc Key=SendToSATLILite}" Click="SendLite_Click" />
+                <AppBarButton Icon="Download" Label="{i18n:Loc Key=ExportTranslationJSON}" Click="ExportJson_Click" />
+                <AppBarButton x:Name="ExportBinButton" Icon="Download" Label="{i18n:Loc Key=ExportBIN}" Click="ExportBin_Click" />
+                <AppBarButton x:Name="ExportZipButton" Icon="Folder" Label="{i18n:Loc Key=ExportSubmissionZIP}" Click="ExportZip_Click" />
+                <AppBarButton x:Name="HistoryButton" Icon="Clock" Label="{i18n:Loc Key=Revisions}" Click="History_Click" />
             </CommandBar>
         </Grid>
 
@@ -105,19 +106,19 @@
                             </Grid.ColumnDefinitions>
                             <TextBlock Grid.ColumnSpan="2" Text="{x:Bind ApiName}" Style="{StaticResource BodyStrongTextBlockStyle}" />
                             <StackPanel Grid.Row="1" Spacing="4">
-                                <TextBlock Text="对照名称" Style="{StaticResource CaptionTextBlockStyle}" />
+                                <TextBlock Text="{i18n:Loc Key=ReferenceName}" Style="{StaticResource CaptionTextBlockStyle}" />
                                 <TextBox Text="{x:Bind ReferenceName, Mode=OneWay}" IsReadOnly="True" TextWrapping="Wrap" />
                             </StackPanel>
                             <StackPanel Grid.Row="1" Grid.Column="1" Spacing="4">
-                                <TextBlock Text="目标名称" Style="{StaticResource CaptionTextBlockStyle}" />
+                                <TextBlock Text="{i18n:Loc Key=TranslatedName}" Style="{StaticResource CaptionTextBlockStyle}" />
                                 <TextBox Text="{x:Bind TargetName, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" TextWrapping="Wrap" />
                             </StackPanel>
                             <StackPanel Grid.Row="2" Spacing="4">
-                                <TextBlock Text="对照说明" Style="{StaticResource CaptionTextBlockStyle}" />
+                                <TextBlock Text="{i18n:Loc Key=ReferenceDescription}" Style="{StaticResource CaptionTextBlockStyle}" />
                                 <TextBox Text="{x:Bind ReferenceDescription, Mode=OneWay}" IsReadOnly="True" TextWrapping="Wrap" />
                             </StackPanel>
                             <StackPanel Grid.Row="2" Grid.Column="1" Spacing="4">
-                                <TextBlock Text="目标说明" Style="{StaticResource CaptionTextBlockStyle}" />
+                                <TextBlock Text="{i18n:Loc Key=TranslatedDescription}" Style="{StaticResource CaptionTextBlockStyle}" />
                                 <TextBox Text="{x:Bind TargetDescription, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" TextWrapping="Wrap" />
                             </StackPanel>
                         </Grid>

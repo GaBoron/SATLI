@@ -3,6 +3,7 @@
     x:Class="Satli_Gui.Controls.ManagedGamesView"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:i18n="using:Satli_Gui.Localization"
     xmlns:controls="using:Satli_Gui.Controls"
     xmlns:models="using:Satli_Gui.Models"
     xmlns:viewModels="using:Satli_Gui.ViewModels"
@@ -27,13 +28,13 @@
                 Click="ToggleSelection_Click"
                 KeyboardAcceleratorTextOverride="Ctrl+A" />
             <AppBarButton
-                Label="通过 SATLI-lite 管理"
+                Label="{i18n:Loc Key=ManageWithSATLILite}"
                 Click="LockSelected_Click"
                 Visibility="{x:Bind State.LockActionVisibility, Mode=OneWay}"
-                AutomationProperties.Name="通过 SATLI-lite 管理所选译文">
+                AutomationProperties.Name="{i18n:Loc Key=ManageTheSelectedTranslationWithSATLILite}">
                 <AppBarButton.Icon><FontIcon Glyph="&#xE72E;" /></AppBarButton.Icon>
             </AppBarButton>
-            <AppBarButton Icon="Refresh" Label="刷新状态" Click="Refresh_Click" KeyboardAcceleratorTextOverride="F5" />
+            <AppBarButton Icon="Refresh" Label="{i18n:Loc Key=RefreshStatus}" Click="Refresh_Click" KeyboardAcceleratorTextOverride="F5" />
         </CommandBar>
         <Grid Grid.Row="2">
         <ListView
@@ -67,24 +68,24 @@
                             </StackPanel>
                             <TextBlock Grid.Column="2" VerticalAlignment="Center" Text="{x:Bind Status, Mode=OneWay}" Style="{StaticResource BodyStrongTextBlockStyle}" />
                             <StackPanel Grid.Column="3" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
-                                <Button Width="80" HorizontalContentAlignment="Center" Content="编辑" Click="Edit_Click" Tag="{x:Bind Game}" IsEnabled="{x:Bind CanEdit, Mode=OneWay}" AutomationProperties.Name="编辑当前翻译" />
-                                <Button Width="80" HorizontalContentAlignment="Center" Content="更多" AutomationProperties.Name="更多操作">
+                                <Button Width="80" HorizontalContentAlignment="Center" Content="{i18n:Loc Key=Edit}" Click="Edit_Click" Tag="{x:Bind Game}" IsEnabled="{x:Bind CanEdit, Mode=OneWay}" AutomationProperties.Name="{i18n:Loc Key=EditTheCurrentTranslation}" />
+                                <Button Width="80" HorizontalContentAlignment="Center" Content="{i18n:Loc Key=More}" AutomationProperties.Name="{i18n:Loc Key=MoreActions}">
                                     <Button.Flyout>
                                         <MenuFlyout>
-                                            <MenuFlyoutItem Visibility="{x:Bind BinVisibility}" Text="查看当前" Click="ViewCurrent_Click" Tag="{x:Bind Game}" IsEnabled="{x:Bind Game.CanViewInstalledTranslation}">
+                                            <MenuFlyoutItem Visibility="{x:Bind BinVisibility}" Text="{i18n:Loc Key=ViewCurrentVersion}" Click="ViewCurrent_Click" Tag="{x:Bind Game}" IsEnabled="{x:Bind Game.CanViewInstalledTranslation}">
                                                 <MenuFlyoutItem.Icon><SymbolIcon Symbol="View" /></MenuFlyoutItem.Icon>
                                             </MenuFlyoutItem>
-                                            <MenuFlyoutItem Visibility="{x:Bind BinVisibility}" Text="修改历史" Click="History_Click" Tag="{x:Bind Game}">
+                                            <MenuFlyoutItem Visibility="{x:Bind BinVisibility}" Text="{i18n:Loc Key=RevisionHistory}" Click="History_Click" Tag="{x:Bind Game}">
                                                 <MenuFlyoutItem.Icon><SymbolIcon Symbol="Clock" /></MenuFlyoutItem.Icon>
                                             </MenuFlyoutItem>
-                                            <MenuFlyoutItem Visibility="{x:Bind BinVisibility}" Text="导出翻译 JSON" Click="ExportJson_Click" Tag="{x:Bind Game}" IsEnabled="{x:Bind Game.CanViewInstalledTranslation}" />
+                                            <MenuFlyoutItem Visibility="{x:Bind BinVisibility}" Text="{i18n:Loc Key=ExportTranslationJSON}" Click="ExportJson_Click" Tag="{x:Bind Game}" IsEnabled="{x:Bind Game.CanViewInstalledTranslation}" />
                                             <MenuFlyoutSeparator Visibility="{x:Bind BinVisibility}" />
                                             <MenuFlyoutItem Visibility="{x:Bind BinVisibility}" Text="{x:Bind Game.ProtectionActionText, Mode=OneWay}" Click="Protection_Click" Tag="{x:Bind Game}" IsEnabled="{x:Bind Game.CanToggleProtection}">
                                                 <MenuFlyoutItem.Icon><FontIcon Glyph="&#xE72E;" /></MenuFlyoutItem.Icon>
                                             </MenuFlyoutItem>
-                                            <MenuFlyoutItem Visibility="{x:Bind JsonVisibility}" Text="刷新译文状态" Click="Protection_Click" Tag="{x:Bind Game}" />
+                                            <MenuFlyoutItem Visibility="{x:Bind JsonVisibility}" Text="{i18n:Loc Key=RefreshTranslationStatus}" Click="Protection_Click" Tag="{x:Bind Game}" />
                                             <MenuFlyoutSeparator Visibility="{x:Bind BinVisibility}" />
-                                            <MenuFlyoutItem Visibility="{x:Bind BinVisibility}" Text="恢复安装前文件" Click="RestoreItem_Click" Tag="{x:Bind Game}" IsEnabled="{x:Bind Game.CanRestore}">
+                                            <MenuFlyoutItem Visibility="{x:Bind BinVisibility}" Text="{i18n:Loc Key=RestorePreInstallFiles}" Click="RestoreItem_Click" Tag="{x:Bind Game}" IsEnabled="{x:Bind Game.CanRestore}">
                                                 <MenuFlyoutItem.Icon><SymbolIcon Symbol="Undo" /></MenuFlyoutItem.Icon>
                                             </MenuFlyoutItem>
                                         </MenuFlyout>

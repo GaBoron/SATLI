@@ -5,6 +5,7 @@ using Satli.Core.TranslationProjects;
 using Satli_Gui.Models;
 using Satli_Gui.Services;
 using AchievementTranslation = Satli.Core.Formats.AchievementTranslation;
+using Satli_Gui.Localization;
 
 namespace Satli_Gui.Controls;
 
@@ -63,7 +64,7 @@ public sealed partial class AiSettingsControl : UserControl
         }
         catch
         {
-            StatusText.Text = "无法加密密钥，设置未保存。请检查当前 Windows 用户环境。";
+            StatusText.Text = UiText.Get("AiKeyEncryptionFailed");
         }
     }
 
@@ -75,14 +76,14 @@ public sealed partial class AiSettingsControl : UserControl
         SettingsChanged?.Invoke(this, EventArgs.Empty);
     }
 
-    public void ReportSaved(bool success) => StatusText.Text = success ? "AI 设置已保存。" : "AI 设置保存失败，请重试。";
+    public void ReportSaved(bool success) => StatusText.Text = success ? UiText.Get("AiSettingsSaved") : UiText.Get("AiSettingsSaveFailed");
 
     private void UpdateKeyStatus() => KeyStatus.Text = _settings.ProtectedApiKey.Length == 0
-        ? "尚未保存密钥。" : "密钥已在本机加密保存；可使用“清除密钥”移除。";
+        ? UiText.Get("AiNoSavedKey") : UiText.Get("AiStoredEncryptedKey");
 
     private async void Test_Click(object sender, RoutedEventArgs e)
     {
-        if (App.ViewModel.Settings.Offline) { StatusText.Text = "离线模式下不能测试 AI 服务。"; return; }
+        if (App.ViewModel.Settings.Offline) { StatusText.Text = UiText.Get("AiTestOffline"); return; }
         TestButton.IsEnabled = false;
         await App.Logs.WriteAsync("信息", "AI 翻译", "开始测试已保存的 AI 配置。");
         try
@@ -93,13 +94,13 @@ public sealed partial class AiSettingsControl : UserControl
                 AiTranslationSettings.Key(_settings), "0", "Connection test", "schinese",
                 [new(1, "CONNECTION_TEST", new Dictionary<string, AchievementTranslation> { ["english"] = new("Test", "") })],
                 null, cancellation.Token);
-            StatusText.Text = result.Translations.Count == 1 ? "模型连接和结构化结果校验通过。"
-                : "服务未返回有效译文。请检查模型、接口、权限或额度。";
+            StatusText.Text = result.Translations.Count == 1 ? UiText.Get("AiModelTestPassed")
+                : UiText.Get("AiModelNoValidResult");
             await App.Logs.WriteAsync("信息", "AI 翻译", $"模型测试完成；通过={result.Translations.Count == 1}。");
         }
         catch
         {
-            StatusText.Text = "测试失败，请检查已保存的接口、模型、密钥和网络设置。";
+            StatusText.Text = UiText.Get("AiModelTestFailed");
             await App.Logs.WriteAsync("警告", "AI 翻译", "模型测试失败。未记录请求、回复或密钥。");
         }
         finally { TestButton.IsEnabled = true; }

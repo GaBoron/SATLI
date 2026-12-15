@@ -5,6 +5,7 @@ using Microsoft.UI.Xaml.Controls;
 using Satli_Gui.Models;
 using Satli_Gui.Services;
 using Satli_Gui.ViewModels;
+using Satli_Gui.Localization;
 
 namespace Satli_Gui.Pages;
 
@@ -43,6 +44,12 @@ public sealed partial class SettingsPage : Page
         _dataDirectory = ViewModel.Settings.DataDirectory;
         OfflineSwitch.IsOn = ViewModel.Settings.Offline;
         LegacyBinSwitch.IsOn = ViewModel.Settings.UseLegacyBinInstallation;
+        AppLanguageBox.SelectedIndex = ViewModel.Settings.UiLanguage switch
+        {
+            UiText.SimplifiedChinese => 1,
+            UiText.English => 2,
+            _ => 0,
+        };
         ThemeBox.SelectedIndex = ViewModel.Settings.Theme switch { "light" => 1, "dark" => 2, _ => 0 };
         MaterialBox.SelectedIndex = ViewModel.Settings.Material switch { "acrylic" => 1, "solid" => 2, _ => 0 };
         LoggingSwitch.IsOn = ViewModel.Settings.LoggingEnabled;
@@ -58,17 +65,17 @@ public sealed partial class SettingsPage : Page
         SteamLibrarySettingsEditor.LoadSettings(
             ViewModel.Settings.SteamLibrary,
             ViewModel.Settings.Offline);
-        UpdateStatusText.Text = $"当前版本 v{UpdateService.CurrentVersionText}。";
-        AboutVersionText.Text = $"软件版本：v{UpdateService.CurrentVersionText}";
-        AboutDistributionText.Text = $"分发来源：{ViewModel.DistributionChannelName}";
+        UpdateStatusText.Text = UiText.Format("CurrentAppVersion", UpdateService.CurrentVersionText);
+        AboutVersionText.Text = UiText.Format("AboutAppVersion", UpdateService.CurrentVersionText);
+        AboutDistributionText.Text = UiText.Format("AboutDistributionChannel", ViewModel.DistributionChannelName);
         AboutPlatformText.Text = ApplicationInformation.SupportedPlatformText;
         AboutCopyrightText.Text = ApplicationInformation.CopyrightText;
         StartupUpdateDescription.Text = ViewModel.UsesStoreManagedUpdates
-            ? "启动后向 Microsoft Store 检查软件包更新；发现新版时显示发布说明和 Store 更新入口。"
-            : "启动后检查 GitHub Releases；发现新版时显示发布说明和下载按钮。";
+            ? UiText.Get("StoreStartupUpdatesHelp")
+            : UiText.Get("GitHubStartupUpdatesHelp");
         OpenReleaseButton.Content = ViewModel.UsesStoreManagedUpdates
-            ? "打开 Microsoft Store"
-            : "打开发布页";
+            ? UiText.Get("OpenMicrosoftStore")
+            : UiText.Get("OpenReleasePage");
         OpenReleaseButton.Visibility = ViewModel.LatestReleasePage is null ? Visibility.Collapsed : Visibility.Visible;
         StoreUpdateNotice.Visibility = ViewModel.UsesStoreManagedUpdates
             ? Visibility.Visible
@@ -95,6 +102,7 @@ public sealed partial class SettingsPage : Page
                 DataDirectory = _dataDirectory,
                 Offline = OfflineSwitch.IsOn,
                 UseLegacyBinInstallation = LegacyBinSwitch.IsOn,
+                UiLanguage = SelectedUiLanguage,
                 Theme = theme,
                 Material = material,
                 LoggingEnabled = LoggingSwitch.IsOn,
@@ -116,7 +124,7 @@ public sealed partial class SettingsPage : Page
         {
             AiSettingsEditor.ReportSaved(false);
             _ = App.Logs.WriteExceptionDetailsAsync("设置", exception);
-            ViewModel.ShowInfo($"无法应用设置：{exception.Message}", InfoBarSeverity.Error);
+            ViewModel.ShowInfo(UiText.Format("SettingsApplyFailed", exception.Message), InfoBarSeverity.Error);
         }
         finally
         {
@@ -149,26 +157,26 @@ public sealed partial class SettingsPage : Page
         }
         if (!await Windows.System.Launcher.LaunchUriAsync(releasePage))
         {
-            ViewModel.ShowInfo("无法打开软件更新页面。", InfoBarSeverity.Warning);
+            ViewModel.ShowInfo(UiText.Get("OpenAppUpdateFailed"), InfoBarSeverity.Warning);
         }
     }
 
     private async void OpenIssueFeedback_Click(object sender, RoutedEventArgs e) =>
-        await OpenUriAsync(ApplicationInformation.BugReportUri, "无法打开 GitHub Issue 反馈页面。");
+        await OpenUriAsync(ApplicationInformation.BugReportUri, UiText.Get("OpenGitHubIssuesFailed"));
 
     private async void OpenEmailFeedback_Click(object sender, RoutedEventArgs e) =>
         await OpenUriAsync(
             ApplicationInformation.CreateSupportEmailUri(UpdateService.CurrentVersionText),
-            $"无法打开邮件应用，请手动发送至 {ApplicationInformation.SupportEmailAddress}。");
+            UiText.Format("MailAppOpenFailed", ApplicationInformation.SupportEmailAddress));
 
     private async void OpenProjectPage_Click(object sender, RoutedEventArgs e) =>
-        await OpenUriAsync(ApplicationInformation.RepositoryUri, "无法打开项目主页。");
+        await OpenUriAsync(ApplicationInformation.RepositoryUri, UiText.Get("OpenProjectHomeFailed"));
 
     private async void OpenLicense_Click(object sender, RoutedEventArgs e) =>
-        await OpenUriAsync(ApplicationInformation.LicenseUri, "无法打开 MIT 许可证页面。");
+        await OpenUriAsync(ApplicationInformation.LicenseUri, UiText.Get("OpenLicenseFailed"));
 
     private async void OpenThirdPartyNotices_Click(object sender, RoutedEventArgs e) =>
-        await OpenUriAsync(ApplicationInformation.ThirdPartyNoticesUri, "无法打开第三方声明页面。");
+        await OpenUriAsync(ApplicationInformation.ThirdPartyNoticesUri, UiText.Get("OpenThirdPartyNoticesFailed"));
 
     private async Task OpenUriAsync(Uri uri, string failureMessage)
     {
@@ -231,6 +239,23 @@ public sealed partial class SettingsPage : Page
         }
     }
 
+    private string SelectedUiLanguage => UiText.Normalize(
+        (AppLanguageBox?.SelectedItem as ComboBoxItem)?.Tag?.ToString() ?? ViewModel.Settings.UiLanguage);
+
+    private async void AppLanguageBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
+    {
+        if (_isInitializing || !IsLoaded || SelectedUiLanguage == ViewModel.Settings.UiLanguage)
+        {
+            return;
+        }
+
+        await ApplySettingsAsync();
+        if (SelectedUiLanguage == ViewModel.Settings.UiLanguage)
+        {
+            ViewModel.ShowInfo(UiText.Get("AppLanguageRestartNotice"));
+        }
+    }
+
     private async void ThemeBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
     {
         if (!_isInitializing && IsLoaded)
@@ -276,9 +301,9 @@ public sealed partial class SettingsPage : Page
         var level = (LogLevelBox.SelectedItem as ComboBoxItem)?.Tag?.ToString();
         LogLevelDescriptionText.Text = level switch
         {
-            "detailed" => "包含基础日志，并增加 App ID、游戏名、语言、数量、文件名、工程与 AI 生成结果摘要、界面资源加载结果、逐项事件、后台预加载与并行准备耗时和异常类型；不记录 AI 密钥、请求或回复正文。",
-            "debug" => "包含详细日志，并记录参数、CLI 事件摘要、标准错误、耗时、完整路径、异常堆栈和运行环境；不记录译文正文，重启后自动恢复为“详细”。",
-            _ => "记录各功能的关键开始与结果、用户取消、警告和错误摘要，包括导出和发送前的 JSON 校验、本地译文发送、Millennium 与 lite 安装、旧方式安装开关、旧桥迁移、连接及请求结果；不记录译文正文。",
+            "detailed" => UiText.Get("DetailedLogsHelp"),
+            "debug" => UiText.Get("DebugLogsHelp"),
+            _ => UiText.Get("StandardLogsHelp"),
         };
     }
 
@@ -307,8 +332,8 @@ public sealed partial class SettingsPage : Page
             XamlRoot = XamlRoot,
             Title = "确认开启 Debug 日志",
             Content = content,
-            PrimaryButtonText = "仍要开启",
-            CloseButtonText = "取消",
+            PrimaryButtonText = UiText.Get("EnableAnyway"),
+            CloseButtonText = UiText.Get("Cancel"),
             DefaultButton = ContentDialogButton.Close,
         };
         return await dialog.ShowAsync() == ContentDialogResult.Primary;
@@ -342,7 +367,7 @@ public sealed partial class SettingsPage : Page
 
     private static void UpdateToggleStateText(ToggleSwitch toggleSwitch, TextBlock stateText)
     {
-        stateText.Text = toggleSwitch.IsOn ? "开" : "关";
+        stateText.Text = toggleSwitch.IsOn ? UiText.Get("ToggleOn") : UiText.Get("ToggleOff");
     }
 
     private async void NetworkSettingsEditor_SettingsChanged(object? sender, EventArgs e)
@@ -355,7 +380,7 @@ public sealed partial class SettingsPage : Page
 
     private async void NetworkSettingsEditor_TestConnectionRequested(object? sender, EventArgs e)
     {
-        NetworkSettingsEditor.SetTestState(true, "正在连接翻译目录和软件更新服务…");
+        NetworkSettingsEditor.SetTestState(true, UiText.Get("CheckingCatalogAndUpdateServices"));
         try
         {
             var settings = NetworkSettingsValidator.Normalize(NetworkSettingsEditor.ReadSettings());
@@ -369,7 +394,7 @@ public sealed partial class SettingsPage : Page
             _ = App.Logs.WriteExceptionDetailsAsync("网络测试", exception);
             var message = exception is ArgumentException
                 ? exception.Message
-                : NetworkErrorMessage.Describe(exception, "测试网络连接");
+                : NetworkErrorMessage.Describe(exception, UiText.Get("TestNetworkConnection"));
             NetworkSettingsEditor.SetTestState(false, message);
             ViewModel.ShowInfo(message, InfoBarSeverity.Warning);
         }
@@ -401,7 +426,7 @@ public sealed partial class SettingsPage : Page
     {
         SteamLibrarySettingsEditor.SetTestState(
             true,
-            "正在验证 Steam Web API 凭据并读取游戏库…");
+            UiText.Get("ValidatingSteamCredentials"));
         var result = await _steamWebApiProbe.TestAsync(
             SteamLibrarySettingsEditor.ReadSettings(),
             NetworkSettingsEditor.ReadSettings());
@@ -447,14 +472,14 @@ public sealed partial class SettingsPage : Page
             {
                 SuggestedStartLocation = PickerLocationId.ComputerFolder,
                 SettingsIdentifier = settingsIdentifier,
-                CommitButtonText = "选择此文件夹",
+                CommitButtonText = UiText.Get("SelectThisFolder"),
             };
             var folder = await picker.PickSingleFolderAsync();
             return folder?.Path;
         }
         catch (Exception exception)
         {
-            ViewModel.ShowInfo($"无法打开文件夹选择器：{exception.Message}", InfoBarSeverity.Error);
+            ViewModel.ShowInfo(UiText.Format("FolderPickerFailed", exception.Message), InfoBarSeverity.Error);
             await App.Logs.WriteExceptionDetailsAsync("文件夹选择器", exception);
             return null;
         }

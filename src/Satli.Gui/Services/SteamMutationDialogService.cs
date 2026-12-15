@@ -1,5 +1,6 @@
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
+using Satli_Gui.Localization;
 
 namespace Satli_Gui.Services;
 
@@ -61,9 +62,9 @@ public sealed class SteamMutationDialogService
 
     private static string Describe(SteamRunningChoice choice) => choice switch
     {
-        SteamRunningChoice.ForceClose => "强制关闭",
-        SteamRunningChoice.CloseAndRestart => "关闭并重启",
-        _ => "取消",
+        SteamRunningChoice.ForceClose => UiText.Get("ForceClose"),
+        SteamRunningChoice.CloseAndRestart => UiText.Get("CloseAndRestart"),
+        _ => UiText.Get("Cancel"),
     };
 
     private static async Task<SteamRunningChoice> ShowChoiceAsync(XamlRoot xamlRoot, string? explanation)
@@ -71,15 +72,15 @@ public sealed class SteamMutationDialogService
         var dialog = new ContentDialog
         {
             XamlRoot = xamlRoot,
-            Title = "Steam 正在运行",
+            Title = UiText.Get("SteamIsRunning"),
             Content = new TextBlock
             {
-                Text = (explanation ?? "Steam 可能覆盖成就文件。") + "“关闭并重启”仅在操作成功后于后台重启 Steam。",
+                Text = (explanation ?? UiText.Get("SteamMayOverwriteFiles")) + UiText.Get("SteamRestartsAfterSuccess"),
                 TextWrapping = TextWrapping.Wrap,
             },
-            PrimaryButtonText = "强制关闭",
-            SecondaryButtonText = "关闭并重启",
-            CloseButtonText = "取消",
+            PrimaryButtonText = UiText.Get("ForceClose"),
+            SecondaryButtonText = UiText.Get("CloseAndRestart"),
+            CloseButtonText = UiText.Get("Cancel"),
             DefaultButton = ContentDialogButton.Close,
         };
         return await dialog.ShowAsync() switch

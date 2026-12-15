@@ -3,6 +3,7 @@ using Microsoft.UI.Xaml.Controls;
 using Satli_Gui.Pages;
 using Satli_Gui.Services;
 using Satli_Gui.ViewModels;
+using Satli_Gui.Localization;
 
 namespace Satli_Gui;
 
@@ -55,7 +56,7 @@ public sealed partial class MainPage : Page
         {
             if (!await _externalUriLauncher.LaunchAsync(ApplicationInformation.SponsorUri))
             {
-                ViewModel.ShowInfo("无法打开赞助页面。", InfoBarSeverity.Warning);
+                ViewModel.ShowInfo(UiText.Get("SponsorOpenFailed"), InfoBarSeverity.Warning);
             }
             CloseMinimalPane();
             return;

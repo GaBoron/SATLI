@@ -1,5 +1,6 @@
 using System.Text.Json;
 using Satli_Gui.Models;
+using Satli_Gui.Localization;
 
 namespace Satli_Gui.Services;
 
@@ -176,7 +177,7 @@ public sealed class SchemaEditorService
         {
             throw new InvalidOperationException(
                 string.IsNullOrWhiteSpace(result.ErrorMessage)
-                    ? $"SATLI schema 操作失败，退出码 {result.ExitCode}。"
+                    ? UiText.Format("SatliSchemaOperationFailed", result.ExitCode)
                     : result.ErrorMessage);
         }
         return result;
@@ -184,7 +185,7 @@ public sealed class SchemaEditorService
 
     private static JsonElement RequiredPayload(CliRunResult result, string eventName) =>
         result.Events.LastOrDefault(item => item.Event == eventName)?.Payload
-        ?? throw new InvalidDataException($"SATLI schema 操作未返回 {eventName} 事件。");
+        ?? throw new InvalidDataException(UiText.Format("SatliSchemaEventMissing", eventName));
 
     internal static SchemaEditResult ParseResult(JsonElement payload) => new(
         payload.TryGetProperty("output_sha256", out var outputHash)

@@ -3,6 +3,7 @@ using System.Globalization;
 using System.Net;
 using System.Net.Sockets;
 using System.Text;
+using Satli_Gui.Localization;
 
 namespace Satli_Gui.Services;
 
@@ -75,7 +76,7 @@ public sealed class CustomDnsResolver
         }
         catch (OperationCanceledException) when (!cancellationToken.IsCancellationRequested)
         {
-            throw new TimeoutException($"DNS 服务器 {server.Address} 响应超时。");
+            throw new TimeoutException(UiText.Format("DnsServerTimeout", server.Address));
         }
     }
 
@@ -94,7 +95,7 @@ public sealed class CustomDnsResolver
             var encoded = Encoding.ASCII.GetBytes(label);
             if (encoded.Length is 0 or > 63)
             {
-                throw new InvalidDataException("DNS 主机名包含无效标签。");
+                throw new InvalidDataException(UiText.Get("DnsInvalidHostLabel"));
             }
             stream.WriteByte((byte)encoded.Length);
             stream.Write(encoded);
@@ -109,7 +110,7 @@ public sealed class CustomDnsResolver
     {
         if (payload.Length < 12 || ReadUInt16(payload, 0) != requestId)
         {
-            throw new InvalidDataException("DNS 服务器返回了无效响应。");
+            throw new InvalidDataException(UiText.Get("DnsInvalidResponse"));
         }
         var flags = ReadUInt16(payload, 2);
         if ((flags & 0x000F) != 0)
@@ -168,7 +169,7 @@ public sealed class CustomDnsResolver
             }
             if ((length & 0xC0) != 0)
             {
-                throw new InvalidDataException("DNS 名称编码无效。");
+                throw new InvalidDataException(UiText.Get("DnsInvalidNameEncoding"));
             }
             RequireAvailable(payload, offset, length);
             offset += length;
@@ -179,7 +180,7 @@ public sealed class CustomDnsResolver
     {
         if (offset < 0 || length < 0 || offset > payload.Length - length)
         {
-            throw new InvalidDataException("DNS 响应不完整。");
+            throw new InvalidDataException(UiText.Get("DnsIncompleteResponse"));
         }
     }
 
