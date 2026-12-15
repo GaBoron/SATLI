@@ -104,7 +104,7 @@
 </value>
   </data>
   <data name="AiElapsed" xml:space="preserve">
-    <value>已用時 {0:mm\:ss}</value>
+    <value>已用時 {0}</value>
   </data>
   <data name="AiFillBlanks" xml:space="preserve">
     <value>填充空白</value>

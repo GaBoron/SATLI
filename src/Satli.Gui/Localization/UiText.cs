@@ -73,6 +73,10 @@ internal static class UiText
         Languages.Select(language => Resources.GetString(key, CultureInfo.GetCultureInfo(language.Code)))
             .OfType<string>().Distinct(StringComparer.Ordinal);
 
+    // Keep the TimeSpan format in code so localized resources only receive a string.
+    internal static string FormatElapsed(TimeSpan elapsed) =>
+        Format("AiElapsed", elapsed.ToString(@"mm\:ss", CultureInfo.InvariantCulture));
+
     public static string Format(string key, params object?[] values) =>
         string.Format(_culture, Get(key), values);
 }

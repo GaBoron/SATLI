@@ -104,7 +104,7 @@
 </value>
   </data>
   <data name="AiElapsed" xml:space="preserve">
-    <value>경과 시간: {0:mm\:ss}</value>
+    <value>경과 시간: {0}</value>
   </data>
   <data name="AiFillBlanks" xml:space="preserve">
     <value>빈 항목 채우기</value>

@@ -104,7 +104,7 @@
 </value>
   </data>
   <data name="AiElapsed" xml:space="preserve">
-    <value>Elapsed: {0:mm\:ss}</value>
+    <value>Elapsed: {0}</value>
   </data>
   <data name="AiFillBlanks" xml:space="preserve">
     <value>Fill blanks</value>

@@ -105,7 +105,7 @@ internal sealed class AiGenerationProgress : StackPanel, IDisposable
             _stageText.Text = _stage;
             _countsText.Text = _counts;
             var quiet = Math.Max(0, (_elapsed.ElapsedMilliseconds - _lastEvent) / 1000);
-            _clockText.Text = UiText.Format("AiElapsed", _elapsed.Elapsed)
+            _clockText.Text = UiText.FormatElapsed(_elapsed.Elapsed)
                 + (quiet > 0 ? UiText.Format("AiResponseSilence", quiet) : "")
                 + (_characters > 0 ? UiText.Format("AiCharactersReceived", _characters) : "");
             if (!_summaryChanged) return;
