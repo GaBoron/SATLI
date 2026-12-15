@@ -213,7 +213,7 @@
     <value>界面语言</value>
   </data>
   <data name="AppLanguageDescription" xml:space="preserve">
-    <value>选择跟随 Windows、简体中文或英文，下次启动时生效。</value>
+    <value>选择跟随 Windows，或指定界面语言。重启 SATLI 后生效。</value>
   </data>
   <data name="AppLanguageRestartNotice" xml:space="preserve">
     <value>界面语言已保存，重启 SATLI 后生效。</value>
@@ -1103,9 +1103,6 @@
   </data>
   <data name="Language" xml:space="preserve">
     <value>语言</value>
-  </data>
-  <data name="LanguageSimplifiedChinese" xml:space="preserve">
-    <value>简体中文</value>
   </data>
   <data name="LastLiteResultRefreshPrompt" xml:space="preserve">
     <value>上次处理结果，可刷新确认</value>

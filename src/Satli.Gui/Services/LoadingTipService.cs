@@ -54,11 +54,8 @@ internal sealed class LoadingTipService
 
     private static readonly IReadOnlyDictionary<string, string> DefaultTipKeys = BuiltInTips
         .Where(tip => tip.Localize)
-        .SelectMany(tip => new[]
-        {
-            KeyValuePair.Create(UiText.GetDefault(tip.Text), tip.Text),
-            KeyValuePair.Create(UiText.GetEnglish(tip.Text), tip.Text),
-        })
+        .SelectMany(tip => UiText.GetTranslations(tip.Text)
+            .Select(translation => KeyValuePair.Create(translation, tip.Text)))
         .GroupBy(tip => tip.Key, StringComparer.Ordinal)
         .ToDictionary(group => group.Key, group => group.First().Value, StringComparer.Ordinal);
 

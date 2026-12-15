@@ -44,12 +44,8 @@ public sealed partial class SettingsPage : Page
         _dataDirectory = ViewModel.Settings.DataDirectory;
         OfflineSwitch.IsOn = ViewModel.Settings.Offline;
         LegacyBinSwitch.IsOn = ViewModel.Settings.UseLegacyBinInstallation;
-        AppLanguageBox.SelectedIndex = ViewModel.Settings.UiLanguage switch
-        {
-            UiText.SimplifiedChinese => 1,
-            UiText.English => 2,
-            _ => 0,
-        };
+        AppLanguageBox.ItemsSource = UiText.GetLanguageOptions();
+        AppLanguageBox.SelectedValue = UiText.Normalize(ViewModel.Settings.UiLanguage);
         ThemeBox.SelectedIndex = ViewModel.Settings.Theme switch { "light" => 1, "dark" => 2, _ => 0 };
         MaterialBox.SelectedIndex = ViewModel.Settings.Material switch { "acrylic" => 1, "solid" => 2, _ => 0 };
         LoggingSwitch.IsOn = ViewModel.Settings.LoggingEnabled;
@@ -240,7 +236,7 @@ public sealed partial class SettingsPage : Page
     }
 
     private string SelectedUiLanguage => UiText.Normalize(
-        (AppLanguageBox?.SelectedItem as ComboBoxItem)?.Tag?.ToString() ?? ViewModel.Settings.UiLanguage);
+        AppLanguageBox?.SelectedValue as string ?? ViewModel.Settings.UiLanguage);
 
     private async void AppLanguageBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
     {

@@ -1,0 +1,3064 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms</value>
+  </resheader>
+  <data name="AIAPIKey" xml:space="preserve">
+    <value>Clave de API de IA</value>
+  </data>
+  <data name="AIAPIType" xml:space="preserve">
+    <value>Tipo de API de IA</value>
+  </data>
+  <data name="AIService" xml:space="preserve">
+    <value>Servicio de IA</value>
+  </data>
+  <data name="AITranslation" xml:space="preserve">
+    <value>Traducción con IA</value>
+  </data>
+  <data name="APIEndpoint" xml:space="preserve">
+    <value>URL de la API</value>
+  </data>
+  <data name="APIKey" xml:space="preserve">
+    <value>Clave de API</value>
+  </data>
+  <data name="About" xml:space="preserve">
+    <value>Acerca de</value>
+  </data>
+  <data name="AboutAppVersion" xml:space="preserve">
+    <value>Versión de la aplicación: v{0}</value>
+  </data>
+  <data name="AboutDistributionChannel" xml:space="preserve">
+    <value>Canal de distribución: {0}</value>
+  </data>
+  <data name="AccountCache" xml:space="preserve">
+    <value>Caché de la cuenta</value>
+  </data>
+  <data name="AchievementDescription" xml:space="preserve">
+    <value>Descripción</value>
+  </data>
+  <data name="AchievementDisplayLanguage" xml:space="preserve">
+    <value>Idioma de visualización</value>
+  </data>
+  <data name="AchievementEditFailed" xml:space="preserve">
+    <value>No se pudo editar el logro: {0}</value>
+  </data>
+  <data name="AchievementEditor" xml:space="preserve">
+    <value>Editor de logros</value>
+  </data>
+  <data name="AchievementEditorMissingGame" xml:space="preserve">
+    <value>No se pudo abrir el editor de logros: faltan los datos del juego.</value>
+  </data>
+  <data name="AchievementEditorSummary" xml:space="preserve">
+    <value>App ID {0} · Logros: {1} · </value>
+  </data>
+  <data name="AchievementFilterSummary" xml:space="preserve">
+    <value>Idioma de destino: {0} · Se muestran {1}/{2} · </value>
+  </data>
+  <data name="AchievementHasUnsavedChanges" xml:space="preserve">
+    <value> · Cambios sin guardar</value>
+  </data>
+  <data name="AchievementIDOrText" xml:space="preserve">
+    <value>ID o texto del logro</value>
+  </data>
+  <data name="AchievementId" xml:space="preserve">
+    <value>ID del logro</value>
+  </data>
+  <data name="AchievementMissingFields" xml:space="preserve">
+    <value>Nombres que faltan: {0} · Descripciones que faltan: {1}</value>
+  </data>
+  <data name="AchievementName" xml:space="preserve">
+    <value>Nombre</value>
+  </data>
+  <data name="AiApplySuggestionsHelp" xml:space="preserve">
+    <value>Rellenar campos vacíos conserva los campos existentes. Reemplazar selección solo actualiza los logros seleccionados a continuación. Si cancelas, se guardarán las sugerencias para más adelante.</value>
+  </data>
+  <data name="AiBatchSaved" xml:space="preserve">
+    <value>Lote completado y guardado</value>
+  </data>
+  <data name="AiBinControlCharacters" xml:space="preserve">
+    <value>El texto de un BIN no admite saltos de línea ni caracteres de control. Vuelve a intentarlo con este elemento.</value>
+  </data>
+  <data name="AiCancelKeepCompleted" xml:space="preserve">
+    <value>Cancelar y conservar los elementos completados</value>
+  </data>
+  <data name="AiCharactersReceived" xml:space="preserve">
+    <value> · Se han recibido {0} caracteres en este lote</value>
+  </data>
+  <data name="AiConnecting" xml:space="preserve">
+    <value>Conectando con el servicio</value>
+  </data>
+  <data name="AiConsentText" xml:space="preserve">
+    <value>El servicio seleccionado recibirá el nombre del juego, el App ID, los ID de API y los textos disponibles en todos los idiomas. Pueden aplicarse cargos. Revisa las traducciones generadas antes de usarlas.</value>
+  </data>
+  <data name="AiContextSummary" xml:space="preserve">
+    <value>Idioma de destino: {0}; logros: {1}; sugerencias existentes: {2}.
+</value>
+  </data>
+  <data name="AiElapsed" xml:space="preserve">
+    <value>Tiempo transcurrido: {0:mm\:ss}</value>
+  </data>
+  <data name="AiFillBlanks" xml:space="preserve">
+    <value>Rellenar campos vacíos</value>
+  </data>
+  <data name="AiFollowLatest" xml:space="preserve">
+    <value>Seguir los resultados recientes</value>
+  </data>
+  <data name="AiGenerateSuggestions" xml:space="preserve">
+    <value>Generar sugerencias</value>
+  </data>
+  <data name="AiGeneratingSuggestions" xml:space="preserve">
+    <value>Generando sugerencias con IA</value>
+  </data>
+  <data name="AiGenerationIncomplete" xml:space="preserve">
+    <value>La traducción con IA no se completó. Revisa los ajustes de IA, los permisos del modelo y la conexión. Se han conservado los borradores y las sugerencias guardados.</value>
+  </data>
+  <data name="AiItemsToGenerate" xml:space="preserve">
+    <value>Elementos por generar: {0}.</value>
+  </data>
+  <data name="AiKeepSuggestionsForLater" xml:space="preserve">
+    <value>Conservar las sugerencias para más adelante</value>
+  </data>
+  <data name="AiKeyEncryptionFailed" xml:space="preserve">
+    <value>No se pudo cifrar la clave. No se guardaron los ajustes. Comprueba tu cuenta de Windows.</value>
+  </data>
+  <data name="AiModelNoValidResult" xml:space="preserve">
+    <value>El servicio no devolvió una traducción válida. Comprueba el modelo, la API, los permisos y la cuota.</value>
+  </data>
+  <data name="AiModelTestFailed" xml:space="preserve">
+    <value>No se superó la prueba. Revisa la URL guardada, el modelo, la clave de API y la configuración de red.</value>
+  </data>
+  <data name="AiModelTestPassed" xml:space="preserve">
+    <value>Se han validado la conexión con el modelo y la respuesta estructurada.</value>
+  </data>
+  <data name="AiNoSavedKey" xml:space="preserve">
+    <value>No hay ninguna clave guardada.</value>
+  </data>
+  <data name="AiNoVerifiedSources" xml:space="preserve">
+    <value>El servicio no devolvió ninguna fuente verificable.</value>
+  </data>
+  <data name="AiOnlyMissingProposals" xml:space="preserve">
+    <value>Generar solo para los elementos sin sugerencias válidas</value>
+  </data>
+  <data name="AiProgressValidated" xml:space="preserve">
+    <value>Validados: {0}/{1}; con errores: {2}.</value>
+  </data>
+  <data name="AiProposalTooLarge" xml:space="preserve">
+    <value>Las sugerencias guardadas son demasiado grandes.</value>
+  </data>
+  <data name="AiReasoningSummary" xml:space="preserve">
+    <value>Razonamiento o resumen proporcionado por el servicio</value>
+  </data>
+  <data name="AiReplaceSelected" xml:space="preserve">
+    <value>Reemplazar selección</value>
+  </data>
+  <data name="AiResponseSilence" xml:space="preserve">
+    <value> · Hace {0} segundos que no se recibe una respuesta</value>
+  </data>
+  <data name="AiRetryMissing" xml:space="preserve">
+    <value>
+Vuelve a seleccionar Traducción con IA para reintentar los elementos pendientes.</value>
+  </data>
+  <data name="AiReviewTitle" xml:space="preserve">
+    <value>Revisar sugerencias de IA</value>
+  </data>
+  <data name="AiSettingsSaveFailed" xml:space="preserve">
+    <value>No se pudieron guardar los ajustes de IA. Vuelve a intentarlo.</value>
+  </data>
+  <data name="AiSettingsSaved" xml:space="preserve">
+    <value>Ajustes de IA guardados.</value>
+  </data>
+  <data name="AiSourceWebsites" xml:space="preserve">
+    <value>Sitios web de referencia</value>
+  </data>
+  <data name="AiStoredEncryptedKey" xml:space="preserve">
+    <value>La clave se cifra en este dispositivo. Usa Borrar clave para eliminarla.</value>
+  </data>
+  <data name="AiSuggestionEntry" xml:space="preserve">
+    <value>{0}
+Nombre: {1} → {2}
+Descripción: {3} → {4}</value>
+  </data>
+  <data name="AiSuggestionTotals" xml:space="preserve">
+    <value>Sugerencias válidas: {0}; con errores en este intento: {1}. Estas traducciones no se han revisado.
+</value>
+  </data>
+  <data name="AiTestOffline" xml:space="preserve">
+    <value>No se pueden probar los servicios de IA sin conexión.</value>
+  </data>
+  <data name="AiViewSuggestions" xml:space="preserve">
+    <value>Ver sugerencias</value>
+  </data>
+  <data name="AiWaitingForReasoning" xml:space="preserve">
+    <value>Esperando un razonamiento o un resumen. No todos los modelos ni las API lo proporcionan.</value>
+  </data>
+  <data name="AllowWebLookupForTerminologyResponsesAnthropic" xml:space="preserve">
+    <value>Permitir búsquedas web para consultar terminología (Responses / Anthropic)</value>
+  </data>
+  <data name="AlreadyUpToDate" xml:space="preserve">
+    <value>Ya tienes la última versión, v{0}.</value>
+  </data>
+  <data name="AnthropicMessagesCompatibleAPI" xml:space="preserve">
+    <value>Anthropic Messages / API compatible</value>
+  </data>
+  <data name="AppLanguage" xml:space="preserve">
+    <value>Idioma de la interfaz</value>
+  </data>
+  <data name="AppLanguageDescription" xml:space="preserve">
+    <value>Sigue el idioma de Windows o elige un idioma para la interfaz. Reinicia SATLI para aplicar el cambio.</value>
+  </data>
+  <data name="AppLanguageRestartNotice" xml:space="preserve">
+    <value>Idioma de la interfaz guardado. Reinicia SATLI para aplicarlo.</value>
+  </data>
+  <data name="AppTheme" xml:space="preserve">
+    <value>Tema de la aplicación</value>
+  </data>
+  <data name="ApplyJson" xml:space="preserve">
+    <value>Aplicar JSON</value>
+  </data>
+  <data name="ApplyLiteJsonExplanation" xml:space="preserve">
+    <value>Importa la traducción en {0} en SATLI-lite y solicita su activación. Esto no modifica el BIN de Steam ni crea registros de instalación o copias de seguridad de BIN. Si lite ya tiene una traducción, se pedirá confirmación antes de reemplazarla.</value>
+  </data>
+  <data name="ApplyUsingLite" xml:space="preserve">
+    <value>Aplicar con SATLI-lite</value>
+  </data>
+  <data name="Available" xml:space="preserve">
+    <value>Disponible</value>
+  </data>
+  <data name="AvailableGames" xml:space="preserve">
+    <value>Juegos disponibles</value>
+  </data>
+  <data name="Back" xml:space="preserve">
+    <value>Atrás</value>
+  </data>
+  <data name="BackUpAndMakeCurrent" xml:space="preserve">
+    <value>Hacer copia de seguridad y establecer como actual</value>
+  </data>
+  <data name="BackingUpInstallingLocalTranslation" xml:space="preserve">
+    <value>Haciendo una copia de seguridad e instalando la traducción local…</value>
+  </data>
+  <data name="BatchInstallDidNotStop" xml:space="preserve">
+    <value> Los elementos con errores no interrumpieron las demás instalaciones.</value>
+  </data>
+  <data name="BatchInstallSummary" xml:space="preserve">
+    <value>Instalación por lotes completada: {0} correctas y {1} con errores.</value>
+  </data>
+  <data name="BinFile" xml:space="preserve">
+    <value>Archivo BIN</value>
+  </data>
+  <data name="BinLegacy" xml:space="preserve">
+    <value>BIN (método clásico)</value>
+  </data>
+  <data name="BinLocked" xml:space="preserve">
+    <value>BIN (bloqueado)</value>
+  </data>
+  <data name="BinNotAvailableForVariant" xml:space="preserve">
+    <value>BIN (no disponible para esta traducción)</value>
+  </data>
+  <data name="Browse" xml:space="preserve">
+    <value>Examinar…</value>
+  </data>
+  <data name="BrowseLocalGamesOrImportAStandard" xml:space="preserve">
+    <value>Explora los juegos locales o importa un BIN o ZIP estándar creado con Localizer Skill.</value>
+  </data>
+  <data name="BrowseTranslationsInTheOnlineCatalogAnd" xml:space="preserve">
+    <value>Explora las traducciones del catálogo en línea y comprueba su estado.</value>
+  </data>
+  <data name="CanTFindYourGame" xml:space="preserve">
+    <value>¿No encuentras tu juego?</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>Cancelar</value>
+  </data>
+  <data name="CancelFetch" xml:space="preserve">
+    <value>Cancelar descarga de datos</value>
+  </data>
+  <data name="CatalogBrokenWarning" xml:space="preserve">
+    <value>Esta traducción está marcada como no funcional. No se recomienda instalarla.</value>
+  </data>
+  <data name="CatalogIneffectiveWarning" xml:space="preserve">
+    <value>Puede que esta traducción no funcione con la versión actual del juego.</value>
+  </data>
+  <data name="CatalogNoJsonPreview" xml:space="preserve">
+    <value>El catálogo no ofrece una vista previa en JSON. Actualiza el catálogo.</value>
+  </data>
+  <data name="CatalogOutdatedWarning" xml:space="preserve">
+    <value>Puede que esta traducción esté desactualizada. Antes de instalarla, comprueba que funciona con la versión actual del juego.</value>
+  </data>
+  <data name="CatalogPendingWarning" xml:space="preserve">
+    <value>Esta traducción sigue en revisión. Aún no se recomienda instalarla.</value>
+  </data>
+  <data name="CatalogRefreshFailedUseCache" xml:space="preserve">
+    <value>No se pudo actualizar el catálogo en línea. SATLI intentará usar la caché local verificada.</value>
+  </data>
+  <data name="CatalogRetiredWarning" xml:space="preserve">
+    <value>Esta traducción se ha retirado. No se recomienda volver a instalarla.</value>
+  </data>
+  <data name="CatalogStatusBroken" xml:space="preserve">
+    <value>No funciona</value>
+  </data>
+  <data name="CatalogStatusCurrent" xml:space="preserve">
+    <value>Disponible</value>
+  </data>
+  <data name="CatalogStatusFormat" xml:space="preserve">
+    <value>Estado en el catálogo: {0}</value>
+  </data>
+  <data name="CatalogStatusNotKnown" xml:space="preserve">
+    <value>Se desconoce el estado en el catálogo</value>
+  </data>
+  <data name="CatalogStatusPending" xml:space="preserve">
+    <value>En revisión</value>
+  </data>
+  <data name="CatalogStatusPossiblyIneffective" xml:space="preserve">
+    <value>Puede que no funcione</value>
+  </data>
+  <data name="CatalogStatusPossiblyOutdated" xml:space="preserve">
+    <value>Puede estar desactualizada</value>
+  </data>
+  <data name="CatalogStatusRetired" xml:space="preserve">
+    <value>Retirada</value>
+  </data>
+  <data name="CatalogStatusUnavailable" xml:space="preserve">
+    <value>No disponible</value>
+  </data>
+  <data name="CatalogStatusUnlisted" xml:space="preserve">
+    <value>No figura en el catálogo</value>
+  </data>
+  <data name="CatalogStatusUnrecognized" xml:space="preserve">
+    <value>Estado desconocido</value>
+  </data>
+  <data name="CatalogUnavailableWarning" xml:space="preserve">
+    <value>Esta traducción no está disponible en este momento.</value>
+  </data>
+  <data name="CatalogUnknownWarning" xml:space="preserve">
+    <value>No se pudo leer el catálogo en línea, así que SATLI no puede comprobar si el juego figura en él.</value>
+  </data>
+  <data name="CatalogUnlistedWarning" xml:space="preserve">
+    <value>Este juego no figura en el catálogo en línea. No hay ninguna traducción de la comunidad disponible para instalar.</value>
+  </data>
+  <data name="CatalogUnrecognizedWarning" xml:space="preserve">
+    <value>El catálogo en línea devolvió un estado desconocido. No se recomienda instalar esta traducción.</value>
+  </data>
+  <data name="ChangeTheFilterOrRefreshLater" xml:space="preserve">
+    <value>Cambia el filtro o actualiza más tarde.</value>
+  </data>
+  <data name="ChangeTheInstallationFilterOrSearch" xml:space="preserve">
+    <value>Cambia el filtro de instalación o la búsqueda.</value>
+  </data>
+  <data name="CheckAccessToTheTranslationCatalogAnd" xml:space="preserve">
+    <value>Comprueba el acceso al catálogo de traducciones y al servicio de actualizaciones.</value>
+  </data>
+  <data name="CheckForSoftwareUpdates" xml:space="preserve">
+    <value>Buscar actualizaciones de la aplicación</value>
+  </data>
+  <data name="CheckForUpdates" xml:space="preserve">
+    <value>Buscar actualizaciones</value>
+  </data>
+  <data name="CheckForUpdatesAtStartup" xml:space="preserve">
+    <value>Buscar actualizaciones al iniciar</value>
+  </data>
+  <data name="CheckLiteStatus" xml:space="preserve">
+    <value>Consultar estado de lite</value>
+  </data>
+  <data name="CheckSatliLite" xml:space="preserve">
+    <value>Consultar SATLI-lite</value>
+  </data>
+  <data name="Checking" xml:space="preserve">
+    <value>Comprobando…</value>
+  </data>
+  <data name="CheckingCatalogAndUpdateServices" xml:space="preserve">
+    <value>Conectando con el catálogo de traducciones y el servicio de actualizaciones…</value>
+  </data>
+  <data name="CheckingInstallationAndActivation" xml:space="preserve">
+    <value>Comprobando la instalación y la activación…</value>
+  </data>
+  <data name="CheckingInstallationStatus" xml:space="preserve">
+    <value>Comprobando el estado de la instalación…</value>
+  </data>
+  <data name="CheckingLiteInstallation" xml:space="preserve">
+    <value>Comprobando la instalación de SATLI-lite…</value>
+  </data>
+  <data name="CheckingLiveLiteStatus" xml:space="preserve">
+    <value>Consultando el estado de SATLI-lite…</value>
+  </data>
+  <data name="CheckingSoftwareUpdates" xml:space="preserve">
+    <value>Buscando actualizaciones de la aplicación…</value>
+  </data>
+  <data name="ChooseATranslationVersion" xml:space="preserve">
+    <value>Elige una versión de la traducción</value>
+  </data>
+  <data name="ChooseBINOrJSONInstallation" xml:space="preserve">
+    <value>Elige la instalación mediante BIN o JSON</value>
+  </data>
+  <data name="ChooseRevisionExportFormat" xml:space="preserve">
+    <value>Exporta un BIN para usarlo directamente o un ZIP para compartirlo.</value>
+  </data>
+  <data name="ChooseSaveLocation" xml:space="preserve">
+    <value>Elige dónde guardar</value>
+  </data>
+  <data name="ChooseTheSATLIDataFolder" xml:space="preserve">
+    <value>Elige la carpeta de datos de SATLI</value>
+  </data>
+  <data name="ChooseTheSteamFolder" xml:space="preserve">
+    <value>Elige la carpeta de Steam</value>
+  </data>
+  <data name="Clear" xml:space="preserve">
+    <value>Borrar</value>
+  </data>
+  <data name="ClearKey" xml:space="preserve">
+    <value>Borrar clave</value>
+  </data>
+  <data name="ClearLogs" xml:space="preserve">
+    <value>Borrar registros</value>
+  </data>
+  <data name="ClearLogsMovesToRecycleBin" xml:space="preserve">
+    <value>Esto mueve los registros de SATLI de la carpeta local a la papelera de reciclaje.</value>
+  </data>
+  <data name="Close" xml:space="preserve">
+    <value>Cerrar</value>
+  </data>
+  <data name="CloseAndRestart" xml:space="preserve">
+    <value>Cerrar y reiniciar</value>
+  </data>
+  <data name="CloseNormally" xml:space="preserve">
+    <value>Cerrar normalmente</value>
+  </data>
+  <data name="ClosingRemainingSteamProcesses" xml:space="preserve">
+    <value>Deteniendo los procesos restantes de Steam…</value>
+  </data>
+  <data name="ClosingSteam" xml:space="preserve">
+    <value>Cerrando Steam…</value>
+  </data>
+  <data name="CommunityTranslation" xml:space="preserve">
+    <value>Traducción de la comunidad</value>
+  </data>
+  <data name="CompareCurrentWithRevision" xml:space="preserve">
+    <value>Comparar el archivo actual con la revisión {0}</value>
+  </data>
+  <data name="ComponentsInstalledCheckingSteam" xml:space="preserve">
+    <value>Se han instalado los componentes. Comprobando el inicio de Steam…</value>
+  </data>
+  <data name="ConfirmAndContinue" xml:space="preserve">
+    <value>Confirmar y continuar</value>
+  </data>
+  <data name="ConfirmArchiveAndRestore" xml:space="preserve">
+    <value>Archivar y restaurar</value>
+  </data>
+  <data name="ConfirmClearAllLogs" xml:space="preserve">
+    <value>¿Borrar todos los registros?</value>
+  </data>
+  <data name="ConfirmForceRestoreGames" xml:space="preserve">
+    <value>¿Forzar la restauración y archivar los archivos actuales de {0} juegos?</value>
+  </data>
+  <data name="ConfirmGameUpdate" xml:space="preserve">
+    <value>Confirmar actualización · {0}</value>
+  </data>
+  <data name="ConfirmInstall" xml:space="preserve">
+    <value>Confirmar instalación</value>
+  </data>
+  <data name="ConfirmLocalAchievementWrite" xml:space="preserve">
+    <value>Escribir en el archivo local de logros</value>
+  </data>
+  <data name="ConfirmLocalBinInstall" xml:space="preserve">
+    <value>Confirmar la instalación del BIN local</value>
+  </data>
+  <data name="ConfirmLocalTranslationImport" xml:space="preserve">
+    <value>Confirmar la importación de la traducción local</value>
+  </data>
+  <data name="ConfirmNumberedGameUpdate" xml:space="preserve">
+    <value>Confirmar actualización {0}/{1} · {2}</value>
+  </data>
+  <data name="ConfirmProjectSourceUpdate" xml:space="preserve">
+    <value>Confirmar la actualización de la fuente</value>
+  </data>
+  <data name="ConfirmRestore" xml:space="preserve">
+    <value>Confirmar restauración</value>
+  </data>
+  <data name="ConfirmRestoreGames" xml:space="preserve">
+    <value>¿Restaurar {0} juegos?</value>
+  </data>
+  <data name="ConfirmSteamWindowOpen" xml:space="preserve">
+    <value>Steam sigue en ejecución. Comprueba que se haya abierto su ventana.</value>
+  </data>
+  <data name="ConfirmTranslationInstallCount" xml:space="preserve">
+    <value>¿Instalar las traducciones seleccionadas ({0})?</value>
+  </data>
+  <data name="ConfirmTranslationInstallCountOutdated" xml:space="preserve">
+    <value>¿Instalar las traducciones seleccionadas ({0})? Posiblemente desactualizadas: {1}.</value>
+  </data>
+  <data name="ConfirmUpdate" xml:space="preserve">
+    <value>Confirmar actualización</value>
+  </data>
+  <data name="ConfirmWriteBack" xml:space="preserve">
+    <value>Confirmar escritura</value>
+  </data>
+  <data name="ConnectToTranslationCatalog" xml:space="preserve">
+    <value>Conexión con el catálogo de traducciones</value>
+  </data>
+  <data name="ConnectToUpdateService" xml:space="preserve">
+    <value>Conexión con el servicio de actualizaciones</value>
+  </data>
+  <data name="ConnectToYourChosenProviderOrA" xml:space="preserve">
+    <value>Conéctate al proveedor que elijas o a una API compatible.</value>
+  </data>
+  <data name="Connection" xml:space="preserve">
+    <value>Conexión</value>
+  </data>
+  <data name="ConnectionTest" xml:space="preserve">
+    <value>Prueba de conexión</value>
+  </data>
+  <data name="Continue" xml:space="preserve">
+    <value>Continuar</value>
+  </data>
+  <data name="ContinueEditing" xml:space="preserve">
+    <value>Continuar editando</value>
+  </data>
+  <data name="ContributeInstead" xml:space="preserve">
+    <value>¿Ya has hecho una traducción? Compártela con la comunidad</value>
+  </data>
+  <data name="ConvertALocalBINOrZIPAnd" xml:space="preserve">
+    <value>Convierte un BIN o ZIP local y envíalo a SATLI-lite</value>
+  </data>
+  <data name="CopyrightAndLicenses" xml:space="preserve">
+    <value>Derechos de autor y licencias</value>
+  </data>
+  <data name="CreateATranslation" xml:space="preserve">
+    <value>Crear una traducción</value>
+  </data>
+  <data name="CurrentAppVersion" xml:space="preserve">
+    <value>Versión actual: v{0}.</value>
+  </data>
+  <data name="CurrentBinPreviewSource" xml:space="preserve">
+    <value>La tabla procede del BIN que Steam usa actualmente. El archivo pasó una comprobación de ida y vuelta de Binary KeyValues, byte a byte. Los idiomas disponibles se detectaron a partir de los nombres y las descripciones del BIN.</value>
+  </data>
+  <data name="CurrentEditorTranslation" xml:space="preserve">
+    <value>Traducción actual del editor</value>
+  </data>
+  <data name="CurrentFile" xml:space="preserve">
+    <value>Archivo actual</value>
+  </data>
+  <data name="CurrentPreviewAppIdMismatch" xml:space="preserve">
+    <value>La vista previa de la traducción actual no coincide con el App ID del juego seleccionado. Se ha detenido la operación.</value>
+  </data>
+  <data name="CurrentSATLIDataFolder" xml:space="preserve">
+    <value>Carpeta de datos actual de SATLI</value>
+  </data>
+  <data name="CurrentSteamFolder" xml:space="preserve">
+    <value>Carpeta actual de Steam</value>
+  </data>
+  <data name="CurrentTranslationPreviewCountError" xml:space="preserve">
+    <value>Se esperaba una vista previa de la traducción actual y se recibieron {0}. Se ha detenido la operación.</value>
+  </data>
+  <data name="CurrentVersion" xml:space="preserve">
+    <value>Versión actual</value>
+  </data>
+  <data name="CurrentlyInstalledVersion" xml:space="preserve">
+    <value>Versión instalada</value>
+  </data>
+  <data name="CustomDNS" xml:space="preserve">
+    <value>DNS personalizado</value>
+  </data>
+  <data name="CustomDNSServers" xml:space="preserve">
+    <value>Servidores DNS personalizados</value>
+  </data>
+  <data name="CustomDnsRequiresServer" xml:space="preserve">
+    <value>Introduce al menos un servidor DNS personalizado.</value>
+  </data>
+  <data name="DNSResolution" xml:space="preserve">
+    <value>Resolución DNS</value>
+  </data>
+  <data name="DNSServers" xml:space="preserve">
+    <value>Servidores DNS</value>
+  </data>
+  <data name="Dark" xml:space="preserve">
+    <value>Oscuro</value>
+  </data>
+  <data name="DebugLogsHelp" xml:space="preserve">
+    <value>Añade argumentos, resúmenes de eventos de la CLI, errores estándar, tiempos, rutas completas, trazas de pila y datos del entorno. No registra el texto de las traducciones. Vuelve al nivel Detallado al reiniciar.</value>
+  </data>
+  <data name="DebugThisSession" xml:space="preserve">
+    <value>Depuración (esta sesión)</value>
+  </data>
+  <data name="DeleteExpiredLogsAtStartupAndWhen" xml:space="preserve">
+    <value>Elimina los registros caducados al iniciar la aplicación y al cambiar los ajustes.</value>
+  </data>
+  <data name="DeselectAll" xml:space="preserve">
+    <value>Deseleccionar todo</value>
+  </data>
+  <data name="DetailLevel" xml:space="preserve">
+    <value>Nivel de detalle</value>
+  </data>
+  <data name="Detailed" xml:space="preserve">
+    <value>Detallado</value>
+  </data>
+  <data name="DetailedLogsHelp" xml:space="preserve">
+    <value>Añade a los registros estándar los App ID, nombres de juegos, idiomas, recuentos, nombres de archivo, resúmenes de proyectos y resultados de IA, eventos de recursos e individuales, tiempos y tipos de error. No registra claves de IA ni el contenido de las solicitudes o respuestas.</value>
+  </data>
+  <data name="DetectAutomatically" xml:space="preserve">
+    <value>Detectar automáticamente</value>
+  </data>
+  <data name="DisplayTranslationsInSteam" xml:space="preserve">
+    <value>Mostrar traducciones en Steam</value>
+  </data>
+  <data name="DnsIncompleteResponse" xml:space="preserve">
+    <value>La respuesta DNS está incompleta.</value>
+  </data>
+  <data name="DnsInvalidHostLabel" xml:space="preserve">
+    <value>El nombre del servidor DNS contiene una etiqueta no válida.</value>
+  </data>
+  <data name="DnsInvalidNameEncoding" xml:space="preserve">
+    <value>La codificación del nombre DNS no es válida.</value>
+  </data>
+  <data name="DnsInvalidResponse" xml:space="preserve">
+    <value>El servidor DNS devolvió una respuesta no válida.</value>
+  </data>
+  <data name="DnsMode" xml:space="preserve">
+    <value>Modo DNS</value>
+  </data>
+  <data name="DnsServerInvalid" xml:space="preserve">
+    <value>El servidor DNS «{0}» no es válido. Introduce una dirección IP. Ejemplos con puerto opcional: 1.1.1.1:53 o [2606:4700:4700::1111]:53.</value>
+  </data>
+  <data name="DnsServerTimeout" xml:space="preserve">
+    <value>El servidor DNS {0} no respondió a tiempo.</value>
+  </data>
+  <data name="DoNotApplyYet" xml:space="preserve">
+    <value>Ahora no</value>
+  </data>
+  <data name="DownloadAndInstall" xml:space="preserve">
+    <value>Descargar e instalar</value>
+  </data>
+  <data name="DownloadCancelled" xml:space="preserve">
+    <value>Descarga cancelada.</value>
+  </data>
+  <data name="DownloadSourceFastly" xml:space="preserve">
+    <value>Servidor Fastly de jsDelivr. Alternativa si su dominio principal no está disponible.</value>
+  </data>
+  <data name="DownloadSourceGitHubRaw" xml:space="preserve">
+    <value>Archivos originales oficiales de GitHub. Suele ser la fuente más directa para las actualizaciones del catálogo.</value>
+  </data>
+  <data name="DownloadSourceGlobalCdn" xml:space="preserve">
+    <value>Red de distribución global de archivos de repositorios públicos de GitHub.</value>
+  </data>
+  <data name="DownloadSourceMirroredCdn" xml:space="preserve">
+    <value>Usa varias redes de distribución. Alternativa si GitHub Raw no está disponible.</value>
+  </data>
+  <data name="DownloadSources" xml:space="preserve">
+    <value>Fuentes de descarga</value>
+  </data>
+  <data name="DownloadUpdate" xml:space="preserve">
+    <value>Descargar actualización</value>
+  </data>
+  <data name="DownloadingInstaller" xml:space="preserve">
+    <value>Descargando el instalador…</value>
+  </data>
+  <data name="DownloadingInstallerProgress" xml:space="preserve">
+    <value>Descargando el instalador… {0:P0}</value>
+  </data>
+  <data name="DraftAchievementIdsChanged" xml:space="preserve">
+    <value>Los ID de logro del borrador y del esquema actual no coinciden. El borrador no se cargó automáticamente.</value>
+  </data>
+  <data name="DraftDuplicateOrBlankIds" xml:space="preserve">
+    <value>El borrador contiene ID de API de logros vacíos o duplicados.</value>
+  </data>
+  <data name="DraftFieldControlCharacters" xml:space="preserve">
+    <value>{0}: {1} contiene caracteres de control.</value>
+  </data>
+  <data name="DraftInvalidAppId" xml:space="preserve">
+    <value>El App ID del borrador no es válido.</value>
+  </data>
+  <data name="DraftInvalidVersionOrId" xml:space="preserve">
+    <value>La versión o el App ID del borrador no son válidos.</value>
+  </data>
+  <data name="DraftJsonCorrupt" xml:space="preserve">
+    <value>El JSON del borrador está dañado.</value>
+  </data>
+  <data name="DraftNoTrustedAchievementList" xml:space="preserve">
+    <value>Este borrador no tiene una lista de logros verificada. Vuelve a obtener los datos públicos o actualiza la fuente seleccionada a partir de un JSON.</value>
+  </data>
+  <data name="DraftReadFailed" xml:space="preserve">
+    <value>No se pudo leer el borrador de logros: {0}</value>
+  </data>
+  <data name="DraftRestored" xml:space="preserve">
+    <value>Se restauró el borrador de {0}, guardado el {1:g}.</value>
+  </data>
+  <data name="DraftSaveFailed" xml:space="preserve">
+    <value>No se pudo guardar el borrador: {0}</value>
+  </data>
+  <data name="DraftSavedSuffix" xml:space="preserve">
+    <value> · Borrador guardado</value>
+  </data>
+  <data name="DraftSavedWithWarning" xml:space="preserve">
+    <value>Borrador guardado. {0}</value>
+  </data>
+  <data name="DraftSchemaChanged" xml:space="preserve">
+    <value>El esquema local ha cambiado. El borrador anterior no se cargó automáticamente.</value>
+  </data>
+  <data name="DragToReorderCatalogSourcesAreTried" xml:space="preserve">
+    <value>Arrastra para reordenar. Las fuentes se prueban de arriba abajo y se usa el catálogo v2 cuando está disponible.</value>
+  </data>
+  <data name="DragToReorderOrUseTheUp" xml:space="preserve">
+    <value>Arrastra para reordenar o usa las flechas arriba y abajo</value>
+  </data>
+  <data name="DragToReorderSourcesAreTriedFrom" xml:space="preserve">
+    <value>Arrastra para reordenar. Para descargar y verificar los archivos BIN, se prueban las fuentes de arriba abajo.</value>
+  </data>
+  <data name="Edit" xml:space="preserve">
+    <value>Editar</value>
+  </data>
+  <data name="EditGameAchievements" xml:space="preserve">
+    <value>Editar los logros del juego</value>
+  </data>
+  <data name="EditGameFormat" xml:space="preserve">
+    <value>Editar {0}</value>
+  </data>
+  <data name="EditTheCurrentTranslation" xml:space="preserve">
+    <value>Editar la traducción actual</value>
+  </data>
+  <data name="ElevatedWorkerDiagnostic" xml:space="preserve">
+    <value>Proceso con privilegios elevados: {0}</value>
+  </data>
+  <data name="ElevatedWorkerEmptyRequest" xml:space="preserve">
+    <value>El proceso con privilegios elevados recibió una solicitud vacía.</value>
+  </data>
+  <data name="ElevatedWorkerEmptyResponse" xml:space="preserve">
+    <value>El proceso con privilegios elevados devolvió una respuesta vacía.</value>
+  </data>
+  <data name="ElevatedWorkerFailed" xml:space="preserve">
+    <value>Error del proceso con privilegios elevados: {0}</value>
+  </data>
+  <data name="ElevatedWorkerInvalidLength" xml:space="preserve">
+    <value>La longitud del mensaje del proceso con privilegios elevados no es válida.</value>
+  </data>
+  <data name="ElevatedWorkerPathUnknown" xml:space="preserve">
+    <value>No se pudo determinar la ruta del proceso con privilegios elevados.</value>
+  </data>
+  <data name="ElevatedWorkerPayloadTooLarge" xml:space="preserve">
+    <value>El mensaje del proceso con privilegios elevados supera el límite de tamaño.</value>
+  </data>
+  <data name="ElevatedWorkerStartFailed" xml:space="preserve">
+    <value>No se pudo iniciar el proceso con privilegios elevados.</value>
+  </data>
+  <data name="ElevatedWorkerUnknownUser" xml:space="preserve">
+    <value>No se pudo identificar al usuario actual de Windows.</value>
+  </data>
+  <data name="ElevationCancelled" xml:space="preserve">
+    <value>Se canceló la solicitud de permisos de administrador.</value>
+  </data>
+  <data name="ElevationResultMissing" xml:space="preserve">
+    <value>El proceso con privilegios elevados no devolvió ningún resultado (código de salida {0}).</value>
+  </data>
+  <data name="ElevationWorkerEarlyExit" xml:space="preserve">
+    <value>El proceso con privilegios elevados terminó antes de abrir una conexión segura (código de salida {0}).</value>
+  </data>
+  <data name="EmailFeedback" xml:space="preserve">
+    <value>Enviar comentarios por correo</value>
+  </data>
+  <data name="EmptyRevisionValue" xml:space="preserve">
+    <value>(vacío)</value>
+  </data>
+  <data name="EmptySatliEvent" xml:space="preserve">
+    <value>SATLI devolvió un evento vacío.</value>
+  </data>
+  <data name="EnableAnyway" xml:space="preserve">
+    <value>Activar de todos modos</value>
+  </data>
+  <data name="EnableLegacyInstallationInSettingsToUnlock" xml:space="preserve">
+    <value>Activa la instalación clásica en Ajustes para habilitar esta acción</value>
+  </data>
+  <data name="EnableLegacyInstallationInSettingsToWrite" xml:space="preserve">
+    <value>Activa la instalación clásica en Ajustes para escribir en el BIN</value>
+  </data>
+  <data name="EnableLegacyInstallationToUnlockBINInstallation" xml:space="preserve">
+    <value>Activar la instalación clásica para poder instalar BIN</value>
+  </data>
+  <data name="EnterSteamStoreGameName" xml:space="preserve">
+    <value>Introduce el nombre del juego tal como aparece en la tienda de Steam.</value>
+  </data>
+  <data name="ExampleAppId" xml:space="preserve">
+    <value>Por ejemplo: 123456</value>
+  </data>
+  <data name="ExitSteamToChangeMillennium" xml:space="preserve">
+    <value>Cierra Steam por completo antes de cambiar cómo se inicia Millennium.</value>
+  </data>
+  <data name="ExpectedSubmissionFilename" xml:space="preserve">
+    <value>Llama {0} al archivo que vas a enviar.</value>
+  </data>
+  <data name="Export" xml:space="preserve">
+    <value>Exportar</value>
+  </data>
+  <data name="ExportABINOrZIPAsStandalone" xml:space="preserve">
+    <value>Exportar un BIN o ZIP como traducción JSON independiente</value>
+  </data>
+  <data name="ExportBIN" xml:space="preserve">
+    <value>Exportar BIN</value>
+  </data>
+  <data name="ExportFileAsJSON" xml:space="preserve">
+    <value>Exportar archivo como JSON</value>
+  </data>
+  <data name="ExportGitRevision" xml:space="preserve">
+    <value>Exportar revisión de Git</value>
+  </data>
+  <data name="ExportJSON" xml:space="preserve">
+    <value>Exportar JSON</value>
+  </data>
+  <data name="ExportPetitionFiles" xml:space="preserve">
+    <value>Exportar archivos de la solicitud</value>
+  </data>
+  <data name="ExportSpecificRevision" xml:space="preserve">
+    <value>Exportar la revisión {0}</value>
+  </data>
+  <data name="ExportSteamAchievementSchema" xml:space="preserve">
+    <value>Exportar el esquema de logros de Steam</value>
+  </data>
+  <data name="ExportSubmissionZIP" xml:space="preserve">
+    <value>Exportar ZIP para enviar</value>
+  </data>
+  <data name="ExportTranslationJSON" xml:space="preserve">
+    <value>Exportar traducción JSON</value>
+  </data>
+  <data name="ExportTranslationJsonForApp" xml:space="preserve">
+    <value>Exportar traducción JSON · {0}</value>
+  </data>
+  <data name="ExportTranslationRequestZip" xml:space="preserve">
+    <value>Exportar ZIP de solicitud de traducción</value>
+  </data>
+  <data name="ExportZip" xml:space="preserve">
+    <value>Exportar ZIP</value>
+  </data>
+  <data name="ExportZipAndPrepareIssue" xml:space="preserve">
+    <value>Exportar ZIP y preparar la incidencia</value>
+  </data>
+  <data name="ExportedWithRevision" xml:space="preserve">
+    <value>Se exportó el archivo y se creó una revisión de Git: {0}</value>
+  </data>
+  <data name="ExportedWithWarning" xml:space="preserve">
+    <value>Se exportó: {0}. {1}</value>
+  </data>
+  <data name="ExportingPetitionForApp" xml:space="preserve">
+    <value>Exportando los archivos de solicitud de traducción del App ID {0}…</value>
+  </data>
+  <data name="Feedback" xml:space="preserve">
+    <value>Comentarios</value>
+  </data>
+  <data name="FileArchivedAndRestored" xml:space="preserve">
+    <value>Se archivó y restauró el archivo actual.</value>
+  </data>
+  <data name="FilterAll" xml:space="preserve">
+    <value>Todos</value>
+  </data>
+  <data name="FilterByInstallationStatus" xml:space="preserve">
+    <value>Filtrar por estado de instalación</value>
+  </data>
+  <data name="FilterInstalled" xml:space="preserve">
+    <value>Instalado</value>
+  </data>
+  <data name="FilterLogs" xml:space="preserve">
+    <value>Filtrar registros</value>
+  </data>
+  <data name="FilterNeedsAttention" xml:space="preserve">
+    <value>Requiere atención</value>
+  </data>
+  <data name="FilterNotInstalled" xml:space="preserve">
+    <value>Sin instalar</value>
+  </data>
+  <data name="FindGamesThatMatchTheLocalAnd" xml:space="preserve">
+    <value>Busca juegos que coincidan en los índices local y en línea y elige las traducciones de logros que quieras instalar.</value>
+  </data>
+  <data name="FindInstallManageAndRestoreCommunityMaintained" xml:space="preserve">
+    <value>Busca, instala, gestiona y restaura traducciones de logros de Steam mantenidas por la comunidad. El código fuente está en GitHub.</value>
+  </data>
+  <data name="FolderPickerFailed" xml:space="preserve">
+    <value>No se pudo abrir el selector de carpetas: {0}</value>
+  </data>
+  <data name="Folders" xml:space="preserve">
+    <value>Carpetas</value>
+  </data>
+  <data name="FollowWindows" xml:space="preserve">
+    <value>Usar el ajuste de Windows</value>
+  </data>
+  <data name="FollowWindowsOrChooseALightOr" xml:space="preserve">
+    <value>Sigue el ajuste de Windows o elige un tema claro u oscuro.</value>
+  </data>
+  <data name="ForceClose" xml:space="preserve">
+    <value>Forzar cierre</value>
+  </data>
+  <data name="ForceClosingAfterSteamTimeout" xml:space="preserve">
+    <value>Steam no se cerró a tiempo. Forzando el cierre…</value>
+  </data>
+  <data name="ForceRestore" xml:space="preserve">
+    <value>Forzar restauración</value>
+  </data>
+  <data name="ForceRestoringArchiving" xml:space="preserve">
+    <value>Forzando la restauración y archivando el archivo actual…</value>
+  </data>
+  <data name="FullHTTPSURL" xml:space="preserve">
+    <value>URL HTTPS completa</value>
+  </data>
+  <data name="GameHasBuiltInChinese" xml:space="preserve">
+    <value>Este juego incluye chino</value>
+  </data>
+  <data name="GameLoadingComplete" xml:space="preserve">
+    <value>Juegos cargados</value>
+  </data>
+  <data name="GameLoadingFailed" xml:space="preserve">
+    <value>No se pudieron cargar los juegos</value>
+  </data>
+  <data name="GameLoadingProgress" xml:space="preserve">
+    <value>Progreso de carga de juegos</value>
+  </data>
+  <data name="GameName" xml:space="preserve">
+    <value>Nombre del juego</value>
+  </data>
+  <data name="GameNameOptional" xml:space="preserve">
+    <value>Nombre del juego (opcional)</value>
+  </data>
+  <data name="GamePreviewSummary" xml:space="preserve">
+    <value>{0} · App ID {1} · {2} · Logros: {3}</value>
+  </data>
+  <data name="Games" xml:space="preserve">
+    <value>Juegos</value>
+  </data>
+  <data name="GetOrManageAPIKey" xml:space="preserve">
+    <value>Obtener o gestionar una clave de API</value>
+  </data>
+  <data name="GitDiffTitle" xml:space="preserve">
+    <value>Diferencias en Git · {0} · {1}</value>
+  </data>
+  <data name="GitHistoryIsAppendOnlyMakingAn" xml:space="preserve">
+    <value>El historial de Git solo admite nuevas entradas. Al establecer una versión anterior como actual, se crea un nuevo commit.</value>
+  </data>
+  <data name="GitHubReleaseInvalidVersion" xml:space="preserve">
+    <value>La publicación de GitHub no incluye una etiqueta de versión válida de tres partes.</value>
+  </data>
+  <data name="GitHubReportDraftOpenFailed" xml:space="preserve">
+    <value>No se pudo abrir el borrador de la incidencia de archivo en GitHub.</value>
+  </data>
+  <data name="GitHubReportDraftReady" xml:space="preserve">
+    <value>Se completó el borrador de la incidencia de GitHub. Revísalo en el navegador antes de enviarlo.</value>
+  </data>
+  <data name="GitHubReportFailed" xml:space="preserve">
+    <value>No se pudo abrir la incidencia de GitHub: {0}</value>
+  </data>
+  <data name="GitHubReportInvalid" xml:space="preserve">
+    <value>La incidencia de GitHub está incompleta o no es válida.</value>
+  </data>
+  <data name="GitHubReportOffline" xml:space="preserve">
+    <value>No se pueden enviar incidencias a GitHub sin conexión.</value>
+  </data>
+  <data name="GitHubStartupUpdatesHelp" xml:space="preserve">
+    <value>Consulta GitHub Releases al iniciar. Si hay una actualización, muestra las notas de la versión y un botón de descarga.</value>
+  </data>
+  <data name="GitHubUpdateSourcesUnavailable" xml:space="preserve">
+    <value>No se pudieron consultar GitHub Releases, el feed de versiones ni la API de GitHub: {0}</value>
+  </data>
+  <data name="GitHubUpdateTemporarilyRefused" xml:space="preserve">
+    <value>GitHub rechazó temporalmente la solicitud de actualización. Inténtalo más tarde.</value>
+  </data>
+  <data name="GitRevisionCount" xml:space="preserve">
+    <value>Revisiones de Git: {0}.</value>
+  </data>
+  <data name="GitRevisionExported" xml:space="preserve">
+    <value>Revisión exportada: {0}</value>
+  </data>
+  <data name="HasLocalChanges" xml:space="preserve">
+    <value>Modificado localmente</value>
+  </data>
+  <data name="ImportALocalBINOrZIPUsing" xml:space="preserve">
+    <value>Importar un BIN o ZIP local con el método clásico; actívalo en Ajustes</value>
+  </data>
+  <data name="ImportAndInstall" xml:space="preserve">
+    <value>Importar e instalar</value>
+  </data>
+  <data name="ImportJSON" xml:space="preserve">
+    <value>Importar JSON</value>
+  </data>
+  <data name="ImportJSONRetrievePublicSourceTextOr" xml:space="preserve">
+    <value>Importa un JSON, obtén el texto original de fuentes públicas o continúa trabajando en una traducción guardada.</value>
+  </data>
+  <data name="ImportJsonTranslation" xml:space="preserve">
+    <value>Importar traducción JSON</value>
+  </data>
+  <data name="ImportLocalTranslationBIN" xml:space="preserve">
+    <value>Importar traducción local (BIN)</value>
+  </data>
+  <data name="ImportPickerFailed" xml:space="preserve">
+    <value>No se pudo abrir el selector de archivos para la importación local: {0}</value>
+  </data>
+  <data name="ImportTranslationJson" xml:space="preserve">
+    <value>Importar traducción JSON</value>
+  </data>
+  <data name="InSteamOpenViewMyProfileAnd" xml:space="preserve">
+    <value>En Steam, abre Ver mi perfil y copia la URL. Si contiene /profiles/765…, el número de 17 dígitos es tu SteamID64. También puedes encontrarlo en los detalles de tu cuenta de Steam.</value>
+  </data>
+  <data name="IncludeOwnedGamesUsingTheSteamWeb" xml:space="preserve">
+    <value>Incluir juegos de tu propiedad mediante la API web de Steam</value>
+  </data>
+  <data name="IncludeYourSteamLibrary" xml:space="preserve">
+    <value>Incluir tu biblioteca de Steam</value>
+  </data>
+  <data name="IncompleteReplacementPreviews" xml:space="preserve">
+    <value>Se solicitaron {0} vistas previas de reemplazo y se recibieron {1}. Se ha detenido la operación.</value>
+  </data>
+  <data name="IndexDownloadOrder" xml:space="preserve">
+    <value>Orden de descarga del índice</value>
+  </data>
+  <data name="Install" xml:space="preserve">
+    <value>Instalar</value>
+  </data>
+  <data name="InstallBin" xml:space="preserve">
+    <value>Instalar BIN</value>
+  </data>
+  <data name="InstallLite" xml:space="preserve">
+    <value>Descargar e instalar lite</value>
+  </data>
+  <data name="InstallManageSATLILite" xml:space="preserve">
+    <value>Instalar o gestionar SATLI-lite</value>
+  </data>
+  <data name="InstallMillenniumAndLite" xml:space="preserve">
+    <value>Instalar Millennium y lite</value>
+  </data>
+  <data name="InstallOrUpdateSelectedGames" xml:space="preserve">
+    <value>Instalar o actualizar los juegos seleccionados</value>
+  </data>
+  <data name="InstallTranslation" xml:space="preserve">
+    <value>Instalar traducción</value>
+  </data>
+  <data name="InstallUpdate" xml:space="preserve">
+    <value>Instalar o actualizar</value>
+  </data>
+  <data name="InstallationMethod" xml:space="preserve">
+    <value>Método de instalación</value>
+  </data>
+  <data name="InstalledButSteamStartupUnknown" xml:space="preserve">
+    <value>Se instalaron los componentes, pero no se pudo confirmar que Steam haya arrancado ({0}). Abre Steam manualmente. Si sigue sin abrirse, pausa Millennium.</value>
+  </data>
+  <data name="InstalledVersionName" xml:space="preserve">
+    <value>Versión instalada: {0}</value>
+  </data>
+  <data name="InstalledVersionNone" xml:space="preserve">
+    <value>Versión instalada: ninguna</value>
+  </data>
+  <data name="InstallerIncompleteDownload" xml:space="preserve">
+    <value>La descarga del instalador está incompleta. Se esperaban {0} bytes y se recibieron {1}.</value>
+  </data>
+  <data name="InstallerTooLarge" xml:space="preserve">
+    <value>El instalador supera el límite de seguridad de 1 GiB.</value>
+  </data>
+  <data name="InstallingMillenniumAndLite" xml:space="preserve">
+    <value>Instalando Millennium y SATLI-lite…</value>
+  </data>
+  <data name="InstallingTranslation" xml:space="preserve">
+    <value>Instalando la traducción…</value>
+  </data>
+  <data name="InvalidAppIdOrVariant" xml:space="preserve">
+    <value>Introduce un App ID y una versión de traducción válidos.</value>
+  </data>
+  <data name="InvalidFileExtension" xml:space="preserve">
+    <value>La extensión del archivo no es válida.</value>
+  </data>
+  <data name="InvalidInstallerFilename" xml:space="preserve">
+    <value>El nombre del instalador no es válido: {0}</value>
+  </data>
+  <data name="InvalidNetworkField" xml:space="preserve">
+    <value>Valor no válido para {0}.</value>
+  </data>
+  <data name="InvalidSatliEvent" xml:space="preserve">
+    <value>SATLI devolvió un evento no válido.</value>
+  </data>
+  <data name="InvalidSteamLanguageCode" xml:space="preserve">
+    <value>El código de idioma de Steam no es válido: {0}</value>
+  </data>
+  <data name="JsonExportReceiptMismatch" xml:space="preserve">
+    <value>El comprobante de exportación de JSON no coincide con el contenido seleccionado.</value>
+  </data>
+  <data name="JsonIdVariantMismatch" xml:space="preserve">
+    <value>El App ID o la variante del JSON no coincide con el borrador seleccionado.</value>
+  </data>
+  <data name="JsonProjectSourceSummary" xml:space="preserve">
+    <value>Proyecto JSON · {0} · Fuente: {1} · Obtenido el {2:g}</value>
+  </data>
+  <data name="KeepMatchingProjectEdits" xml:space="preserve">
+    <value>
+Las traducciones manuales se conservan solo para los ID de API idénticos. Revisa las entradas cuyo texto original haya cambiado. Se conservan el borrador anterior y los cambios en las entradas eliminadas.</value>
+  </data>
+  <data name="Label30Days" xml:space="preserve">
+    <value>30 días</value>
+  </data>
+  <data name="Label32HexadecimalCharacters" xml:space="preserve">
+    <value>32 caracteres hexadecimales</value>
+  </data>
+  <data name="Label7Days" xml:space="preserve">
+    <value>7 días</value>
+  </data>
+  <data name="Label90Days" xml:space="preserve">
+    <value>90 días</value>
+  </data>
+  <data name="Language" xml:space="preserve">
+    <value>Idioma</value>
+  </data>
+  <data name="LastLiteResultRefreshPrompt" xml:space="preserve">
+    <value>Último resultado. Actualiza para confirmarlo.</value>
+  </data>
+  <data name="LastRecordedStatus" xml:space="preserve">
+    <value>Último estado conocido</value>
+  </data>
+  <data name="Later" xml:space="preserve">
+    <value>Más tarde</value>
+  </data>
+  <data name="LeaveBlankToKeepTheSavedKey" xml:space="preserve">
+    <value>Déjalo en blanco para conservar la clave guardada</value>
+  </data>
+  <data name="LegacyBinLocked" xml:space="preserve">
+    <value>La instalación de BIN está bloqueada. Para usarla, activa Instalación clásica en Ajustes → Mostrar traducciones en Steam.</value>
+  </data>
+  <data name="LegacyDisplayBridgeRecord" xml:space="preserve">
+    <value>Registro del conector de visualización anterior</value>
+  </data>
+  <data name="LegacyDraftHasNoVariant" xml:space="preserve">
+    <value>Se encontró un borrador antiguo para {0}. Coinciden el archivo de origen y los ID de API, pero el borrador no tiene ninguna variante registrada. ¿Restaurarlo?</value>
+  </data>
+  <data name="LegacyInstallation" xml:space="preserve">
+    <value>Instalación clásica</value>
+  </data>
+  <data name="LegacyInstallationWarning" xml:space="preserve">
+    <value>La instalación clásica hace una copia de seguridad y escribe en el archivo local de logros. Puede que no funcione o que Steam sobrescriba el archivo.</value>
+  </data>
+  <data name="LegacyWritesSteamCache" xml:space="preserve">
+    <value>La instalación clásica escribe en la caché de logros de Steam. Puede que no funcione o que se sobrescriba el archivo.</value>
+  </data>
+  <data name="LibraryConnectionTest" xml:space="preserve">
+    <value>Prueba de conexión con la biblioteca</value>
+  </data>
+  <data name="Light" xml:space="preserve">
+    <value>Claro</value>
+  </data>
+  <data name="LiteActivation" xml:space="preserve">
+    <value>Activación de lite</value>
+  </data>
+  <data name="LiteCatalogHasDifferentVersion" xml:space="preserve">
+    <value>El catálogo de la comunidad tiene otra versión. Confirma el reemplazo antes de aplicarla.</value>
+  </data>
+  <data name="LiteCatalogStatusMissingTranslation" xml:space="preserve">
+    <value>Esta traducción no figura en el catálogo. Hay que comprobar si está actualizada.</value>
+  </data>
+  <data name="LiteCatalogStatusNotLoaded" xml:space="preserve">
+    <value>No se ha cargado la información del catálogo. No se ha confirmado si hay una actualización.</value>
+  </data>
+  <data name="LiteChooseLanguage" xml:space="preserve">
+    <value>Elige el idioma que quieres enviar a SATLI-lite</value>
+  </data>
+  <data name="LiteConfirmOverwrite" xml:space="preserve">
+    <value>¿Reemplazar la traducción de SATLI-lite?</value>
+  </data>
+  <data name="LiteDeliveredPending" xml:space="preserve">
+    <value>Solicitud entregada. Esperando a que Steam o lite se inicien o la procesen.</value>
+  </data>
+  <data name="LiteDisplayDisabled" xml:space="preserve">
+    <value>Visualización desactivada (comprueba los interruptores del juego y el global en lite)</value>
+  </data>
+  <data name="LiteDisplayEnabled" xml:space="preserve">
+    <value>Visualización activada</value>
+  </data>
+  <data name="LiteEnableThenRefresh" xml:space="preserve">
+    <value>Activa SATLI-lite en Steam y elige Actualizar estado. Una vez establecida la conexión, SATLI reanudará la instalación de la traducción seleccionada.</value>
+  </data>
+  <data name="LiteErrorCheckFormat" xml:space="preserve">
+    <value>Comprueba el formato de la traducción y el idioma de destino, e inténtalo de nuevo.</value>
+  </data>
+  <data name="LiteErrorCheckLogs" xml:space="preserve">
+    <value>Actualiza el estado de la solicitud y consulta los registros de lite.</value>
+  </data>
+  <data name="LiteErrorCheckStorage" xml:space="preserve">
+    <value>Comprueba los permisos de almacenamiento del complemento y el espacio disponible. Actualiza la solicitud original antes de volver a intentarlo.</value>
+  </data>
+  <data name="LiteErrorReconnectAndConfirm" xml:space="preserve">
+    <value>Conéctate a lite, envía otra vez la solicitud, comprueba la traducción actual y vuelve a confirmar el reemplazo.</value>
+  </data>
+  <data name="LiteErrorRequestIdConflict" xml:space="preserve">
+    <value>Otra solicitud ya usa este ID. Envía otra para generar un ID nuevo.</value>
+  </data>
+  <data name="LiteErrorUpgrade" xml:space="preserve">
+    <value>Actualiza SATLI o lite.</value>
+  </data>
+  <data name="LiteFirstInstallRequiresNetwork" xml:space="preserve">
+    <value>No se puede descargar Millennium o SATLI-lite por primera vez sin conexión. Se conservarán las traducciones locales y los JSON de la caché.</value>
+  </data>
+  <data name="LiteInstallationDescription" xml:space="preserve">
+    <value>Usa SATLI-lite para mostrar traducciones en Steam. Si hace falta, SATLI también puede descargar e instalar Millennium.</value>
+  </data>
+  <data name="LiteInventoryReadFailed" xml:space="preserve">
+    <value>No se pudo leer la lista de traducciones de lite. Comprueba la ruta de Steam y el estado del complemento, y actualiza.</value>
+  </data>
+  <data name="LiteInventoryUnsupported" xml:space="preserve">
+    <value>Esta versión del complemento no ofrece una lista pública. Actualiza lite y reinicia Steam para ver o editar las traducciones instaladas.</value>
+  </data>
+  <data name="LiteJsonCacheChanged" xml:space="preserve">
+    <value>La caché de JSON ha cambiado desde que se validó. Descárgala de nuevo.</value>
+  </data>
+  <data name="LiteLastSent" xml:space="preserve">
+    <value> Último envío: {0}</value>
+  </data>
+  <data name="LiteLocalEditProtected" xml:space="preserve">
+    <value> · Las ediciones locales y las importaciones externas están protegidas frente a las actualizaciones</value>
+  </data>
+  <data name="LiteLocalOrUnknownSource" xml:space="preserve">
+    <value>Esta traducción es local o procede de una fuente desconocida. Busca actualizaciones en lite.</value>
+  </data>
+  <data name="LiteMatchesCatalog" xml:space="preserve">
+    <value>Coincide con la versión actual del catálogo.</value>
+  </data>
+  <data name="LiteNotImported" xml:space="preserve">
+    <value>Conectado · Todavía no se ha importado ninguna traducción de este juego en lite</value>
+  </data>
+  <data name="LiteOverwriteLocalChanges" xml:space="preserve">
+    <value>Lite tiene una traducción editada localmente o importada de otra fuente. Si continúas, se reemplazará y se guardará la versión anterior en el historial de lite.</value>
+  </data>
+  <data name="LiteOverwriteSavedTranslation" xml:space="preserve">
+    <value>Lite ya tiene una traducción para este juego. Si continúas, se reemplazará y se guardará la versión anterior en el historial de lite.</value>
+  </data>
+  <data name="LiteProcessedAt" xml:space="preserve">
+    <value> Procesado: {0:g}.</value>
+  </data>
+  <data name="LiteProcessingFailedShort" xml:space="preserve">
+    <value>No se pudo procesar: {0}</value>
+  </data>
+  <data name="LitePublicTranslationSnapshot" xml:space="preserve">
+    <value>Instantánea pública de traducciones de SATLI-lite</value>
+  </data>
+  <data name="LiteReceivedPending" xml:space="preserve">
+    <value>Lite ha recibido la solicitud. Esperando el resultado final.</value>
+  </data>
+  <data name="LiteRefreshResultPending" xml:space="preserve">
+    <value>Actualiza la solicitud original. Aún no se han confirmado la importación ni la activación.</value>
+  </data>
+  <data name="LiteReplaceAndEnable" xml:space="preserve">
+    <value>Reemplazar y solicitar la activación</value>
+  </data>
+  <data name="LiteRequestFailed" xml:space="preserve">
+    <value>Lite no pudo procesar la solicitud ({0}). {1} Se conservaron las traducciones locales y los JSON de la caché.</value>
+  </data>
+  <data name="LiteRequestPrefix" xml:space="preserve">
+    <value>Solicitud {0} </value>
+  </data>
+  <data name="LiteSavedNotDelivered" xml:space="preserve">
+    <value>Guardada para su envío. Vuelve a intentar enviarla.</value>
+  </data>
+  <data name="LiteSavedVariantLanguage" xml:space="preserve">
+    <value>Guardada en lite · {0} · {1} · </value>
+  </data>
+  <data name="LiteSetupAwaitingConnection" xml:space="preserve">
+    <value>Activado. Esperando la conexión.</value>
+  </data>
+  <data name="LiteSetupAwaitingSteam" xml:space="preserve">
+    <value>Activado. Esperando a que se inicie Steam.</value>
+  </data>
+  <data name="LiteSetupCancelled" xml:space="preserve">
+    <value>Se canceló la instalación o migración. Se conservaron los archivos existentes.</value>
+  </data>
+  <data name="LiteSetupCheckPluginToggle" xml:space="preserve">
+    <value>No se ha confirmado la activación. Comprueba el interruptor de SATLI-lite en Steam → Millennium → Plugins y actualiza el estado.</value>
+  </data>
+  <data name="LiteSetupCloseSteamWarning" xml:space="preserve">
+    <value>Guarda tu progreso y cierra los juegos. SATLI cerrará Steam, instalará los componentes y reiniciará Steam. Si tarda demasiado en cerrarse, se forzará el cierre.</value>
+  </data>
+  <data name="LiteSetupConnectedReady" xml:space="preserve">
+    <value>Conectado y listo para usar traducciones.</value>
+  </data>
+  <data name="LiteSetupEnableInstructions" xml:space="preserve">
+    <value>En Steam, abre Millennium → Plugins, activa SATLI-lite y actualiza el estado. Si sigue sin conectarse, reinicia Steam.</value>
+  </data>
+  <data name="LiteSetupEnablementUnknown" xml:space="preserve">
+    <value>Instalado. No se ha confirmado la activación.</value>
+  </data>
+  <data name="LiteSetupInstallBoth" xml:space="preserve">
+    <value>Selecciona Instalar para descargar e instalar Millennium y lite.</value>
+  </data>
+  <data name="LiteSetupInstallOnlyLite" xml:space="preserve">
+    <value>Millennium está instalado. Selecciona Instalar para añadir SATLI-lite.</value>
+  </data>
+  <data name="LiteSetupInstalledDisabled" xml:space="preserve">
+    <value>Instalado, pero no activado.</value>
+  </data>
+  <data name="LiteSetupInstalledNeedsUpdate" xml:space="preserve">
+    <value>Instalado. Se necesita una actualización.</value>
+  </data>
+  <data name="LiteSetupLegacyBridgePending" xml:space="preserve">
+    <value>Se detectó el conector de visualización anterior. La migración está pendiente.</value>
+  </data>
+  <data name="LiteSetupLiteMissing" xml:space="preserve">
+    <value>Millennium está instalado, pero falta instalar lite.</value>
+  </data>
+  <data name="LiteSetupMillenniumIncomplete" xml:space="preserve">
+    <value>Faltan archivos de inicio de Millennium. Comprueba la instalación.</value>
+  </data>
+  <data name="LiteSetupMillenniumMissing" xml:space="preserve">
+    <value>Millennium no está instalado.</value>
+  </data>
+  <data name="LiteSetupMillenniumPaused" xml:space="preserve">
+    <value>Millennium está en pausa. Steam se inicia sin cargar los complementos.</value>
+  </data>
+  <data name="LiteSetupOperationComplete" xml:space="preserve">
+    <value>Se completó la instalación o la migración. Comprueba por separado si se muestran las traducciones.</value>
+  </data>
+  <data name="LiteSetupReadyInstructions" xml:space="preserve">
+    <value>Ya puedes enviar traducciones. En los ajustes de SATLI-lite dentro de Steam también puedes gestionar las traducciones, los idiomas y su visualización.</value>
+  </data>
+  <data name="LiteSetupRemoveLegacyFirst" xml:space="preserve">
+    <value>Elimina el conector de visualización anterior antes de activar SATLI-lite. Se conservarán las instantáneas y las copias de seguridad existentes.</value>
+  </data>
+  <data name="LiteSetupRestartAndRefresh" xml:space="preserve">
+    <value>Lite está activado, pero no conectado. Cierra y vuelve a iniciar Steam por completo y actualiza el estado.</value>
+  </data>
+  <data name="LiteSetupSteamThenRefresh" xml:space="preserve">
+    <value>Inicia Steam y actualiza el estado.</value>
+  </data>
+  <data name="LiteSetupUpdateAndRestart" xml:space="preserve">
+    <value>Actualiza SATLI-lite en Millennium, reinicia Steam y actualiza el estado.</value>
+  </data>
+  <data name="LiteSnapshotSummary" xml:space="preserve">
+    <value>Juegos cargados: {0} · Instantánea actualizada el {1:g}</value>
+  </data>
+  <data name="LiteStatusConnected" xml:space="preserve">
+    <value>Conectado</value>
+  </data>
+  <data name="LiteStatusDisabled" xml:space="preserve">
+    <value>Sin activar</value>
+  </data>
+  <data name="LiteStatusEnabled" xml:space="preserve">
+    <value>Activado</value>
+  </data>
+  <data name="LiteStatusIncompleteFiles" xml:space="preserve">
+    <value>Archivos incompletos</value>
+  </data>
+  <data name="LiteStatusLegacyMigration" xml:space="preserve">
+    <value>Hay que migrar el conector anterior</value>
+  </data>
+  <data name="LiteStatusNeverConnected" xml:space="preserve">
+    <value>Aún sin conexión</value>
+  </data>
+  <data name="LiteStatusNotChecked" xml:space="preserve">
+    <value>No se ha comprobado el estado de SATLI-lite</value>
+  </data>
+  <data name="LiteStatusNotConnected" xml:space="preserve">
+    <value>Sin conexión</value>
+  </data>
+  <data name="LiteStatusPaused" xml:space="preserve">
+    <value>En pausa</value>
+  </data>
+  <data name="LiteStatusPendingInstall" xml:space="preserve">
+    <value>Instalación pendiente</value>
+  </data>
+  <data name="LiteStatusSteamNotRunning" xml:space="preserve">
+    <value>Steam no está en ejecución</value>
+  </data>
+  <data name="LiteStatusUnconfirmed" xml:space="preserve">
+    <value>Sin confirmar</value>
+  </data>
+  <data name="LiteStatusUnconfirmedHelp" xml:space="preserve">
+    <value>No se pudo confirmar el estado. Abre la gestión de SATLI-lite para comprobarlo.</value>
+  </data>
+  <data name="LiteStatusUpdateRequired" xml:space="preserve">
+    <value>Se necesita una actualización</value>
+  </data>
+  <data name="LiteStatusWaitingForActivation" xml:space="preserve">
+    <value>Pendiente de activación</value>
+  </data>
+  <data name="LiteStatusWaitingForMillennium" xml:space="preserve">
+    <value>Esperando a Millennium</value>
+  </data>
+  <data name="LiteTargetLanguageNotInTranslation" xml:space="preserve">
+    <value>Esta traducción no contiene el idioma de destino seleccionado.</value>
+  </data>
+  <data name="LiteTranslationNotInstalled" xml:space="preserve">
+    <value>No hay ninguna traducción instalada para este juego</value>
+  </data>
+  <data name="LiteTranslationStatusLoaded" xml:space="preserve">
+    <value>Estado de la traducción cargado</value>
+  </data>
+  <data name="LiteVerifyDisplayInSteam" xml:space="preserve">
+    <value>. Comprueba que la traducción se muestre en Steam.</value>
+  </data>
+  <data name="LiteWaitCancelled" xml:space="preserve">
+    <value>Se canceló la espera. Es posible que siga procesándose una solicitud ya entregada. Actualiza la solicitud original para consultar su estado.</value>
+  </data>
+  <data name="Loading" xml:space="preserve">
+    <value>Cargando</value>
+  </data>
+  <data name="LoadingContent" xml:space="preserve">
+    <value>Cargando contenido</value>
+  </data>
+  <data name="LoadingEllipsis" xml:space="preserve">
+    <value>Cargando…</value>
+  </data>
+  <data name="LoadingFailed" xml:space="preserve">
+    <value>No se pudo cargar</value>
+  </data>
+  <data name="LoadingGameCount" xml:space="preserve">
+    <value>Cargando juegos: {0}/{1}</value>
+  </data>
+  <data name="LoadingGameCountFromZero" xml:space="preserve">
+    <value>Cargando juegos: 0/{0}</value>
+  </data>
+  <data name="LoadingTip" xml:space="preserve">
+    <value>Consejo de carga</value>
+  </data>
+  <data name="LoadingTipAgain" xml:space="preserve">
+    <value>Espera, ¿cuántas veces has visto este consejo?</value>
+  </data>
+  <data name="LoadingTipAllAchievements" xml:space="preserve">
+    <value>Comprobando que este no sea el logro de «desbloquear todos los logros».</value>
+  </data>
+  <data name="LoadingTipBark" xml:space="preserve">
+    <value>¡Guau! ¡Guau, guau! ¡Guau, guau, guau!</value>
+  </data>
+  <data name="LoadingTipBin" xml:space="preserve">
+    <value>Estrechando la mano de un antiguo archivo BIN.</value>
+  </data>
+  <data name="LoadingTipBug" xml:space="preserve">
+    <value>¿Has encontrado un error? Encontrarás enlaces para enviar comentarios en Ajustes.</value>
+  </data>
+  <data name="LoadingTipCache" xml:space="preserve">
+    <value>La caché está calentando motores.</value>
+  </data>
+  <data name="LoadingTipCatalog" xml:space="preserve">
+    <value>El catálogo en línea está pasando páginas. No lo metas prisa.</value>
+  </data>
+  <data name="LoadingTipContribute" xml:space="preserve">
+    <value>¿Quieres compartir tu traducción? ¡Todas las aportaciones son bienvenidas!</value>
+  </data>
+  <data name="LoadingTipCounting" xml:space="preserve">
+    <value>Steam cuenta juegos. Nosotros contamos logros.</value>
+  </data>
+  <data name="LoadingTipCustomizable" xml:space="preserve">
+    <value>¿Y si pudieras cambiar estos consejos?</value>
+  </data>
+  <data name="LoadingTipDisk" xml:space="preserve">
+    <value>¡Estamos atacando tu disco duro! ¡Espera, no nos desinstales! Era broma.</value>
+  </data>
+  <data name="LoadingTipDonate" xml:space="preserve">
+    <value>¿Te gusta SATLI? Puedes apoyar a su desarrollador en afdian.</value>
+  </data>
+  <data name="LoadingTipElevator" xml:space="preserve">
+    <value>Tu traducción está bajando de la nube en ascensor.</value>
+  </data>
+  <data name="LoadingTipFileReports" xml:space="preserve">
+    <value>Si no se cargan los logros o una traducción está desactualizada, avísanos.</value>
+  </data>
+  <data name="LoadingTipFollow" xml:space="preserve">
+    <value>Sigue a GaBoron, por favor. ¡Miau!</value>
+  </data>
+  <data name="LoadingTipGitHub" xml:space="preserve">
+    <value>Echa un vistazo a los otros proyectos del desarrollador en GitHub.</value>
+  </data>
+  <data name="LoadingTipHidden" xml:space="preserve">
+    <value>Algunos logros se esconden muy bien. Hemos traído una linterna.</value>
+  </data>
+  <data name="LoadingTipIsATip" xml:space="preserve">
+    <value>Esto es un consejo.</value>
+  </data>
+  <data name="LoadingTipJump" xml:space="preserve">
+    <value>¡Uno, dos, tres, salta! Salta a…</value>
+  </data>
+  <data name="LoadingTipLifetime" xml:space="preserve">
+    <value>La vida es corta. Deja una buena impresión.</value>
+  </data>
+  <data name="LoadingTipLocalizing" xml:space="preserve">
+    <value>Dándole su propia traducción a cada logro.</value>
+  </data>
+  <data name="LoadingTipMac" xml:space="preserve">
+    <value>Dicen que no se puede jugar en un Mac. ¿Hacemos la versión para Mac de todos modos?</value>
+  </data>
+  <data name="LoadingTipMeow" xml:space="preserve">
+    <value>¡Miau! ¡Miau, miau! ¡Miau, miau, miau!</value>
+  </data>
+  <data name="LoadingTipNotATip" xml:space="preserve">
+    <value>Esto no es un consejo.</value>
+  </data>
+  <data name="LoadingTipPixels" xml:space="preserve">
+    <value>Comprobando que cada píxel haya venido a trabajar.</value>
+  </data>
+  <data name="LoadingTipRap" xml:space="preserve">
+    <value>Cantando, bailando, rapeando…</value>
+  </data>
+  <data name="LoadingTipSatli" xml:space="preserve">
+    <value>SATLI es la herramienta de GaBoron para cambiar el texto que muestran los logros de Steam.</value>
+  </data>
+  <data name="LoadingTipSpinner" xml:space="preserve">
+    <value>Si el indicador de carga pudiera hablar, diría «ya casi está».</value>
+  </data>
+  <data name="LoadingTipStretch" xml:space="preserve">
+    <value>Es un buen momento para estirarte. No te vayas muy lejos.</value>
+  </data>
+  <data name="LoadingTipSupportEmail" xml:space="preserve">
+    <value>¿Necesitas ayuda? Escribe a SATLI.support@proton.me.</value>
+  </data>
+  <data name="LoadingTipThinking" xml:space="preserve">
+    <value>Por lo visto, cambiar «Cargando» por «Pensando» hace que una aplicación parezca más lista.</value>
+  </data>
+  <data name="LoadingTipTranslationEasy" xml:space="preserve">
+    <value>¡Traducir es facilísimo! Uy, no…</value>
+  </data>
+  <data name="LoadingTipTrivia" xml:space="preserve">
+    <value>Dato curioso: este dato es curioso.</value>
+  </data>
+  <data name="LoadingTipUnlocked" xml:space="preserve">
+    <value>Haciendo que «Logro desbloqueado» suene un poco más familiar.</value>
+  </data>
+  <data name="LoadingTipWhoWroteThese" xml:space="preserve">
+    <value>¿Quién ha escrito estos consejos tan absurdos? Ejem…</value>
+  </data>
+  <data name="LoadingTipsFileHeader" xml:space="preserve">
+    <value># Consejos de carga de SATLI. Escribe uno por línea; se ignoran las líneas vacías y las que empiezan por #.</value>
+  </data>
+  <data name="LoadingTipsFilePersistence" xml:space="preserve">
+    <value># Los consejos guardados aparecerán al azar en el próximo análisis. SATLI nunca sobrescribe tus cambios.</value>
+  </data>
+  <data name="LoadingTipsFileShortcut" xml:space="preserve">
+    <value># Haz doble clic en un consejo de la pantalla de carga para volver a abrir este archivo.</value>
+  </data>
+  <data name="Local" xml:space="preserve">
+    <value>Local</value>
+  </data>
+  <data name="LocalBin" xml:space="preserve">
+    <value>BIN local</value>
+  </data>
+  <data name="LocalEditSavedWithRevision" xml:space="preserve">
+    <value>Se guardaron los cambios locales y se creó una revisión de Git: campos modificados: {0}. Copia de seguridad: {1}</value>
+  </data>
+  <data name="LocalEditSavedWithWarning" xml:space="preserve">
+    <value>Se han guardado los cambios locales: {0} campos modificados. {1}</value>
+  </data>
+  <data name="LocalGameInventoryCount" xml:space="preserve">
+    <value>Juegos locales: {0}</value>
+  </data>
+  <data name="LocalGameLoadingProgress" xml:space="preserve">
+    <value>Progreso de carga de juegos locales</value>
+  </data>
+  <data name="LocalGames" xml:space="preserve">
+    <value>Juegos locales</value>
+  </data>
+  <data name="LocalImportCommandFailed" xml:space="preserve">
+    <value>Ha fallado el comando de importación local.</value>
+  </data>
+  <data name="LocalImportPreviewCountError" xml:space="preserve">
+    <value>Se ha detenido la importación local: se esperaba 1 vista previa y se han recibido {0}.</value>
+  </data>
+  <data name="LocalImportPreviewIncomplete" xml:space="preserve">
+    <value>Se ha detenido la importación local: en la vista previa falta el App ID o faltan los datos de logros.</value>
+  </data>
+  <data name="LocalImportPreviewInvalidHash" xml:space="preserve">
+    <value>Se ha detenido la importación local: la vista previa ha devuelto un SHA-256 de esquema no válido.</value>
+  </data>
+  <data name="LocalImportPreviewMissingField" xml:space="preserve">
+    <value>Se ha detenido la importación local: falta {0} en la vista previa.</value>
+  </data>
+  <data name="LocalTranslation" xml:space="preserve">
+    <value>Traducción local</value>
+  </data>
+  <data name="LocalTranslationImportFailed" xml:space="preserve">
+    <value>Ha fallado la importación local: {0}</value>
+  </data>
+  <data name="LocalTranslationImported" xml:space="preserve">
+    <value>Se ha importado e instalado {0} (App ID {1}).</value>
+  </data>
+  <data name="LocalWriteCreatesBackup" xml:space="preserve">
+    <value>SATLI crea una copia restaurable antes de escribir.</value>
+  </data>
+  <data name="LocalizerSkillOpenError" xml:space="preserve">
+    <value>No se ha podido abrir Steam Achievement Localizer Skill: {0}</value>
+  </data>
+  <data name="LocalizerSkillOpenFailed" xml:space="preserve">
+    <value>No se ha podido abrir Steam Achievement Localizer Skill.</value>
+  </data>
+  <data name="LocallyEditedTranslation" xml:space="preserve">
+    <value>Traducción editada localmente</value>
+  </data>
+  <data name="LocallyImportedTranslation" xml:space="preserve">
+    <value>Traducción importada localmente</value>
+  </data>
+  <data name="LogKeyActionsAndResultsCancellationsWarnings" xml:space="preserve">
+    <value>Registra las acciones principales, sus resultados, las cancelaciones, los avisos y los resúmenes de errores. Recomendado para el uso diario.</value>
+  </data>
+  <data name="Logs" xml:space="preserve">
+    <value>Registros</value>
+  </data>
+  <data name="LogsClearFailed" xml:space="preserve">
+    <value>No se han podido borrar los registros: {0}</value>
+  </data>
+  <data name="LogsCleared" xml:space="preserve">
+    <value>Se han borrado los registros.</value>
+  </data>
+  <data name="LogsReadFailed" xml:space="preserve">
+    <value>No se han podido leer los registros: {0}</value>
+  </data>
+  <data name="LogsStartupSettingsScansCacheInstallsRestores" xml:space="preserve">
+    <value>Registra el inicio, la configuración, los análisis, la caché, las instalaciones, las restauraciones, las ediciones locales, los borradores, las revisiones, las exportaciones, el estado de Steam y Millennium, la red, las actualizaciones, los formularios de GitHub y los errores. No registra las credenciales ni el contenido de los archivos de logros.</value>
+  </data>
+  <data name="MITLicense" xml:space="preserve">
+    <value>Licencia MIT</value>
+  </data>
+  <data name="MailAppOpenFailed" xml:space="preserve">
+    <value>No se ha podido abrir la aplicación de correo. Envía tu mensaje a {0}.</value>
+  </data>
+  <data name="MakeCurrent" xml:space="preserve">
+    <value>Establecer como actual</value>
+  </data>
+  <data name="ManageBinTranslationsPrompt" xml:space="preserve">
+    <value>Gestiona las traducciones BIN instaladas localmente, sus copias de seguridad y sus restauraciones.</value>
+  </data>
+  <data name="ManageSATLISFoldersConnectionsAndAppearance" xml:space="preserve">
+    <value>Gestiona las carpetas, las conexiones y la apariencia de SATLI. El idioma de la interfaz cambiará la próxima vez que se inicie SATLI.</value>
+  </data>
+  <data name="ManageTheSelectedTranslationWithSATLILite" xml:space="preserve">
+    <value>Gestionar la traducción seleccionada con SATLI-lite</value>
+  </data>
+  <data name="ManageWithSATLILite" xml:space="preserve">
+    <value>Gestionar con SATLI-lite</value>
+  </data>
+  <data name="Managed" xml:space="preserve">
+    <value>Gestionados</value>
+  </data>
+  <data name="ManagedBinTranslations" xml:space="preserve">
+    <value>Traducciones BIN</value>
+  </data>
+  <data name="ManagedBinTranslationsEmptyHelp" xml:space="preserve">
+    <value>Aquí se muestran las traducciones BIN instaladas o importadas.</value>
+  </data>
+  <data name="ManagedDisplayDisabled" xml:space="preserve">
+    <value>Desactivada</value>
+  </data>
+  <data name="ManagedFileChanged" xml:space="preserve">
+    <value>Archivo modificado</value>
+  </data>
+  <data name="ManagedFileMissing" xml:space="preserve">
+    <value>Falta el archivo</value>
+  </data>
+  <data name="ManagedFileRestored" xml:space="preserve">
+    <value>Restaurado</value>
+  </data>
+  <data name="ManagedFileUnmanaged" xml:space="preserve">
+    <value>Sin gestionar</value>
+  </data>
+  <data name="ManagedFileUnreadable" xml:space="preserve">
+    <value>No se puede leer el archivo</value>
+  </data>
+  <data name="ManagedInstallationFileChanged" xml:space="preserve">
+    <value>El archivo ha cambiado desde la instalación. Restaura el original o cambia a la visualización mediante JSON.</value>
+  </data>
+  <data name="ManagedJsonTranslations" xml:space="preserve">
+    <value>Traducciones JSON</value>
+  </data>
+  <data name="ManagedLiteVariantAndLanguage" xml:space="preserve">
+    <value>Versión: {0} · Idioma: {1}</value>
+  </data>
+  <data name="ManualProxy" xml:space="preserve">
+    <value>Proxy manual</value>
+  </data>
+  <data name="ManualProxyAddress" xml:space="preserve">
+    <value>Dirección del proxy manual</value>
+  </data>
+  <data name="MicaIsDesignedForPersistentBackgroundsAcrylic" xml:space="preserve">
+    <value>Mica está pensado para fondos persistentes. Acrylic es más transparente, pero consume más energía. SATLI cambia automáticamente a otra opción si la transparencia está desactivada.</value>
+  </data>
+  <data name="MicaRecommended" xml:space="preserve">
+    <value>Mica (recomendado)</value>
+  </data>
+  <data name="MicrosoftStoreCanUpdateSATLIAutomaticallyYou" xml:space="preserve">
+    <value>Microsoft Store puede actualizar SATLI automáticamente. Aquí también puedes buscar actualizaciones y leer las notas de la versión.</value>
+  </data>
+  <data name="MicrosoftStoreEdition" xml:space="preserve">
+    <value>Edición de Microsoft Store</value>
+  </data>
+  <data name="MicrosoftStoreMayBeDownloading" xml:space="preserve">
+    <value>puede que Microsoft Store ya esté descargando la actualización en segundo plano.</value>
+  </data>
+  <data name="MicrosoftStoreOpenFailed" xml:space="preserve">
+    <value>No se ha podido abrir Microsoft Store: {0}</value>
+  </data>
+  <data name="MicrosoftStoreOpenHelp" xml:space="preserve">
+    <value>No se ha podido abrir Microsoft Store. Busca actualizaciones más tarde en la Biblioteca de Microsoft Store.</value>
+  </data>
+  <data name="MicrosoftStoreUpdateAvailable" xml:space="preserve">
+    <value>Actualización disponible en Microsoft Store</value>
+  </data>
+  <data name="MicrosoftStoreUpdateCurrentVersion" xml:space="preserve">
+    <value>Versión actual: v{0} → Actualización de Microsoft Store</value>
+  </data>
+  <data name="MicrosoftStoreUpdateInstructions" xml:space="preserve">
+    <value>En Microsoft Store, selecciona Actualizar en la página del producto. Si las actualizaciones automáticas de aplicaciones están activadas, </value>
+  </data>
+  <data name="MicrosoftStoreUpdates" xml:space="preserve">
+    <value>Actualizaciones de Microsoft Store</value>
+  </data>
+  <data name="MicrosoftStoreVersionAvailable" xml:space="preserve">
+    <value>La versión {0} está disponible en Microsoft Store</value>
+  </data>
+  <data name="MigrationGameHasLegacyLock" xml:space="preserve">
+    <value>
+Este juego tiene un bloqueo de visualización del sistema anterior. La migración usa la traducción de la vista previa y el protocolo nuevo. No se importarán directamente las instantáneas antiguas.</value>
+  </data>
+  <data name="MigrationLegacySnapshotCount" xml:space="preserve">
+    <value>
+El puente anterior tiene registros de {0} juegos. Al quitar el paquete se conservan esas instantáneas. Más adelante puedes enviar a lite una traducción de confianza para cada juego.</value>
+  </data>
+  <data name="MissingSubmissionAttachmentPath" xml:space="preserve">
+    <value>La ruta del archivo adjunto de la aportación está vacía.</value>
+  </data>
+  <data name="Model" xml:space="preserve">
+    <value>Modelo</value>
+  </data>
+  <data name="ModelIDProvidedByTheService" xml:space="preserve">
+    <value>ID del modelo indicado por el servicio</value>
+  </data>
+  <data name="More" xml:space="preserve">
+    <value>Más</value>
+  </data>
+  <data name="MoreActions" xml:space="preserve">
+    <value>Más acciones</value>
+  </data>
+  <data name="NativePickerError" xml:space="preserve">
+    <value>Ha fallado el selector de archivos del sistema (0x{0:X4}).</value>
+  </data>
+  <data name="NativePickerMissingFileTypes" xml:space="preserve">
+    <value>Se necesita al menos un filtro de tipo de archivo.</value>
+  </data>
+  <data name="Network" xml:space="preserve">
+    <value>Red</value>
+  </data>
+  <data name="NetworkAddressResolutionFailed" xml:space="preserve">
+    <value>Error en {0}: no se ha podido resolver la dirección del servidor. Revisa el DNS o vuelve a usar la configuración de Windows.</value>
+  </data>
+  <data name="NetworkChecksPassed" xml:space="preserve">
+    <value>Se han superado las comprobaciones de red. Se puede acceder al catálogo de traducciones ({0}) y al servicio de actualizaciones.</value>
+  </data>
+  <data name="NetworkConnectFailed" xml:space="preserve">
+    <value>Error en {0}: no se ha podido conectar. Revisa la conexión, el DNS y el proxy.</value>
+  </data>
+  <data name="NetworkConnectTimeout" xml:space="preserve">
+    <value>Error en {0}: se ha agotado el tiempo de conexión. Revisa la conexión, el DNS o el proxy.</value>
+  </data>
+  <data name="NetworkConnectionLost" xml:space="preserve">
+    <value>Error en {0}: se ha interrumpido la conexión. Inténtalo más tarde.</value>
+  </data>
+  <data name="NetworkConnectionRefused" xml:space="preserve">
+    <value>Error en {0}: se ha rechazado la conexión. Si usas un proxy, comprueba que esté activo y que la dirección y el puerto sean correctos.</value>
+  </data>
+  <data name="NetworkFailed" xml:space="preserve">
+    <value>Error en {0}: no se ha podido acceder al servicio en línea. Revisa la conexión, el DNS o el proxy y vuelve a intentarlo.</value>
+  </data>
+  <data name="NetworkForbidden" xml:space="preserve">
+    <value>Error en {0}: el servidor ha denegado el acceso. Inténtalo más tarde.</value>
+  </data>
+  <data name="NetworkOperationCancelled" xml:space="preserve">
+    <value>Se ha cancelado {0}.</value>
+  </data>
+  <data name="NetworkProxy" xml:space="preserve">
+    <value>Proxy de red</value>
+  </data>
+  <data name="NetworkProxyAuthRequired" xml:space="preserve">
+    <value>Error en {0}: el proxy requiere autenticación. Revisa el nombre de usuario y la contraseña del proxy.</value>
+  </data>
+  <data name="NetworkRateLimited" xml:space="preserve">
+    <value>Error en {0}: demasiadas solicitudes. Inténtalo más tarde.</value>
+  </data>
+  <data name="NetworkResourceMissing" xml:space="preserve">
+    <value>Error en {0}: el servidor no encuentra el contenido solicitado. Es posible que haya cambiado la versión o la fuente de descarga.</value>
+  </data>
+  <data name="NetworkResponseTimeout" xml:space="preserve">
+    <value>Error en {0}: se ha agotado el tiempo de espera de la respuesta. Revisa la conexión, el DNS o el proxy.</value>
+  </data>
+  <data name="NetworkServerAuthRejected" xml:space="preserve">
+    <value>Error en {0}: el servidor ha rechazado las credenciales.</value>
+  </data>
+  <data name="NetworkServerTimeout" xml:space="preserve">
+    <value>Error en {0}: se ha agotado el tiempo de espera del servidor. Revisa la conexión, el DNS o el proxy.</value>
+  </data>
+  <data name="NetworkServerUnreachable" xml:space="preserve">
+    <value>Error en {0}: no se puede acceder al servidor. Revisa la conexión, el DNS y el proxy.</value>
+  </data>
+  <data name="NetworkServiceUnavailable" xml:space="preserve">
+    <value>Error en {0}: el servicio en línea no está disponible temporalmente. Inténtalo más tarde.</value>
+  </data>
+  <data name="NetworkTlsFailed" xml:space="preserve">
+    <value>Error en {0}: no se ha podido establecer una conexión segura. Revisa la hora del sistema, los certificados o la configuración HTTPS del proxy.</value>
+  </data>
+  <data name="NetworkUnexpectedHttpStatus" xml:space="preserve">
+    <value>Error en {0}: el servidor ha devuelto HTTP {1}. Inténtalo más tarde.</value>
+  </data>
+  <data name="NewDraftFromOnlineTranslation" xml:space="preserve">
+    <value>Crear un borrador a partir de una traducción en línea</value>
+  </data>
+  <data name="NewFromPublicData" xml:space="preserve">
+    <value>Nuevo a partir de datos públicos</value>
+  </data>
+  <data name="NewProjectFromSteamData" xml:space="preserve">
+    <value>Nuevo proyecto a partir de datos públicos de Steam</value>
+  </data>
+  <data name="NextPage" xml:space="preserve">
+    <value>Página siguiente</value>
+  </data>
+  <data name="NoAchievementData" xml:space="preserve">
+    <value>No hay datos de logros</value>
+  </data>
+  <data name="NoAchievementsInBin" xml:space="preserve">
+    <value>No se han encontrado logros en este BIN.</value>
+  </data>
+  <data name="NoAchievementsInRevision" xml:space="preserve">
+    <value>No se han encontrado logros en esta revisión.</value>
+  </data>
+  <data name="NoCatalogSources" xml:space="preserve">
+    <value>No hay fuentes disponibles para descargar el índice.</value>
+  </data>
+  <data name="NoGameToEdit" xml:space="preserve">
+    <value>No hay ningún juego que editar.</value>
+  </data>
+  <data name="NoGamesMatchThisFilterOrSearch" xml:space="preserve">
+    <value>No hay juegos que coincidan con el filtro o la búsqueda</value>
+  </data>
+  <data name="NoGamesToLoad" xml:space="preserve">
+    <value>No hay juegos que cargar</value>
+  </data>
+  <data name="NoLiteTranslationsRead" xml:space="preserve">
+    <value>No se han cargado traducciones JSON</value>
+  </data>
+  <data name="NoLocalGamesMatchThisFilterOr" xml:space="preserve">
+    <value>No hay juegos locales que coincidan con el filtro o la búsqueda</value>
+  </data>
+  <data name="NoManagedBinTranslations" xml:space="preserve">
+    <value>No hay traducciones BIN gestionadas</value>
+  </data>
+  <data name="NoMatchingDraft" xml:space="preserve">
+    <value>Ningún borrador coincide con esta fuente, variante e idioma de destino. Se han conservado los demás borradores y no se han aplicado automáticamente.</value>
+  </data>
+  <data name="NoMatchingLogEntries" xml:space="preserve">
+    <value>No hay entradas de registro que coincidan</value>
+  </data>
+  <data name="NoOnlineGamesMatchThisFilterOr" xml:space="preserve">
+    <value>No hay juegos en línea que coincidan con el filtro o la búsqueda</value>
+  </data>
+  <data name="NoOnlineTranslationForGame" xml:space="preserve">
+    <value>No hay ninguna traducción en línea para este juego</value>
+  </data>
+  <data name="NoOriginalBinToRestore" xml:space="preserve">
+    <value>No hay ningún BIN original que restaurar</value>
+  </data>
+  <data name="NoProxy" xml:space="preserve">
+    <value>Sin proxy</value>
+  </data>
+  <data name="NoPublishedRevisions" xml:space="preserve">
+    <value>Aún no hay revisiones. Al guardar o exportar contenido modificado se crea un commit de Git.</value>
+  </data>
+  <data name="NoReleaseNotes" xml:space="preserve">
+    <value>No hay notas disponibles para esta versión.</value>
+  </data>
+  <data name="NoTranslationDraftsYetImportJSONOr" xml:space="preserve">
+    <value>Aún no hay borradores de traducción. Importa un JSON o crea un borrador a partir de datos públicos.</value>
+  </data>
+  <data name="NotesOptional" xml:space="preserve">
+    <value>Notas (opcional)</value>
+  </data>
+  <data name="OfflineMode" xml:space="preserve">
+    <value>Modo sin conexión</value>
+  </data>
+  <data name="OfflineProjectSource" xml:space="preserve">
+    <value>Importa un JSON o desactiva el modo sin conexión y vuelve a intentarlo.</value>
+  </data>
+  <data name="Online" xml:space="preserve">
+    <value>En línea</value>
+  </data>
+  <data name="OnlineGameInventoryCount" xml:space="preserve">
+    <value>Entradas en línea: {0}</value>
+  </data>
+  <data name="OnlineGameLoadingProgress" xml:space="preserve">
+    <value>Progreso de carga de juegos en línea</value>
+  </data>
+  <data name="OnlineGames" xml:space="preserve">
+    <value>Juegos en línea</value>
+  </data>
+  <data name="OnlineJson" xml:space="preserve">
+    <value>JSON en línea</value>
+  </data>
+  <data name="OnlineTranslations" xml:space="preserve">
+    <value>Traducciones en línea</value>
+  </data>
+  <data name="OnlyTheCurrentWindowsUserCanDecrypt" xml:space="preserve">
+    <value>Solo el usuario actual de Windows puede descifrar esta clave. Vuelve a introducirla si cambias la URL del servicio o el tipo de API.</value>
+  </data>
+  <data name="Open" xml:space="preserve">
+    <value>Abrir</value>
+  </data>
+  <data name="OpenAGitHubIssue" xml:space="preserve">
+    <value>Abrir una incidencia en GitHub</value>
+  </data>
+  <data name="OpenAGitHubIssueOrEmailSATLI" xml:space="preserve">
+    <value>Abre una incidencia en GitHub o escribe a SATLI.support@proton.me.</value>
+  </data>
+  <data name="OpenAIChatCompletionsCompatibleAPI" xml:space="preserve">
+    <value>OpenAI Chat Completions / API compatible</value>
+  </data>
+  <data name="OpenATranslationRequest" xml:space="preserve">
+    <value>Abrir una solicitud de traducción</value>
+  </data>
+  <data name="OpenAppUpdateFailed" xml:space="preserve">
+    <value>No se ha podido abrir la página de actualizaciones del programa.</value>
+  </data>
+  <data name="OpenFolder" xml:space="preserve">
+    <value>Abrir carpeta</value>
+  </data>
+  <data name="OpenGitHubIssuesFailed" xml:space="preserve">
+    <value>No se ha podido abrir la página de incidencias de GitHub.</value>
+  </data>
+  <data name="OpenLicenseFailed" xml:space="preserve">
+    <value>No se ha podido abrir la página de la licencia MIT.</value>
+  </data>
+  <data name="OpenLoadingTipsFailed" xml:space="preserve">
+    <value>No se ha podido abrir el archivo de consejos de carga.</value>
+  </data>
+  <data name="OpenMicrosoftStore" xml:space="preserve">
+    <value>Abrir Microsoft Store</value>
+  </data>
+  <data name="OpenProjectHomeFailed" xml:space="preserve">
+    <value>No se ha podido abrir la página del proyecto.</value>
+  </data>
+  <data name="OpenReleasePage" xml:space="preserve">
+    <value>Abrir la página de la versión</value>
+  </data>
+  <data name="OpenSteamAchievementLocalizerSkill" xml:space="preserve">
+    <value>Abrir Steam Achievement Localizer Skill</value>
+  </data>
+  <data name="OpenSubmissionForm" xml:space="preserve">
+    <value>Abrir el formulario de aportación</value>
+  </data>
+  <data name="OpenTheDataFolderInFileExplorer" xml:space="preserve">
+    <value>Abrir la carpeta de datos en el Explorador de archivos</value>
+  </data>
+  <data name="OpenTheLogFolderInFileExplorer" xml:space="preserve">
+    <value>Abrir la carpeta de registros en el Explorador de archivos</value>
+  </data>
+  <data name="OpenTheProjectOnGitHub" xml:space="preserve">
+    <value>Abrir el proyecto en GitHub</value>
+  </data>
+  <data name="OpenTheSoftwareUpdatePage" xml:space="preserve">
+    <value>Abrir la página de actualizaciones del programa</value>
+  </data>
+  <data name="OpenTheSteamWebAPIKeyPage" xml:space="preserve">
+    <value>Abrir la página de claves de la API web de Steam</value>
+  </data>
+  <data name="OpenThirdPartyNoticesFailed" xml:space="preserve">
+    <value>No se ha podido abrir la página de avisos de terceros.</value>
+  </data>
+  <data name="OpenTranslationPetitionFailed" xml:space="preserve">
+    <value>No se ha podido abrir el formulario de solicitud de traducción de GitHub.</value>
+  </data>
+  <data name="OpenWebDraft" xml:space="preserve">
+    <value>Abrir borrador en el navegador</value>
+  </data>
+  <data name="OpeningDownloadedInstaller" xml:space="preserve">
+    <value>Descarga completada. Abriendo el instalador…</value>
+  </data>
+  <data name="PageNumberFormat" xml:space="preserve">
+    <value>Página {0} de {1}</value>
+  </data>
+  <data name="PasswordOptional" xml:space="preserve">
+    <value>Contraseña (opcional)</value>
+  </data>
+  <data name="PauseMillennium" xml:space="preserve">
+    <value>Pausar Millennium</value>
+  </data>
+  <data name="PauseMillenniumExplanation" xml:space="preserve">
+    <value>Cierra Steam por completo antes de continuar. SATLI verifica y cambia el nombre de wsock32.dll en la carpeta de Steam, lo que desactiva temporalmente todos los complementos y temas de Millennium. Se conservan las traducciones y la configuración. Puedes reactivar Millennium desde aquí.</value>
+  </data>
+  <data name="PersonalKeyFromTheSteamWebAPI" xml:space="preserve">
+    <value>Clave personal de la página de claves de la API web de Steam</value>
+  </data>
+  <data name="PetitionExportedZipNotFound" xml:space="preserve">
+    <value>No se ha encontrado el ZIP exportado de la solicitud.</value>
+  </data>
+  <data name="PetitionFilenameRequired" xml:space="preserve">
+    <value>El archivo de la solicitud debe llamarse {0}.</value>
+  </data>
+  <data name="PetitionNotesPlaceholder" xml:space="preserve">
+    <value>Añade preferencias de terminología, referencias o cualquier detalle útil para quien traduzca.</value>
+  </data>
+  <data name="PetitionTargetLanguageCodes" xml:space="preserve">
+    <value>Usa los códigos de idioma de Steam para los idiomas de destino. Separa varios códigos con comas.</value>
+  </data>
+  <data name="PetitionZipExported" xml:space="preserve">
+    <value>Se ha exportado el ZIP de la solicitud de traducción: {0}</value>
+  </data>
+  <data name="PickLocalizerSkillFile" xml:space="preserve">
+    <value>Elige un BIN o ZIP creado con Localizer Skill</value>
+  </data>
+  <data name="PreInstallFileRestored" xml:space="preserve">
+    <value>Se ha restaurado el archivo anterior a la instalación.</value>
+  </data>
+  <data name="PreferStructuredTranslationOutput" xml:space="preserve">
+    <value>Preferir traducciones en formato estructurado</value>
+  </data>
+  <data name="Preferences" xml:space="preserve">
+    <value>Preferencias</value>
+  </data>
+  <data name="PreparingLiteComponents" xml:space="preserve">
+    <value>Preparando Millennium y SATLI-lite. Descargando y verificando los componentes que faltan…</value>
+  </data>
+  <data name="PreparingLiteTranslation" xml:space="preserve">
+    <value>Preparando la traducción para SATLI-lite…</value>
+  </data>
+  <data name="PreparingTranslationSource" xml:space="preserve">
+    <value>Preparando la fuente de la traducción…</value>
+  </data>
+  <data name="Preview" xml:space="preserve">
+    <value>Vista previa</value>
+  </data>
+  <data name="PreviousGitRevision" xml:space="preserve">
+    <value>Revisión anterior de Git</value>
+  </data>
+  <data name="PreviousPage" xml:space="preserve">
+    <value>Página anterior</value>
+  </data>
+  <data name="ProcessingGameAppId" xml:space="preserve">
+    <value>Procesando el App ID {0}…</value>
+  </data>
+  <data name="ProjectEditable" xml:space="preserve">
+    <value>Editable</value>
+  </data>
+  <data name="ProjectJsonFilenameAppIdMismatch" xml:space="preserve">
+    <value>El nombre del archivo JSON no coincide con el App ID.</value>
+  </data>
+  <data name="ProjectJsonTooLarge" xml:space="preserve">
+    <value>El JSON supera los 32 MiB.</value>
+  </data>
+  <data name="ProjectMissingSource" xml:space="preserve">
+    <value>Falta una fuente</value>
+  </data>
+  <data name="ProjectSavedAt" xml:space="preserve">
+    <value>Guardado: {0:g}</value>
+  </data>
+  <data name="ProjectSourceCancelled" xml:space="preserve">
+    <value>Se ha cancelado la operación o se ha agotado el tiempo de espera. Se han conservado los borradores guardados. Vuelve a obtener los datos o añade una fuente JSON.</value>
+  </data>
+  <data name="ProjectSourceDetails" xml:space="preserve">
+    <value>Fuente: {0}
+Fecha de obtención: {1:O}
+Revisa las traducciones antes de usarlas. Puede que la lista pública no incluya logros ocultos o aún no publicados.</value>
+  </data>
+  <data name="ProjectTargetLanguageMismatch" xml:space="preserve">
+    <value>El idioma de destino no coincide con el del proyecto.</value>
+  </data>
+  <data name="ProxyAddress" xml:space="preserve">
+    <value>Dirección del proxy</value>
+  </data>
+  <data name="ProxyAddressInvalid" xml:space="preserve">
+    <value>Introduce una dirección de proxy HTTP o HTTPS completa, como http://127.0.0.1:7890.</value>
+  </data>
+  <data name="ProxyCredentialsInAddress" xml:space="preserve">
+    <value>Introduce las credenciales del proxy en los campos de usuario y contraseña, no en la dirección.</value>
+  </data>
+  <data name="ProxyMode" xml:space="preserve">
+    <value>Modo del proxy</value>
+  </data>
+  <data name="PublicDraftMissingSourceSaved" xml:space="preserve">
+    <value>No se ha podido crear un borrador a partir de los datos públicos: {0}. Se ha guardado un borrador sin fuente.</value>
+  </data>
+  <data name="PublicSourceFetchFailed" xml:space="preserve">
+    <value>No se han podido obtener los datos públicos. Añade una fuente JSON.</value>
+  </data>
+  <data name="ReadLiteTranslationsPrompt" xml:space="preserve">
+    <value>Consulta las traducciones guardadas por SATLI-lite. Abre una para revisarla o editarla.</value>
+  </data>
+  <data name="ReadingCurrentTranslation" xml:space="preserve">
+    <value>Leyendo la traducción actual…</value>
+  </data>
+  <data name="ReadingFilesToInstall" xml:space="preserve">
+    <value>Leyendo los archivos que se van a instalar…</value>
+  </data>
+  <data name="ReadingFilesToRestore" xml:space="preserve">
+    <value>Leyendo los archivos que se van a restaurar…</value>
+  </data>
+  <data name="ReadingInstallationStatus" xml:space="preserve">
+    <value>Leyendo el estado de la instalación…</value>
+  </data>
+  <data name="ReadingOnlineAchievementsVariant" xml:space="preserve">
+    <value>Leyendo los logros en línea ({0})…</value>
+  </data>
+  <data name="ReadingOnlineTranslationIndex" xml:space="preserve">
+    <value>Leyendo el catálogo de traducciones en línea…</value>
+  </data>
+  <data name="Ready" xml:space="preserve">
+    <value>Listo</value>
+  </data>
+  <data name="RecoverLegacyDraft" xml:space="preserve">
+    <value>Restaurar un borrador antiguo</value>
+  </data>
+  <data name="RecycleLegacyBridge" xml:space="preserve">
+    <value>Mover el puente anterior a la Papelera de reciclaje</value>
+  </data>
+  <data name="RecycleLegacyBridgeSafely" xml:space="preserve">
+    <value>Cierra Steam con normalidad antes de mover el puente anterior a la Papelera de reciclaje. Se conservarán las instantáneas, las traducciones y las copias de seguridad existentes.</value>
+  </data>
+  <data name="RecyclingLegacyBridge" xml:space="preserve">
+    <value>Moviendo el puente de visualización anterior a la Papelera de reciclaje…</value>
+  </data>
+  <data name="ReferenceDescription" xml:space="preserve">
+    <value>Descripción de referencia</value>
+  </data>
+  <data name="ReferenceLanguage" xml:space="preserve">
+    <value>Idioma de referencia</value>
+  </data>
+  <data name="ReferenceName" xml:space="preserve">
+    <value>Nombre de referencia</value>
+  </data>
+  <data name="Refresh" xml:space="preserve">
+    <value>Actualizar</value>
+  </data>
+  <data name="RefreshCatalog" xml:space="preserve">
+    <value>Actualizar catálogo</value>
+  </data>
+  <data name="RefreshLiteInventoryHelp" xml:space="preserve">
+    <value>Actualiza la vista para leer la lista de lite. Actualiza los complementos antiguos para habilitar las instantáneas públicas.</value>
+  </data>
+  <data name="RefreshStatus" xml:space="preserve">
+    <value>Actualizar estado</value>
+  </data>
+  <data name="RefreshTranslationStatus" xml:space="preserve">
+    <value>Actualizar el estado de la traducción</value>
+  </data>
+  <data name="RefreshingOnlineTranslationCatalog" xml:space="preserve">
+    <value>Actualizando el catálogo de traducciones en línea…</value>
+  </data>
+  <data name="ReleaseNotesReadFailed" xml:space="preserve">
+    <value>No se han podido leer las notas de la versión. Abre la página de la versión para verlas.</value>
+  </data>
+  <data name="ReorderDownloadSources" xml:space="preserve">
+    <value>Reordenar las fuentes de descarga</value>
+  </data>
+  <data name="ReplacementBinPreviewSource" xml:space="preserve">
+    <value>La tabla se ha obtenido del BIN que se va a escribir. La verificación de lectura y reescritura de Binary KeyValues ha confirmado que coincide byte por byte. Los idiomas disponibles se han detectado a partir de los nombres y las descripciones del BIN.</value>
+  </data>
+  <data name="ReplacementPreview" xml:space="preserve">
+    <value>Vista previa del reemplazo</value>
+  </data>
+  <data name="Report" xml:space="preserve">
+    <value>Informar</value>
+  </data>
+  <data name="ReportAchievementFile" xml:space="preserve">
+    <value>Informar de un problema con un archivo de logros</value>
+  </data>
+  <data name="ReportAnIssueOrSuggestAnImprovement" xml:space="preserve">
+    <value>Informar de un problema o sugerir una mejora</value>
+  </data>
+  <data name="ReportIssueDescription" xml:space="preserve">
+    <value>Detalles del problema</value>
+  </data>
+  <data name="ReportIssuePlaceholder" xml:space="preserve">
+    <value>Describe qué ha cambiado e indica la fecha, la versión o los pasos para reproducirlo.</value>
+  </data>
+  <data name="ReportIssueType" xml:space="preserve">
+    <value>Tipo de problema</value>
+  </data>
+  <data name="ReportPossiblyIneffective" xml:space="preserve">
+    <value>Puede que el archivo no funcione</value>
+  </data>
+  <data name="ReportPossiblyOutdated" xml:space="preserve">
+    <value>Puede que el archivo esté desactualizado</value>
+  </data>
+  <data name="ReportReferenceOptional" xml:space="preserve">
+    <value>Referencia (opcional)</value>
+  </data>
+  <data name="RequestACommunityTranslation" xml:space="preserve">
+    <value>Solicitar una traducción a la comunidad</value>
+  </data>
+  <data name="RequestTranslation" xml:space="preserve">
+    <value>Solicitar traducción</value>
+  </data>
+  <data name="RequestedTargetLanguages" xml:space="preserve">
+    <value>Idiomas solicitados para la traducción</value>
+  </data>
+  <data name="RequestsAndSearchesMayIncurChargesOnly" xml:space="preserve">
+    <value>Las solicitudes y las búsquedas pueden generar costes. Solo se envía al servicio seleccionado información del juego y texto de los logros en varios idiomas. Revisa las traducciones generadas antes de usarlas.</value>
+  </data>
+  <data name="Rescan" xml:space="preserve">
+    <value>Volver a analizar</value>
+  </data>
+  <data name="Restore" xml:space="preserve">
+    <value>Restaurar</value>
+  </data>
+  <data name="RestoreDefaults" xml:space="preserve">
+    <value>Restaurar valores predeterminados</value>
+  </data>
+  <data name="RestoreDeletesInstalledBin" xml:space="preserve">
+    <value>No había ningún archivo BIN antes de la instalación. Al restaurar se eliminará el archivo actual que instaló SATLI.</value>
+  </data>
+  <data name="RestoreDraft" xml:space="preserve">
+    <value>Restaurar borrador</value>
+  </data>
+  <data name="RestorePreInstallFiles" xml:space="preserve">
+    <value>Restaurar los archivos anteriores a la instalación</value>
+  </data>
+  <data name="RestoreTheDefaultFileDownloadOrder" xml:space="preserve">
+    <value>Restaurar el orden predeterminado de descarga de archivos</value>
+  </data>
+  <data name="RestoreTheDefaultIndexDownloadOrder" xml:space="preserve">
+    <value>Restaurar el orden predeterminado de descarga del índice</value>
+  </data>
+  <data name="RestoreWillDeleteFile" xml:space="preserve">
+    <value>{0} · App ID {1} · Se eliminará el archivo actual</value>
+  </data>
+  <data name="RestoringPreInstallFile" xml:space="preserve">
+    <value>Restaurando el archivo anterior a la instalación…</value>
+  </data>
+  <data name="ResumeLoading" xml:space="preserve">
+    <value>Reanudar la carga</value>
+  </data>
+  <data name="ResumeMillennium" xml:space="preserve">
+    <value>Reactivar Millennium</value>
+  </data>
+  <data name="ResumeMillenniumExplanation" xml:space="preserve">
+    <value>Cierra Steam por completo antes de continuar. Al reactivar Millennium volverán a cargarse sus complementos activados. Si el problema de inicio persiste, puede que Steam vuelva a dejar de abrirse.</value>
+  </data>
+  <data name="Retention" xml:space="preserve">
+    <value>Periodo de conservación</value>
+  </data>
+  <data name="RevisionArtifactMissing" xml:space="preserve">
+    <value>Falta el archivo exportado · SHA-256 original: {0}</value>
+  </data>
+  <data name="RevisionAutosavedDraft" xml:space="preserve">
+    <value>Borrador guardado automáticamente</value>
+  </data>
+  <data name="RevisionDiffSummary" xml:space="preserve">
+    <value>Se muestran los {0} logros. En comparación con {1}: {2} eliminados y {3} añadidos.</value>
+  </data>
+  <data name="RevisionHistory" xml:space="preserve">
+    <value>Historial de revisiones</value>
+  </data>
+  <data name="RevisionHistoryForGame" xml:space="preserve">
+    <value>Historial de revisiones · {0}</value>
+  </data>
+  <data name="RevisionHistoryMissingGame" xml:space="preserve">
+    <value>No se ha podido abrir el historial de revisiones: falta información del juego.</value>
+  </data>
+  <data name="RevisionImportedHistory" xml:space="preserve">
+    <value>Importar un historial antiguo</value>
+  </data>
+  <data name="RevisionMadeCurrent" xml:space="preserve">
+    <value>La revisión seleccionada es ahora la actual. Se ha creado un nuevo commit de Git.</value>
+  </data>
+  <data name="RevisionNoBaseline" xml:space="preserve">
+    <value>No hay ninguna referencia ({0}) con la que comparar. Se muestran los {1} logros.</value>
+  </data>
+  <data name="RevisionOldUnavailable" xml:space="preserve">
+    <value>La revisión antigua no está disponible</value>
+  </data>
+  <data name="RevisionOperationFailed" xml:space="preserve">
+    <value>Ha fallado la operación sobre la revisión: {0}</value>
+  </data>
+  <data name="RevisionParentMissing" xml:space="preserve">
+    <value>No se ha encontrado el contenido anterior de esta revisión. No se pueden mostrar las diferencias de Git.</value>
+  </data>
+  <data name="RevisionRestoreEdit" xml:space="preserve">
+    <value>Restaurar la edición</value>
+  </data>
+  <data name="RevisionSummary" xml:space="preserve">
+    <value>{0} · {1} · Logros: {2}</value>
+  </data>
+  <data name="RevisionTimestampFormat" xml:space="preserve">
+    <value>yyyy-MM-dd HH:mm:ss</value>
+  </data>
+  <data name="RevisionUnknownTime" xml:space="preserve">
+    <value>Hora desconocida</value>
+  </data>
+  <data name="Revisions" xml:space="preserve">
+    <value>Revisiones</value>
+  </data>
+  <data name="SATLIDataFolder" xml:space="preserve">
+    <value>Carpeta de datos de SATLI</value>
+  </data>
+  <data name="SATLISteamAchievementTrophyAndTranslationBadge" xml:space="preserve">
+    <value>SATLI: trofeo de logros de Steam e insignia de traducción</value>
+  </data>
+  <data name="SatliOperationFailed" xml:space="preserve">
+    <value>Ha fallado la operación de SATLI (código de salida {0}).</value>
+  </data>
+  <data name="SatliRevisionOperationFailed" xml:space="preserve">
+    <value>Ha fallado la operación de revisión de SATLI (código de salida {0}).</value>
+  </data>
+  <data name="SatliRevisionResultMissing" xml:space="preserve">
+    <value>SATLI no ha devuelto ningún resultado de {0}.</value>
+  </data>
+  <data name="SatliSchemaEventMissing" xml:space="preserve">
+    <value>La operación de esquema de SATLI no ha devuelto el evento {0}.</value>
+  </data>
+  <data name="SatliSchemaOperationFailed" xml:space="preserve">
+    <value>Ha fallado la operación de esquema de SATLI (código de salida {0}).</value>
+  </data>
+  <data name="SaveAISettings" xml:space="preserve">
+    <value>Guardar configuración de IA</value>
+  </data>
+  <data name="SaveAsAndKeepEdits" xml:space="preserve">
+    <value>Guardar como borrador nuevo y conservar los cambios</value>
+  </data>
+  <data name="SaveDraft" xml:space="preserve">
+    <value>Guardar borrador</value>
+  </data>
+  <data name="SaveLocally" xml:space="preserve">
+    <value>Guardar localmente</value>
+  </data>
+  <data name="SavePickerFailed" xml:space="preserve">
+    <value>No se ha podido abrir el cuadro de diálogo para guardar: {0}</value>
+  </data>
+  <data name="Scan" xml:space="preserve">
+    <value>Analizar</value>
+  </data>
+  <data name="ScanFoundTranslations" xml:space="preserve">
+    <value>Análisis completado. Traducciones encontradas: {0}.</value>
+  </data>
+  <data name="ScanningLocalSteamData" xml:space="preserve">
+    <value>Analizando los datos locales de Steam…</value>
+  </data>
+  <data name="ScanningLocalSteamGames" xml:space="preserve">
+    <value>Analizando los juegos locales de Steam…</value>
+  </data>
+  <data name="Search" xml:space="preserve">
+    <value>Buscar</value>
+  </data>
+  <data name="SearchByGameNameOrAppID" xml:space="preserve">
+    <value>Buscar por nombre del juego o App ID</value>
+  </data>
+  <data name="SearchByGameOrAppID" xml:space="preserve">
+    <value>Buscar por juego o App ID</value>
+  </data>
+  <data name="SearchGames" xml:space="preserve">
+    <value>Buscar juegos</value>
+  </data>
+  <data name="SelectAchievementDisplayLanguage" xml:space="preserve">
+    <value>Elige un idioma para mostrar los logros</value>
+  </data>
+  <data name="SelectAll" xml:space="preserve">
+    <value>Seleccionar todo</value>
+  </data>
+  <data name="SelectAtLeastOneGame" xml:space="preserve">
+    <value>Selecciona al menos un juego.</value>
+  </data>
+  <data name="SelectThisFolder" xml:space="preserve">
+    <value>Seleccionar esta carpeta</value>
+  </data>
+  <data name="SelectedCount" xml:space="preserve">
+    <value>Elementos seleccionados: {0}</value>
+  </data>
+  <data name="SelectedTranslationInstalled" xml:space="preserve">
+    <value>La traducción seleccionada está instalada.</value>
+  </data>
+  <data name="SelectedTranslationsInstalled" xml:space="preserve">
+    <value>Traducciones seleccionadas instaladas: {0}.</value>
+  </data>
+  <data name="SendFeedbackByEmail" xml:space="preserve">
+    <value>Enviar comentarios por correo electrónico</value>
+  </data>
+  <data name="SendFeedbackThroughAGitHubIssue" xml:space="preserve">
+    <value>Enviar comentarios mediante una incidencia en GitHub</value>
+  </data>
+  <data name="SendFileToLite" xml:space="preserve">
+    <value>Enviar archivo a lite</value>
+  </data>
+  <data name="SendLocalTranslationToLite" xml:space="preserve">
+    <value>Enviar traducción local a SATLI-lite</value>
+  </data>
+  <data name="SendToSATLILite" xml:space="preserve">
+    <value>Enviar a SATLI-lite</value>
+  </data>
+  <data name="SeparateAddressesWithSemicolonsIPv4IPv6And" xml:space="preserve">
+    <value>Separa las direcciones con punto y coma. Se admiten IPv4, IPv6 y puertos personalizados.</value>
+  </data>
+  <data name="Settings" xml:space="preserve">
+    <value>Configuración</value>
+  </data>
+  <data name="SettingsApplyFailed" xml:space="preserve">
+    <value>No se ha podido aplicar la configuración: {0}</value>
+  </data>
+  <data name="ShowNextGame" xml:space="preserve">
+    <value>Mostrar el juego siguiente</value>
+  </data>
+  <data name="ShowPreviousGame" xml:space="preserve">
+    <value>Mostrar el juego anterior</value>
+  </data>
+  <data name="ShowsTheRunningVersionAndItsInstallation" xml:space="preserve">
+    <value>Muestra la versión que se está ejecutando y su canal de instalación.</value>
+  </data>
+  <data name="SoftwareUpdates" xml:space="preserve">
+    <value>Actualizaciones del programa</value>
+  </data>
+  <data name="SolidColor" xml:space="preserve">
+    <value>Color sólido</value>
+  </data>
+  <data name="SourceCommunityCatalog" xml:space="preserve">
+    <value>Fuente: catálogo de la comunidad</value>
+  </data>
+  <data name="SourceInstallationHistory" xml:space="preserve">
+    <value>Fuente: historial de instalación</value>
+  </data>
+  <data name="SourceLanguagesInput" xml:space="preserve">
+    <value>Idiomas de origen (1–4, separados por comas)</value>
+  </data>
+  <data name="SourceLocalEdit" xml:space="preserve">
+    <value>Fuente: edición local</value>
+  </data>
+  <data name="SourceLocalImport" xml:space="preserve">
+    <value>Fuente: importación local</value>
+  </data>
+  <data name="Sponsor" xml:space="preserve">
+    <value>Patrocinar</value>
+  </data>
+  <data name="SponsorOpenFailed" xml:space="preserve">
+    <value>No se ha podido abrir la página de patrocinios.</value>
+  </data>
+  <data name="SponsorTheDeveloper" xml:space="preserve">
+    <value>Patrocinar al desarrollador</value>
+  </data>
+  <data name="StandaloneEdition" xml:space="preserve">
+    <value>Edición independiente</value>
+  </data>
+  <data name="StandaloneJsonExportDescription" xml:space="preserve">
+    <value>Exporta todos los idiomas presentes en los datos actuales e identifica cada logro por su nombre en la API. Los campos de nombre y descripción deben tener texto en todos los idiomas o estar vacíos en todos ellos. El JSON solo contiene el texto que se muestra y no sustituye a un BIN completo de Steam.</value>
+  </data>
+  <data name="StandaloneSubmissionRequiresV2" xml:space="preserve">
+    <value>Las aportaciones independientes requieren un JSON con el formato 2.</value>
+  </data>
+  <data name="Standard" xml:space="preserve">
+    <value>Estándar</value>
+  </data>
+  <data name="StandardLogsHelp" xml:space="preserve">
+    <value>Registra las acciones importantes, sus resultados, las cancelaciones, los avisos y los errores, incluida la validación de JSON, las transferencias de traducciones locales, la configuración de lite, la instalación mediante el método antiguo y los resultados de conexión. No registra el texto de las traducciones.</value>
+  </data>
+  <data name="SteamAchievementSchema" xml:space="preserve">
+    <value>Esquema de logros de Steam</value>
+  </data>
+  <data name="SteamActionTimedOut" xml:space="preserve">
+    <value>Steam no ha completado la acción solicitada ({0}) en 20 segundos. No se ha realizado ninguna operación adicional.</value>
+  </data>
+  <data name="SteamApiOffline" xml:space="preserve">
+    <value>La API web de Steam no se utiliza en modo sin conexión.</value>
+  </data>
+  <data name="SteamAppIdMustBePositive" xml:space="preserve">
+    <value>El App ID de Steam debe ser un número entero positivo.</value>
+  </data>
+  <data name="SteamCredentialsRejected" xml:space="preserve">
+    <value>Steam ha rechazado las credenciales. Revisa la clave de la API y el SteamID64.</value>
+  </data>
+  <data name="SteamExeMissing" xml:space="preserve">
+    <value>No se ha encontrado steam.exe en la carpeta seleccionada.</value>
+  </data>
+  <data name="SteamFileContentsOrAttributesChanged" xml:space="preserve">
+    <value>Se ha modificado el contenido o los atributos</value>
+  </data>
+  <data name="SteamFileDeleted" xml:space="preserve">
+    <value>Eliminado</value>
+  </data>
+  <data name="SteamFileRecreated" xml:space="preserve">
+    <value>Vuelto a crear</value>
+  </data>
+  <data name="SteamFileRenamedOrReplaced" xml:space="preserve">
+    <value>Renombrado o reemplazado</value>
+  </data>
+  <data name="SteamFolder" xml:space="preserve">
+    <value>Carpeta de Steam</value>
+  </data>
+  <data name="SteamFolderNotDetected" xml:space="preserve">
+    <value>No se ha detectado la carpeta de Steam</value>
+  </data>
+  <data name="SteamForceCloseFailed" xml:space="preserve">
+    <value>No se ha podido forzar el cierre de Steam: {0}</value>
+  </data>
+  <data name="SteamGameNameFallback" xml:space="preserve">
+    <value>Juego de Steam {0}</value>
+  </data>
+  <data name="SteamId64Invalid" xml:space="preserve">
+    <value>El SteamID64 debe tener 17 dígitos.</value>
+  </data>
+  <data name="SteamIsRunning" xml:space="preserve">
+    <value>Steam se está ejecutando</value>
+  </data>
+  <data name="SteamLanguageArabic" xml:space="preserve">
+    <value>Árabe</value>
+  </data>
+  <data name="SteamLanguageBrazilianPortuguese" xml:space="preserve">
+    <value>Portugués de Brasil</value>
+  </data>
+  <data name="SteamLanguageBulgarian" xml:space="preserve">
+    <value>Búlgaro</value>
+  </data>
+  <data name="SteamLanguageCzech" xml:space="preserve">
+    <value>Checo</value>
+  </data>
+  <data name="SteamLanguageDanish" xml:space="preserve">
+    <value>Danés</value>
+  </data>
+  <data name="SteamLanguageDutch" xml:space="preserve">
+    <value>Neerlandés</value>
+  </data>
+  <data name="SteamLanguageEnglish" xml:space="preserve">
+    <value>Inglés</value>
+  </data>
+  <data name="SteamLanguageFinnish" xml:space="preserve">
+    <value>Finés</value>
+  </data>
+  <data name="SteamLanguageFrench" xml:space="preserve">
+    <value>Francés</value>
+  </data>
+  <data name="SteamLanguageGerman" xml:space="preserve">
+    <value>Alemán</value>
+  </data>
+  <data name="SteamLanguageGreek" xml:space="preserve">
+    <value>Griego</value>
+  </data>
+  <data name="SteamLanguageHungarian" xml:space="preserve">
+    <value>Húngaro</value>
+  </data>
+  <data name="SteamLanguageIndonesian" xml:space="preserve">
+    <value>Indonesio</value>
+  </data>
+  <data name="SteamLanguageItalian" xml:space="preserve">
+    <value>Italiano</value>
+  </data>
+  <data name="SteamLanguageJapanese" xml:space="preserve">
+    <value>Japonés</value>
+  </data>
+  <data name="SteamLanguageKorean" xml:space="preserve">
+    <value>Coreano</value>
+  </data>
+  <data name="SteamLanguageLatinAmericanSpanish" xml:space="preserve">
+    <value>Español de Latinoamérica</value>
+  </data>
+  <data name="SteamLanguageMalay" xml:space="preserve">
+    <value>Malayo</value>
+  </data>
+  <data name="SteamLanguageNorwegian" xml:space="preserve">
+    <value>Noruego</value>
+  </data>
+  <data name="SteamLanguagePolish" xml:space="preserve">
+    <value>Polaco</value>
+  </data>
+  <data name="SteamLanguagePortuguese" xml:space="preserve">
+    <value>Portugués</value>
+  </data>
+  <data name="SteamLanguageRomanian" xml:space="preserve">
+    <value>Rumano</value>
+  </data>
+  <data name="SteamLanguageRussian" xml:space="preserve">
+    <value>Ruso</value>
+  </data>
+  <data name="SteamLanguageSimplifiedChinese" xml:space="preserve">
+    <value>Chino simplificado</value>
+  </data>
+  <data name="SteamLanguageSpanish" xml:space="preserve">
+    <value>Español</value>
+  </data>
+  <data name="SteamLanguageSwedish" xml:space="preserve">
+    <value>Sueco</value>
+  </data>
+  <data name="SteamLanguageThai" xml:space="preserve">
+    <value>Tailandés</value>
+  </data>
+  <data name="SteamLanguageTraditionalChinese" xml:space="preserve">
+    <value>Chino tradicional</value>
+  </data>
+  <data name="SteamLanguageTurkish" xml:space="preserve">
+    <value>Turco</value>
+  </data>
+  <data name="SteamLanguageUkrainian" xml:space="preserve">
+    <value>Ucraniano</value>
+  </data>
+  <data name="SteamLanguageVietnamese" xml:space="preserve">
+    <value>Vietnamita</value>
+  </data>
+  <data name="SteamLibrary" xml:space="preserve">
+    <value>Biblioteca de Steam</value>
+  </data>
+  <data name="SteamLibraryCredentialsIncomplete" xml:space="preserve">
+    <value>La consulta de la biblioteca de Steam está activada, pero falta la clave de la API o el SteamID64. Solo se analizarán los juegos locales.</value>
+  </data>
+  <data name="SteamLibraryProbeSucceeded" xml:space="preserve">
+    <value>Conexión establecida. Steam ha devuelto {0} juegos. Si el número es menor de lo esperado, revisa la privacidad de los detalles de tus juegos.</value>
+  </data>
+  <data name="SteamLibraryResponseInvalid" xml:space="preserve">
+    <value>Steam ha devuelto una respuesta de biblioteca no válida.</value>
+  </data>
+  <data name="SteamLibraryTestRequiresEnabled" xml:space="preserve">
+    <value>Activa la consulta de la biblioteca de Steam para probar tus credenciales.</value>
+  </data>
+  <data name="SteamLibraryUnparseable" xml:space="preserve">
+    <value>Steam ha devuelto datos de la biblioteca que SATLI no ha podido leer.</value>
+  </data>
+  <data name="SteamMayOverwriteFiles" xml:space="preserve">
+    <value>Steam puede sobrescribir los archivos de logros.</value>
+  </data>
+  <data name="SteamNormalCloseFailed" xml:space="preserve">
+    <value>No se ha podido cerrar Steam con normalidad: {0}</value>
+  </data>
+  <data name="SteamProcessStartFailed" xml:space="preserve">
+    <value>Windows no ha podido iniciar Steam.</value>
+  </data>
+  <data name="SteamRestartAfterMutationFailed" xml:space="preserve">
+    <value>La operación de traducción se ha completado, pero Steam no se ha podido reiniciar: {0}</value>
+  </data>
+  <data name="SteamRestartsAfterSuccess" xml:space="preserve">
+    <value>Cerrar y reiniciar vuelve a abrir Steam en segundo plano solo si la operación se completa correctamente.</value>
+  </data>
+  <data name="SteamSchemaChanged" xml:space="preserve">
+    <value>El esquema de logros de Steam de {0} ha cambiado fuera de SATLI ({1}).</value>
+  </data>
+  <data name="SteamSchemaChangedLiteSuggestion" xml:space="preserve">
+    <value> Estado actual del BIN: {0}. Puedes usar SATLI-lite para mostrar una traducción JSON independiente sin volver a editar el BIN.</value>
+  </data>
+  <data name="SteamStartupMillenniumCrash" xml:space="preserve">
+    <value>Millennium ha generado un informe de bloqueo durante el inicio. Si Steam no se abre, ciérralo y pausa Millennium.</value>
+  </data>
+  <data name="SteamStartupNotConfirmed" xml:space="preserve">
+    <value>Se han instalado los componentes, pero SATLI no ha podido confirmar que Steam siga en ejecución. Si Steam sigue sin abrirse tras la actualización, prueba a pausar Millennium.</value>
+  </data>
+  <data name="SteamStopFailedNoInstall" xml:space="preserve">
+    <value>No se ha podido cerrar Steam. No se ha iniciado la instalación de los componentes.</value>
+  </data>
+  <data name="SteamStoreGameName" xml:space="preserve">
+    <value>Nombre del juego en la tienda de Steam</value>
+  </data>
+  <data name="SteamWebApiKeyInvalid" xml:space="preserve">
+    <value>La clave de la API web de Steam debe tener 32 caracteres hexadecimales.</value>
+  </data>
+  <data name="SteamWillNotStart" xml:space="preserve">
+    <value>¿Steam no se inicia?</value>
+  </data>
+  <data name="SteamWritesRequireElevation" xml:space="preserve">
+    <value>Esta operación escribe en archivos de Steam. Solicitando permisos de administrador.</value>
+  </data>
+  <data name="StoreAlreadyCurrent" xml:space="preserve">
+    <value>Ya tienes la versión más reciente de Microsoft Store: v{0}.</value>
+  </data>
+  <data name="StoreNewVersionAvailableSentence" xml:space="preserve">
+    <value>La versión {0} está disponible en Microsoft Store.</value>
+  </data>
+  <data name="StoreStartupUpdatesHelp" xml:space="preserve">
+    <value>Busca actualizaciones del paquete en Microsoft Store al iniciar. Si hay una actualización, muestra las notas de la versión y el enlace a Microsoft Store.</value>
+  </data>
+  <data name="StoreUpdateAvailableSentence" xml:space="preserve">
+    <value>Hay una actualización disponible en Microsoft Store.</value>
+  </data>
+  <data name="StoreUpdateWithoutNotes" xml:space="preserve">
+    <value>Microsoft Store ha notificado una actualización. Las notas de la versión no están disponibles aquí; consulta la página del producto en Microsoft Store.</value>
+  </data>
+  <data name="StoresTheCatalogCacheInstallationStatusBackups" xml:space="preserve">
+    <value>Guarda la caché del catálogo, el estado de las instalaciones, las copias de seguridad y los archivos de restauración.</value>
+  </data>
+  <data name="StructuredLogEntries" xml:space="preserve">
+    <value>Entradas de registro estructuradas</value>
+  </data>
+  <data name="SubmissionAttachmentChanged" xml:space="preserve">
+    <value>El archivo adjunto no coincide con el archivo exportado.</value>
+  </data>
+  <data name="SubmissionAttachmentInstructions" xml:space="preserve">
+    <value>Cuando se abra el formulario, arrastra {0} desde el Explorador de archivos a la zona de adjuntos. Después, revisa y envía la aportación.</value>
+  </data>
+  <data name="SubmissionAttachmentMissing" xml:space="preserve">
+    <value>No se ha encontrado el archivo adjunto de la aportación exportada.</value>
+  </data>
+  <data name="SubmissionAttachmentValidated" xml:space="preserve">
+    <value>{0} ha superado las comprobaciones de estructura, campos de idioma e integridad.
+
+</value>
+  </data>
+  <data name="SubmissionFormOpenFailed" xml:space="preserve">
+    <value>No se ha podido abrir el formulario de aportación de GitHub.</value>
+  </data>
+  <data name="SubmissionHasNoLanguages" xml:space="preserve">
+    <value>El archivo de la aportación no contiene idiomas reconocidos.</value>
+  </data>
+  <data name="SubmissionJsonTooLarge" xml:space="preserve">
+    <value>El JSON de la aportación supera los 32 MiB.</value>
+  </data>
+  <data name="SubmissionLanguageSummary" xml:space="preserve">
+    <value>Idiomas detectados: {0}
+Resumen: {1}
+
+</value>
+  </data>
+  <data name="SubmissionNewType" xml:space="preserve">
+    <value>Nueva traducción</value>
+  </data>
+  <data name="SubmissionPreparationFailed" xml:space="preserve">
+    <value>Se ha exportado el archivo, pero no se ha podido preparar la aportación: {0}</value>
+  </data>
+  <data name="SubmissionTypeFormat" xml:space="preserve">
+    <value>Tipo: {0}
+</value>
+  </data>
+  <data name="SubmissionUpdateType" xml:space="preserve">
+    <value>Actualizar una traducción existente</value>
+  </data>
+  <data name="SubmissionZip" xml:space="preserve">
+    <value>ZIP de la aportación</value>
+  </data>
+  <data name="SubmitLater" xml:space="preserve">
+    <value>Enviar más tarde</value>
+  </data>
+  <data name="SubmitToCommunity" xml:space="preserve">
+    <value>Contribuir a la comunidad</value>
+  </data>
+  <data name="SuggestedFilenameTooLong" xml:space="preserve">
+    <value>El nombre de archivo sugerido es demasiado largo.</value>
+  </data>
+  <data name="SupportEmailSubject" xml:space="preserve">
+    <value>Comentarios sobre SATLI v{0}</value>
+  </data>
+  <data name="SupportedPlatform" xml:space="preserve">
+    <value>Windows 10, versión 2004 (compilación 19041) o posterior · x64</value>
+  </data>
+  <data name="SupportsApplyingJSONWithLite" xml:space="preserve">
+    <value>Permite aplicar JSON con lite</value>
+  </data>
+  <data name="SupportsLocalBINInstallation" xml:space="preserve">
+    <value>Permite instalar BIN localmente</value>
+  </data>
+  <data name="SwitchBetweenInstalledAndUninstalledGamesOr" xml:space="preserve">
+    <value>Cambia entre juegos instalados y sin instalar, o modifica la búsqueda.</value>
+  </data>
+  <data name="SystemAndArchitecture" xml:space="preserve">
+    <value>Sistema y arquitectura</value>
+  </data>
+  <data name="TargetLanguage" xml:space="preserve">
+    <value>Idioma de destino</value>
+  </data>
+  <data name="TargetLanguageGaps" xml:space="preserve">
+    <value>Faltan nombres: {0}; faltan descripciones: {1}. ¿Continuar con {2}?</value>
+  </data>
+  <data name="TargetLanguageIncomplete" xml:space="preserve">
+    <value>Falta texto en el idioma de destino</value>
+  </data>
+  <data name="TargetRevision" xml:space="preserve">
+    <value>Revisión de destino {0}</value>
+  </data>
+  <data name="TestModelCallsTheAPI" xml:space="preserve">
+    <value>Probar el modelo (llama a la API)</value>
+  </data>
+  <data name="TestNetworkConnection" xml:space="preserve">
+    <value>Probar la conexión de red</value>
+  </data>
+  <data name="TestSteamConnection" xml:space="preserve">
+    <value>Probar la conexión con Steam</value>
+  </data>
+  <data name="TestSteamLibraryConnectionOperation" xml:space="preserve">
+    <value>Prueba de conexión con la biblioteca de Steam</value>
+  </data>
+  <data name="TestTheSteamWebAPILibraryConnection" xml:space="preserve">
+    <value>Probar la conexión con la biblioteca mediante la API web de Steam</value>
+  </data>
+  <data name="TestTheTranslationAndUpdateSources" xml:space="preserve">
+    <value>Probar las fuentes de traducciones y actualizaciones</value>
+  </data>
+  <data name="TestingConnection" xml:space="preserve">
+    <value>Probando…</value>
+  </data>
+  <data name="The17DigitSteamID64OfTheAccount" xml:space="preserve">
+    <value>SteamID64 de 17 dígitos de la cuenta que se va a consultar</value>
+  </data>
+  <data name="TheApplicationIsLicensedUnderTheMIT" xml:space="preserve">
+    <value>La aplicación se distribuye bajo la licencia MIT. Los componentes de terceros y los datos de traducción conservan sus propios derechos de autor y condiciones de licencia.</value>
+  </data>
+  <data name="TheKeyIsEncryptedForTheCurrent" xml:space="preserve">
+    <value>La clave se cifra para la cuenta actual de Windows y solo se envía a Steam.</value>
+  </data>
+  <data name="TheProxyPasswordIsEncryptedForThe" xml:space="preserve">
+    <value>La contraseña del proxy se cifra para la cuenta actual de Windows y nunca se guarda en el registro.</value>
+  </data>
+  <data name="ThirdPartyNotices" xml:space="preserve">
+    <value>Avisos de terceros</value>
+  </data>
+  <data name="ThisReleaseIsAvailableOnlyFor64" xml:space="preserve">
+    <value>Esta versión solo está disponible para dispositivos Windows de 64 bits.</value>
+  </data>
+  <data name="TipTheAchievementsAreLiningUpFor" xml:space="preserve">
+    <value>Consejo: los logros están haciendo cola para pasar lista…</value>
+  </data>
+  <data name="ToggleOff" xml:space="preserve">
+    <value>Desactivado</value>
+  </data>
+  <data name="ToggleOn" xml:space="preserve">
+    <value>Activado</value>
+  </data>
+  <data name="TranslatedDescription" xml:space="preserve">
+    <value>Descripción traducida</value>
+  </data>
+  <data name="TranslatedName" xml:space="preserve">
+    <value>Nombre traducido</value>
+  </data>
+  <data name="TranslationAuthorsFormat" xml:space="preserve">
+    <value>Traducción a cargo de: {0}</value>
+  </data>
+  <data name="TranslationAuthorsUnknown" xml:space="preserve">
+    <value>No se ha indicado quién ha hecho la traducción</value>
+  </data>
+  <data name="TranslationFileDownloadOrder" xml:space="preserve">
+    <value>Orden de descarga de archivos de traducción</value>
+  </data>
+  <data name="TranslationInstallFailed" xml:space="preserve">
+    <value>No se ha completado la instalación: {0}</value>
+  </data>
+  <data name="TranslationJson" xml:space="preserve">
+    <value>JSON de traducción</value>
+  </data>
+  <data name="TranslationJsonExportFailed" xml:space="preserve">
+    <value>Ha fallado la exportación del JSON de traducción: {0}</value>
+  </data>
+  <data name="TranslationJsonExported" xml:space="preserve">
+    <value>Se ha exportado el JSON de traducción: {0}</value>
+  </data>
+  <data name="TranslationPetitionDraftReady" xml:space="preserve">
+    <value>Se ha rellenado la solicitud y se ha seleccionado el ZIP en el Explorador de archivos. Arrastra el ZIP a la zona de adjuntos y envía la incidencia.</value>
+  </data>
+  <data name="TranslationPetitionFlow" xml:space="preserve">
+    <value>SATLI exporta y verifica el ZIP del esquema original, rellena los campos conocidos de la incidencia y abre la ubicación del archivo adjunto.</value>
+  </data>
+  <data name="TranslationPetitionOffline" xml:space="preserve">
+    <value>No se pueden enviar solicitudes de traducción a GitHub en modo sin conexión.</value>
+  </data>
+  <data name="TranslationPetitionPreparationFailed" xml:space="preserve">
+    <value>No se ha podido preparar la solicitud de traducción: {0}</value>
+  </data>
+  <data name="TranslationPetitionUploadInstruction" xml:space="preserve">
+    <value>Arrastra el ZIP seleccionado a la zona de adjuntos. Después, revisa y envía la incidencia desde el navegador.</value>
+  </data>
+  <data name="TranslationPreviewIntro" xml:space="preserve">
+    <value>Consulta una vista previa de los nombres y las descripciones de los logros en la traducción seleccionada.</value>
+  </data>
+  <data name="TranslationProjects" xml:space="preserve">
+    <value>Proyectos de traducción</value>
+  </data>
+  <data name="TranslationRequestNotes" xml:space="preserve">
+    <value>Notas de la solicitud de traducción</value>
+  </data>
+  <data name="TranslationUpdatesFound" xml:space="preserve">
+    <value>Se han encontrado actualizaciones de traducciones: {0}.</value>
+  </data>
+  <data name="TranslationValidationFailed" xml:space="preserve">
+    <value>Ha fallado la validación de la traducción: {0}</value>
+  </data>
+  <data name="TranslationVariantId" xml:space="preserve">
+    <value>ID de la variante de traducción (variant_id)</value>
+  </data>
+  <data name="TranslationVariantIdRules" xml:space="preserve">
+    <value>El ID de la variante debe tener entre 1 y 64 letras minúsculas, dígitos o guiones y no puede empezar por un guion. La variante y el idioma se configuran por separado.</value>
+  </data>
+  <data name="TranslationVersion" xml:space="preserve">
+    <value>Versión de la traducción</value>
+  </data>
+  <data name="TranslationVersion2" xml:space="preserve">
+    <value>Versión de la traducción</value>
+  </data>
+  <data name="TrustedLocalSnapshot" xml:space="preserve">
+    <value>Instantánea local de confianza</value>
+  </data>
+  <data name="UnknownGame" xml:space="preserve">
+    <value>Juego desconocido</value>
+  </data>
+  <data name="UnlockBINInstallationLocalImportAndWrite" xml:space="preserve">
+    <value>Permite instalar archivos BIN, importarlos localmente y guardar los cambios en ellos. Esto modifica la caché de logros de Steam y puede no funcionar si Steam la sobrescribe. Se recomienda usar SATLI-lite.</value>
+  </data>
+  <data name="UnlockBinInSettings" xml:space="preserve">
+    <value>La instalación de BIN está bloqueada. Desbloquéala en Configuración.</value>
+  </data>
+  <data name="UnreadableDraftsKept" xml:space="preserve">
+    <value>No se han podido leer {0} borradores. Se han conservado los archivos originales.</value>
+  </data>
+  <data name="UnsupportedGuiProtocol" xml:space="preserve">
+    <value>Versión del protocolo de la interfaz de SATLI no compatible: {0}</value>
+  </data>
+  <data name="UpdateAvailable" xml:space="preserve">
+    <value>Actualización disponible</value>
+  </data>
+  <data name="UpdateCheckEndpointTimeout" xml:space="preserve">
+    <value>Se ha agotado el tiempo de espera de {0} al buscar actualizaciones.</value>
+  </data>
+  <data name="UpdateCleanupDeleteFailed" xml:space="preserve">
+    <value>No se ha podido eliminar {0}: {1}</value>
+  </data>
+  <data name="UpdateDiffCurrentAppIdMismatch" xml:space="preserve">
+    <value>El contenido actual no coincide con el App ID {0}. No se pueden generar las diferencias de la actualización.</value>
+  </data>
+  <data name="UpdateDiffDuplicateAppId" xml:space="preserve">
+    <value>La vista previa de la instalación contiene un App ID duplicado ({0}). No se pueden generar las diferencias de la actualización.</value>
+  </data>
+  <data name="UpdateDiffFailed" xml:space="preserve">
+    <value>No se ha podido generar la comparación de la actualización: {0}</value>
+  </data>
+  <data name="UpdateDiffMissingAppId" xml:space="preserve">
+    <value>No hay datos de actualización para el App ID {0}. Se ha detenido la instalación.</value>
+  </data>
+  <data name="UpdateDiffUnexpectedDeletion" xml:space="preserve">
+    <value>La vista previa de la actualización para el App ID {0} solicita la eliminación inesperada de un archivo. Se ha detenido la instalación.</value>
+  </data>
+  <data name="UpdateDirectoryReadFailed" xml:space="preserve">
+    <value>No se ha podido leer la carpeta de actualizaciones {0}: {1}</value>
+  </data>
+  <data name="UpdateDownloadFailed" xml:space="preserve">
+    <value>Ha fallado la descarga de la actualización: {0}</value>
+  </data>
+  <data name="UpdateFoundSentence" xml:space="preserve">
+    <value>La versión {0} está disponible.</value>
+  </data>
+  <data name="UpdateFoundTitle" xml:space="preserve">
+    <value>La versión {0} está disponible</value>
+  </data>
+  <data name="UpdateHasNoInstaller" xml:space="preserve">
+    <value>La actualización no incluye un instalador descargable.</value>
+  </data>
+  <data name="UpdateInMicrosoftStore" xml:space="preserve">
+    <value>Actualizar en Microsoft Store</value>
+  </data>
+  <data name="UpdateInstallerWindowHelp" xml:space="preserve">
+    <value>Al completarse la descarga, se abrirá el instalador y se cerrará esta ventana.</value>
+  </data>
+  <data name="UpdateSourceFromJSON" xml:space="preserve">
+    <value>Actualizar la fuente desde el JSON</value>
+  </data>
+  <data name="UpdateSourcesNoVersion" xml:space="preserve">
+    <value>Ninguna fuente de actualizaciones ha devuelto información válida sobre la versión.</value>
+  </data>
+  <data name="UpdatesFoundInCache" xml:space="preserve">
+    <value>Actualizaciones de traducciones encontradas en la caché local: {0}.</value>
+  </data>
+  <data name="UseDefaultFolder" xml:space="preserve">
+    <value>Usar la carpeta predeterminada</value>
+  </data>
+  <data name="UseGitHubWebForm" xml:space="preserve">
+    <value>Usar el formulario web de GitHub</value>
+  </data>
+  <data name="UseLite" xml:space="preserve">
+    <value>Usar lite</value>
+  </data>
+  <data name="UseLiteForGame" xml:space="preserve">
+    <value>Usar lite · {0}</value>
+  </data>
+  <data name="UseOnlyVerifiedLocalCachesWithoutAccessing" xml:space="preserve">
+    <value>Usa solo cachés locales verificadas, sin acceder al catálogo en línea.</value>
+  </data>
+  <data name="UseSatliLite" xml:space="preserve">
+    <value>Usar SATLI-lite</value>
+  </data>
+  <data name="UseTheSteamWebAPIToFind" xml:space="preserve">
+    <value>Usa la API web de Steam para encontrar juegos de tu biblioteca que nunca se han instalado ni iniciado.</value>
+  </data>
+  <data name="UseTheWindowsProxyConnectDirectlyOr" xml:space="preserve">
+    <value>Usa el proxy de Windows, conéctate directamente o configura un proxy manualmente.</value>
+  </data>
+  <data name="UseWindowsDNSByDefaultOrSpecify" xml:space="preserve">
+    <value>Usa el DNS de Windows por defecto o indica servidores DNS personalizados.</value>
+  </data>
+  <data name="UsedToScanInstalledGamesAndThe" xml:space="preserve">
+    <value>Se usa para analizar los juegos instalados y la caché de logros.</value>
+  </data>
+  <data name="UsernameOptional" xml:space="preserve">
+    <value>Nombre de usuario (opcional)</value>
+  </data>
+  <data name="UsingLocalCache" xml:space="preserve">
+    <value>Usando la caché local.</value>
+  </data>
+  <data name="ValidateYourCredentialsAndCountTheGames" xml:space="preserve">
+    <value>Valida tus credenciales y cuenta los juegos de la cuenta.</value>
+  </data>
+  <data name="ValidatingExportingTranslationJson" xml:space="preserve">
+    <value>Validando y exportando el JSON de traducción…</value>
+  </data>
+  <data name="ValidatingLocalTranslation" xml:space="preserve">
+    <value>Validando la traducción local y leyendo los logros…</value>
+  </data>
+  <data name="ValidatingSteamCredentials" xml:space="preserve">
+    <value>Validando las credenciales de la API web de Steam y leyendo tu biblioteca…</value>
+  </data>
+  <data name="VerifyingAndPausingMillennium" xml:space="preserve">
+    <value>Comprobando los archivos de inicio y pausando Millennium…</value>
+  </data>
+  <data name="VerifyingAndResumingMillennium" xml:space="preserve">
+    <value>Comprobando los archivos de inicio y reactivando Millennium…</value>
+  </data>
+  <data name="VerifyingLocalFilesForLite" xml:space="preserve">
+    <value>Verificando el BIN o ZIP local y preparando el envío…</value>
+  </data>
+  <data name="VersionAndDistribution" xml:space="preserve">
+    <value>Versión y distribución</value>
+  </data>
+  <data name="ViewAchievements" xml:space="preserve">
+    <value>Ver logros</value>
+  </data>
+  <data name="ViewCurrentTranslation" xml:space="preserve">
+    <value>Ver la traducción actual</value>
+  </data>
+  <data name="ViewCurrentTranslationForGame" xml:space="preserve">
+    <value>Traducción actual · {0}</value>
+  </data>
+  <data name="ViewCurrentVersion" xml:space="preserve">
+    <value>Ver la versión actual</value>
+  </data>
+  <data name="ViewLocalAchievementsFor" xml:space="preserve">
+    <value>Logros locales · {0}</value>
+  </data>
+  <data name="ViewLocalGameAchievements" xml:space="preserve">
+    <value>Ver los logros locales del juego</value>
+  </data>
+  <data name="ViewOnlineAchievementsFor" xml:space="preserve">
+    <value>Logros en línea · {0}</value>
+  </data>
+  <data name="ViewProject" xml:space="preserve">
+    <value>Ver proyecto</value>
+  </data>
+  <data name="ViewRecentScansInstallationsRestoresAndErrors" xml:space="preserve">
+    <value>Consulta los análisis, las instalaciones, las restauraciones y los errores recientes.</value>
+  </data>
+  <data name="ViewTheMITLicense" xml:space="preserve">
+    <value>Ver la licencia MIT</value>
+  </data>
+  <data name="ViewThirdPartyCopyrightAndLicenseNotices" xml:space="preserve">
+    <value>Ver avisos de derechos de autor y licencias de terceros</value>
+  </data>
+  <data name="ViewTranslationUpdates" xml:space="preserve">
+    <value>Ver actualizaciones</value>
+  </data>
+  <data name="WaitingForInventoryPreload" xml:space="preserve">
+    <value>Esperando a que termine la precarga de la lista de juegos ({0})…</value>
+  </data>
+  <data name="WaitingForLiteProcessing" xml:space="preserve">
+    <value>Esperando a que lite procese la solicitud</value>
+  </data>
+  <data name="WaitingForProcessing" xml:space="preserve">
+    <value>Pendiente</value>
+  </data>
+  <data name="WatchingSteamFileChanges" xml:space="preserve">
+    <value>Vigilar los cambios en los archivos de Steam</value>
+  </data>
+  <data name="WindowMaterial" xml:space="preserve">
+    <value>Material de la ventana</value>
+  </data>
+  <data name="WordWrap" xml:space="preserve">
+    <value>Ajuste de línea</value>
+  </data>
+  <data name="WrapLogEntries" xml:space="preserve">
+    <value>Ajustar las líneas del registro</value>
+  </data>
+  <data name="WrapLongLogEntriesToFitThe" xml:space="preserve">
+    <value>Ajusta las entradas largas del registro al ancho de la ventana.</value>
+  </data>
+  <data name="WriteActivityLogs" xml:space="preserve">
+    <value>Guardar registros de actividad</value>
+  </data>
+  <data name="ZipArchive" xml:space="preserve">
+    <value>Archivo ZIP</value>
+  </data>
+  <data name="ZipSingleRootFile" xml:space="preserve">
+    <value>El ZIP solo debe contener {0} en la raíz.</value>
+  </data>
+</root>

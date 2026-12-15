@@ -132,11 +132,8 @@
                         </StackPanel>
                         <ComboBox x:Name="AppLanguageBox" Grid.Column="1" Style="{StaticResource SettingsSelectorStyle}"
                                   AutomationProperties.Name="{i18n:Loc Key=AppLanguage}"
-                                  SelectionChanged="AppLanguageBox_SelectionChanged">
-                            <ComboBoxItem Content="{i18n:Loc Key=FollowWindows}" Tag="system" />
-                            <ComboBoxItem Content="{i18n:Loc Key=LanguageSimplifiedChinese}" Tag="zh-CN" />
-                            <ComboBoxItem Content="English" Tag="en-US" />
-                        </ComboBox>
+                                  DisplayMemberPath="NativeName" SelectedValuePath="Code"
+                                  SelectionChanged="AppLanguageBox_SelectionChanged" />
                     </Grid>
                 </Border>
                 <Border Style="{StaticResource SettingsCardStyle}">

@@ -213,7 +213,7 @@ Description: {3} → {4}</value>
     <value>Display language</value>
   </data>
   <data name="AppLanguageDescription" xml:space="preserve">
-    <value>Follow Windows or choose Simplified Chinese or English. Changes take effect when SATLI restarts.</value>
+    <value>Follow Windows or choose a display language. Restart SATLI to apply it.</value>
   </data>
   <data name="AppLanguageRestartNotice" xml:space="preserve">
     <value>Display language saved. Restart SATLI to apply it.</value>
@@ -1103,9 +1103,6 @@ Manual translations are kept only for identical API IDs. Review any entries whos
   </data>
   <data name="Language" xml:space="preserve">
     <value>Language</value>
-  </data>
-  <data name="LanguageSimplifiedChinese" xml:space="preserve">
-    <value>简体中文</value>
   </data>
   <data name="LastLiteResultRefreshPrompt" xml:space="preserve">
     <value>Last result. Refresh to confirm.</value>
