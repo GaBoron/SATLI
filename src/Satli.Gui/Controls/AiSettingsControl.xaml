@@ -1,57 +1,62 @@
-<UserControl xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" x:Class="Satli_Gui.Controls.AiSettingsControl">
+<UserControl
+    x:Class="Satli_Gui.Controls.AiSettingsControl"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
     <StackPanel Spacing="8">
-        <Border Style="{StaticResource SettingsCardStyle}">
-            <StackPanel>
-                <Grid Style="{StaticResource SettingsRowStyle}">
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="*"/>
-                        <ColumnDefinition Width="Auto"/>
-                    </Grid.ColumnDefinitions>
-                    <StackPanel Spacing="3" VerticalAlignment="Center">
-                        <TextBlock Text="AI 服务" Style="{StaticResource BodyStrongTextBlockStyle}"/>
-                        <TextBlock Text="连接你选择的服务商或兼容接口。" Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextWrapping="Wrap"/>
+        <ContentControl x:Name="Form" HorizontalContentAlignment="Stretch">
+            <StackPanel Spacing="8">
+                <Border Style="{StaticResource SettingsCardStyle}">
+                    <StackPanel Padding="20,16" Spacing="10">
+                        <ComboBox x:Name="ProviderBox" Header="服务商" HorizontalAlignment="Stretch"
+                                  IsTextSearchEnabled="True" SelectionChanged="Provider_Changed"/>
+                        <TextBlock x:Name="ProviderHint" Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextWrapping="Wrap"/>
+                        <ComboBox x:Name="ProtocolBox" Header="接口类型" HorizontalAlignment="Stretch" SelectionChanged="Protocol_Changed">
+                            <ComboBoxItem Content="OpenAI Responses" Tag="responses"/>
+                            <ComboBoxItem Content="OpenAI Chat Completions" Tag="chat"/>
+                            <ComboBoxItem Content="Anthropic Messages" Tag="anthropic"/>
+                        </ComboBox>
+                        <TextBox x:Name="EndpointBox" Header="接口地址" PlaceholderText="完整 HTTPS 地址" TextChanged="Endpoint_Changed"/>
+                        <StackPanel x:Name="KeyPanel" Spacing="6">
+                            <PasswordBox x:Name="KeyBox" Header="API 密钥" PlaceholderText="留空保留此接口已保存的密钥"/>
+                            <TextBlock x:Name="KeyStatus" Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextWrapping="Wrap"/>
+                            <Button x:Name="ClearButton" Content="清除此服务的密钥" Click="Clear_Click"/>
+                        </StackPanel>
+                        <StackPanel x:Name="PlanPanel" Spacing="8" Visibility="Collapsed">
+                            <ComboBox x:Name="AccountBox" Header="订阅账户" HorizontalAlignment="Stretch"
+                                      SelectionChanged="Account_Changed"/>
+                            <StackPanel Orientation="Horizontal" Spacing="8">
+                                <Button Content="Continue with ChatGPT" Click="SignIn_Click"/>
+                                <Button x:Name="SignOutButton" Content="退出账户" Click="SignOut_Click"/>
+                                <HyperlinkButton Content="管理用量" NavigateUri="https://chatgpt.com/settings/usage"/>
+                            </StackPanel>
+                        </StackPanel>
                     </StackPanel>
-                    <ComboBox Grid.Column="1" x:Name="ProtocolBox" Width="260" VerticalAlignment="Center" SelectedIndex="0" SelectionChanged="Protocol_Changed" AutomationProperties.Name="AI 接口类型">
-                        <ComboBoxItem Content="OpenAI Responses" Tag="responses"/>
-                        <ComboBoxItem Content="OpenAI Chat Completions / 兼容接口" Tag="chat"/>
-                        <ComboBoxItem Content="Anthropic Messages / 兼容接口" Tag="anthropic"/>
-                    </ComboBox>
-                </Grid>
-                <Border Height="1" Background="{ThemeResource CardStrokeColorDefaultBrush}"/>
-                <StackPanel Padding="20,16" Spacing="12">
-                    <TextBox x:Name="EndpointBox" Header="接口地址" PlaceholderText="完整 HTTPS 地址"/>
-                    <TextBox x:Name="ModelBox" Header="模型" PlaceholderText="服务商提供的模型 ID"/>
+                </Border>
+                <Border Style="{StaticResource SettingsCardStyle}">
+                    <StackPanel Padding="20,16" Spacing="8">
+                        <Grid ColumnSpacing="8">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBox x:Name="ModelBox" Header="模型 ID" PlaceholderText="输入模型 ID 或获取列表后选择"/>
+                            <Button Grid.Column="1" x:Name="ModelsButton" Content="获取模型列表" Click="Models_Click" VerticalAlignment="Bottom"/>
+                        </Grid>
+                        <ComboBox x:Name="ModelPicker" HorizontalAlignment="Stretch" PlaceholderText="选择可用的对话模型"
+                                  AutomationProperties.Name="可用模型" Visibility="Collapsed" SelectionChanged="Model_Changed"/>
+                        <CheckBox x:Name="StructuredBox" Content="优先使用结构化译文输出" IsChecked="True"/>
+                        <CheckBox x:Name="SearchBox" Content="允许联网查证术语（取决于服务和模型）"/>
+                        <TextBlock Text="测试使用当前填写的配置，保存后编辑器才会使用它。测试、翻译和搜索可能消耗订阅额度或产生费用。翻译会发送游戏信息及多语言成就文本，结果需人工校对。"
+                                   Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextWrapping="Wrap"/>
+                    </StackPanel>
+                </Border>
+                <StackPanel Orientation="Horizontal" Spacing="8" Margin="0,4,0,0">
+                    <Button Content="保存 AI 设置" Style="{StaticResource AccentButtonStyle}" Click="Save_Click"/>
+                    <Button Content="测试模型（会调用服务）" Click="Test_Click"/>
                 </StackPanel>
             </StackPanel>
-        </Border>
-        <Border Style="{StaticResource SettingsCardStyle}">
-            <StackPanel>
-                <Grid Style="{StaticResource SettingsRowStyle}">
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="*"/>
-                        <ColumnDefinition Width="Auto"/>
-                    </Grid.ColumnDefinitions>
-                    <StackPanel Spacing="3" VerticalAlignment="Center">
-                        <TextBlock Text="API 密钥" Style="{StaticResource BodyStrongTextBlockStyle}"/>
-                        <TextBlock x:Name="KeyStatus" Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextWrapping="Wrap"/>
-                    </StackPanel>
-                    <PasswordBox Grid.Column="1" x:Name="KeyBox" Width="260" VerticalAlignment="Center" PlaceholderText="留空保留已保存密钥" AutomationProperties.Name="AI API 密钥"/>
-                </Grid>
-                <TextBlock Margin="20,0,20,16" Text="仅当前 Windows 用户可解密。更换服务地址或接口类型时需重新填写。" Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextWrapping="Wrap"/>
-            </StackPanel>
-        </Border>
-        <Border Style="{StaticResource SettingsCardStyle}">
-            <StackPanel Padding="20,16" Spacing="8">
-                <CheckBox x:Name="StructuredBox" Content="优先使用结构化译文输出" IsChecked="True"/>
-                <CheckBox x:Name="SearchBox" Content="允许联网查证术语（Responses / Anthropic）"/>
-                <TextBlock Text="调用和搜索可能产生费用，仅向所选服务发送游戏信息及多语言成就文本。生成结果需人工校对。" Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextWrapping="Wrap"/>
-            </StackPanel>
-        </Border>
-        <StackPanel Orientation="Horizontal" Spacing="8" Margin="0,4,0,0">
-            <Button Content="保存 AI 设置" Click="Save_Click"/>
-            <Button Content="清除密钥" Click="Clear_Click"/>
-            <Button x:Name="TestButton" Content="测试模型（会调用 API）" Click="Test_Click"/>
-        </StackPanel>
+        </ContentControl>
+        <Button x:Name="CancelButton" Visibility="Collapsed" Content="取消" Click="Cancel_Click"/>
         <TextBlock x:Name="StatusText" Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextWrapping="Wrap"/>
     </StackPanel>
 </UserControl>

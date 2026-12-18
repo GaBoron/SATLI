@@ -11,6 +11,8 @@ The Windows desktop interface uses the following dependencies:
 - Microsoft Windows App SDK — MIT License
 - Microsoft Windows SDK Build Tools — MIT License
 - CommunityToolkit.Mvvm — MIT License
+- [Microsoft IdentityModel](https://github.com/AzureAD/azure-activedirectory-identitymodel-extensions-for-dotnet) (Microsoft, 8.19.1) — MIT License, used to validate OpenID Connect ID tokens
+- [Microsoft.Bcl.Cryptography](https://github.com/dotnet/runtime) (Microsoft, 10.0.16) — MIT License, cryptographic support for IdentityModel
 - Markdig — BSD 2-Clause License; used to render GitHub Release Markdown
 
 ### Distribution packaging
@@ -23,6 +25,12 @@ SATLI's command core and shared business logic are implemented with .NET and run
 inside the desktop application. A separate command-line host is available in the
 source tree for development and automation and is not included in desktop packages.
 No Python runtime, Dulwich, urllib3, or Git installation is included or required.
+
+### Optional AI services
+
+SATLI can send translation requests to a service the user selects. Each provider's terms and usage limits apply.
+The optional [GitHub Copilot CLI](https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-command-reference)
+integration uses a separately installed client. SATLI does not distribute that client or any model weights.
 
 ### Steam display integration
 

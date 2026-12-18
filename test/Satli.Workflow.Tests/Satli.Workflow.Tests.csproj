@@ -9,9 +9,17 @@
   </PropertyGroup>
   <ItemGroup>
     <PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.0.1" />
+    <PackageReference Include="Microsoft.IdentityModel.JsonWebTokens" Version="8.19.1" />
+    <PackageReference Include="Microsoft.Bcl.Cryptography" Version="10.0.16" />
+    <PackageReference Include="System.Security.Cryptography.ProtectedData" Version="10.0.9" />
     <PackageReference Include="xunit" Version="2.9.3" />
     <PackageReference Include="xunit.runner.visualstudio" Version="3.1.5" PrivateAssets="all" />
     <ProjectReference Include="../../src/Satli.Core/Satli.Core.csproj" />
+    <Compile Include="../../src/Satli.Gui/Models/AiSettings.cs" Link="AiSettings.cs" />
+    <Compile Include="../../src/Satli.Gui/Services/AiTranslationSettings.cs" Link="AiTranslationSettings.cs" />
+    <Compile Include="../../src/Satli.Gui/Services/ProtectedDataMigration.cs" Link="ProtectedDataMigration.cs" />
+    <Compile Include="../../src/Satli.Gui/Services/OpenAiPlanAccounts.cs" Link="OpenAiPlanAccounts.cs" />
+    <Compile Include="../../src/Satli.Gui/Services/OpenAiPlanAuthorization.cs" Link="OpenAiPlanAuthorization.cs" />
     <Compile Include="../../src/Satli.Gui/Services/SteamMutationWorkflow.cs" Link="SteamMutationWorkflow.cs" />
     <Compile Include="../../src/Satli.Gui/Services/SteamProcessController.cs" Link="SteamProcessController.cs" />
     <Compile Include="../../src/Satli.Gui/Services/LiteComponentSetupWorkflow.cs" Link="LiteComponentSetupWorkflow.cs" />

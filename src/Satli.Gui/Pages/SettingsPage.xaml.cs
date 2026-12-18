@@ -78,7 +78,7 @@ public sealed partial class SettingsPage : Page
         _ = RefreshLiteDescriptionAsync();
     }
 
-    private async Task ApplySettingsAsync()
+    private async Task ApplySettingsAsync(bool savingAi = false)
     {
         await _settingsGate.WaitAsync();
         try
@@ -105,16 +105,16 @@ public sealed partial class SettingsPage : Page
                 Network = NetworkSettingsEditor.ReadSettings(),
                 DownloadSources = DownloadSourceSettingsEditor.ReadSettings(),
                 SteamLibrary = SteamLibrarySettingsEditor.ReadSettings(),
-                Ai = AiSettingsEditor.ReadSettings(),
+                Ai = savingAi ? AiSettingsEditor.ReadSettings() : ViewModel.Settings.Ai,
             });
             SteamLibrarySettingsEditor.MarkSaved(ViewModel.Settings.SteamLibrary);
-            AiSettingsEditor.ReportSaved(true);
+            if (savingAi) AiSettingsEditor.ReportSaved(true);
             RefreshDirectoryLabels();
             _ = RefreshLiteDescriptionAsync();
         }
         catch (Exception exception)
         {
-            AiSettingsEditor.ReportSaved(false);
+            if (savingAi) AiSettingsEditor.ReportSaved(false);
             _ = App.Logs.WriteExceptionDetailsAsync("设置", exception);
             ViewModel.ShowInfo($"无法应用设置：{exception.Message}", InfoBarSeverity.Error);
         }
@@ -126,7 +126,7 @@ public sealed partial class SettingsPage : Page
 
     private async void AiSettingsEditor_SettingsChanged(object? sender, EventArgs e)
     {
-        if (!_isInitializing) await ApplySettingsAsync();
+        if (!_isInitializing) await ApplySettingsAsync(savingAi: true);
     }
 
     private async void CheckForUpdates_Click(object sender, RoutedEventArgs e)
@@ -276,7 +276,7 @@ public sealed partial class SettingsPage : Page
         var level = (LogLevelBox.SelectedItem as ComboBoxItem)?.Tag?.ToString();
         LogLevelDescriptionText.Text = level switch
         {
-            "detailed" => "包含基础日志，并增加 App ID、游戏名、语言、数量、文件名、工程与 AI 生成结果摘要、界面资源加载结果、逐项事件、后台预加载与并行准备耗时和异常类型；不记录 AI 密钥、请求或回复正文。",
+            "detailed" => "包含基础日志，并增加 App ID、游戏名、语言、数量、文件名、工程与 AI 生成结果摘要、界面资源加载结果、逐项事件、后台预加载与并行准备耗时和异常类型。不记录 AI 密钥、授权凭据、请求或回复正文。",
             "debug" => "包含详细日志，并记录参数、CLI 事件摘要、标准错误、耗时、完整路径、异常堆栈和运行环境；不记录译文正文，重启后自动恢复为“详细”。",
             _ => "记录各功能的关键开始与结果、用户取消、警告和错误摘要，包括导出和发送前的 JSON 校验、本地译文发送、Millennium 与 lite 安装、旧方式安装开关、旧桥迁移、连接及请求结果；不记录译文正文。",
         };

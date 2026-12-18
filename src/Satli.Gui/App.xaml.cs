@@ -32,6 +32,8 @@ public partial class App : Application
     /// </summary>
     public static Microsoft.UI.Dispatching.DispatcherQueue DispatcherQueue { get; private set; } = null!;
     public static LogService Logs { get; } = new();
+    internal static OpenAiPlanAccounts AiAccounts { get; } = new(Path.Combine(
+        SettingsService.DefaultDataDirectory, "ai-plan.dat"));
     internal static GameInventoryPreloader InventoryPreloader { get; } = new(logs: Logs);
     public static MainViewModel ViewModel { get; } = new();
 

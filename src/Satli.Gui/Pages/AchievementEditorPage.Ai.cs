@@ -41,12 +41,28 @@ public sealed partial class AchievementEditorPage
             }
             var retryOnly = new CheckBox { Content = "仅生成尚无有效待审结果的项目", IsChecked = proposals.Count > 0 };
             var content = new StackPanel { Spacing = 12 };
+            var profile = App.ViewModel.Settings.Ai;
+            var provider = AiProvider.Find(profile.Protocol, profile.Endpoint);
+            var service = provider.IsCustom && Uri.TryCreate(profile.Endpoint, UriKind.Absolute, out var uri)
+                ? uri.IdnHost : provider.Name;
             content.Children.Add(new TextBlock
             {
                 Text = $"目标语言：{_targetLanguage}；成就：{sources.Length}；已有待审结果：{proposals.Count}。\n"
-                    + "将向设置中的服务发送游戏名、App ID、API ID 和所有实际可用语言文本，可能产生费用。生成结果仅供人工校对。",
+                    + "翻译内容包含游戏名、App ID、API ID 和所有可用语言文本。模型可能消耗订阅额度或产生费用，译文需人工校对。",
                 TextWrapping = TextWrapping.Wrap,
             });
+            var mode = new ComboBox
+            {
+                Header = "翻译方式", HorizontalAlignment = HorizontalAlignment.Stretch,
+                ItemsSource = new[] { $"直接发送至 {service} · {profile.Model}", "手动复制到聊天应用，再粘贴回复" },
+                SelectedIndex = App.ViewModel.Settings.Offline || string.IsNullOrEmpty(profile.Model) ? 1 : 0,
+            };
+            content.Children.Add(mode);
+            var usage = new HyperlinkButton
+            {
+                Content = "使用 ChatGPT 订阅 · 管理用量", NavigateUri = new Uri("https://chatgpt.com/settings/usage"),
+            };
+            if (provider.IsPlan) content.Children.Add(usage);
             content.Children.Add(retryOnly);
             var choice = new ContentDialog
             {
@@ -54,16 +70,40 @@ public sealed partial class AchievementEditorPage
                 PrimaryButtonText = "生成参考译文", SecondaryButtonText = proposals.Count > 0 ? "查看待审结果" : "",
                 CloseButtonText = "取消", DefaultButton = ContentDialogButton.Close,
             };
+            void UpdateMode()
+            {
+                choice.PrimaryButtonText = mode.SelectedIndex == 1 ? "准备提示词" : "生成参考译文";
+                choice.IsPrimaryButtonEnabled = mode.SelectedIndex == 1 || !App.ViewModel.Settings.Offline;
+                usage.Visibility = mode.SelectedIndex == 1 ? Visibility.Collapsed : Visibility.Visible;
+            }
+            UpdateMode();
+            mode.SelectionChanged += (_, _) => UpdateMode();
             var selected = await choice.ShowAsync();
             if (selected == ContentDialogResult.None) return;
             var errors = new Dictionary<string, string>();
-            if (selected == ContentDialogResult.Primary)
+            var requested = sources.Where(row => retryOnly.IsChecked != true || !proposals.ContainsKey(row.ApiName)).ToArray();
+            if (selected == ContentDialogResult.Primary && mode.SelectedIndex == 1)
+            {
+                await App.Logs.WriteAsync("信息", "AI 翻译", $"开始手动翻译。项目={requested.Length}。");
+                var completed = 0;
+                foreach (var batch in AiTranslationClient.PrepareBatches(_inspection.AppId, _inspection.GameName, _targetLanguage, requested))
+                {
+                    var result = await AiChatDialog.ShowAsync(XamlRoot, batch, _targetLanguage, completed, requested.Length);
+                    if (result is null) break;
+                    foreach (var pair in result.Translations) proposals[pair.Key] = pair.Value;
+                    foreach (var pair in result.Errors) errors[pair.Key] = pair.Value;
+                    await store.SaveAsync(proposals, references.Values.ToArray());
+                    completed += batch.Rows.Count;
+                }
+                var status = completed == requested.Length ? "完成" : "已取消";
+                await App.Logs.WriteAsync("信息", "AI 翻译", $"手动翻译{status}。已处理={completed}，失败={errors.Count}。");
+            }
+            else if (selected == ContentDialogResult.Primary)
             {
                 if (App.ViewModel.Settings.Offline) throw new InvalidOperationException();
-                var options = AiTranslationSettings.Options(App.ViewModel.Settings.Ai);
-                var key = AiTranslationSettings.Key(App.ViewModel.Settings.Ai);
+                var options = AiTranslationSettings.Options(profile);
+                var key = AiTranslationSettings.Key(profile);
                 AiTranslationClient.ValidateOptions(options, key);
-                var requested = sources.Where(row => retryOnly.IsChecked != true || !proposals.ContainsKey(row.ApiName)).ToArray();
                 if (requested.Length > 0)
                 {
                     using var cancel = new CancellationTokenSource();
@@ -80,7 +120,7 @@ public sealed partial class AchievementEditorPage
                     try
                     {
                         using var client = NetworkHttpClientFactory.Create(App.ViewModel.Settings.Network, allowAutoRedirect: false);
-                        await Task.Run(() => new AiTranslationClient(client).TranslateAsync(options, key,
+                        await Task.Run(() => AiTranslationSettings.Client(client, profile, App.AiAccounts).TranslateAsync(options, key,
                             _inspection.AppId, _inspection.GameName, _targetLanguage, requested,
                             async (result, progress) =>
                             {
