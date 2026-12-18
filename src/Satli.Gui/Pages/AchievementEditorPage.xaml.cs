@@ -5,6 +5,7 @@ using Satli_Gui.Models;
 using Satli_Gui.Services;
 using Satli.Core.TranslationProjects;
 using Microsoft.UI.Xaml;
+using Satli_Gui.Localization;
 
 namespace Satli_Gui.Pages;
 
@@ -50,7 +51,7 @@ public sealed partial class AchievementEditorPage : Page
         if (_game is null)
         {
             SetBusyState(false);
-            App.ViewModel.ShowInfo("无法打开成就编辑器：缺少游戏信息。", InfoBarSeverity.Error);
+            App.ViewModel.ShowInfo(UiText.Get("AchievementEditorMissingGame"), InfoBarSeverity.Error);
             return;
         }
         Frame.Navigating += Frame_Navigating;
@@ -79,17 +80,17 @@ public sealed partial class AchievementEditorPage : Page
 
     private async Task LoadCoreAsync()
     {
-        var game = _game ?? throw new InvalidOperationException("缺少待编辑游戏。");
+        var game = _game ?? throw new InvalidOperationException(UiText.Get("NoGameToEdit"));
         if (_inspection is not null)
             foreach (var row in _inspection.Rows) row.PropertyChanged -= Row_PropertyChanged;
         _inspection = _project is null ? await _editor.InspectAsync(game)
             : await Task.Run(() => TranslationProjectService.Inspect(_project));
         _changingLanguage = true;
-        TitleText.Text = $"编辑 {game.GameName}";
+        TitleText.Text = UiText.Format("EditGameFormat", game.GameName);
         MetadataText.Text =
-            $"App ID {_game.AppId} · {_inspection.Rows.Count} 个成就 · " + (_project is null ? "本地 BIN" :
-                $"JSON 工程 · {_project.VariantId} · 来源：{_project.Source} · 获取于 {_project.RetrievedAt.ToLocalTime():g}");
-        SaveButton.Label = _project is null ? "保存到本机" : "保存草稿";
+            UiText.Format("AchievementEditorSummary", _game.AppId, _inspection.Rows.Count) + (_project is null ? UiText.Get("LocalBin") :
+                UiText.Format("JsonProjectSourceSummary", _project.VariantId, _project.Source, _project.RetrievedAt.ToLocalTime()));
+        SaveButton.Label = _project is null ? UiText.Get("SaveLocally") : UiText.Get("SaveDraft");
         SaveButton.IsEnabled = _project is not null || App.ViewModel.Settings.UseLegacyBinInstallation;
         ToolTipService.SetToolTip(SaveButton, _project is null && !SaveButton.IsEnabled
             ? LegacyBinInstallation.LockedMessage : null);
@@ -138,7 +139,7 @@ public sealed partial class AchievementEditorPage : Page
         }
         catch (Exception exception)
         {
-            App.ViewModel.ShowInfo($"无法读取成就草稿：{exception.Message}", InfoBarSeverity.Warning);
+            App.ViewModel.ShowInfo(UiText.Format("DraftReadFailed", exception.Message), InfoBarSeverity.Warning);
             await App.Logs.WriteExceptionDetailsAsync("成就草稿", exception);
             return;
         }
@@ -152,8 +153,8 @@ public sealed partial class AchievementEditorPage : Page
             App.ViewModel.ShowInfo(compatibilityError, InfoBarSeverity.Warning);
             return;
         }
-        if (draft.Version == 1 && !await ConfirmAsync("恢复旧版草稿",
-                $"发现 {draft.TargetLanguage} 的旧版草稿。源文件与 API ID 已核对，但旧版未记录 Variant。是否恢复？", "恢复草稿"))
+        if (draft.Version == 1 && !await ConfirmAsync(UiText.Get("RecoverLegacyDraft"),
+                UiText.Format("LegacyDraftHasNoVariant", draft.TargetLanguage), UiText.Get("RestoreDraft")))
             return;
 
         _changingLanguage = true;
@@ -168,7 +169,7 @@ public sealed partial class AchievementEditorPage : Page
         }
         _changingLanguage = false;
         App.ViewModel.ShowInfo(
-            $"已恢复 {_targetLanguage} 草稿（保存于 {draft.SavedAt.ToLocalTime():g}）。",
+            UiText.Format("DraftRestored", _targetLanguage, draft.SavedAt.ToLocalTime()),
             InfoBarSeverity.Informational);
     }
 

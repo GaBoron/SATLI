@@ -55,7 +55,8 @@ public sealed class AiTranslationClient(HttpClient client, Func<CancellationToke
             token.ThrowIfCancellationRequested();
             try
             {
-                onActivity?.Invoke(new($"正在提交批次（{output.Count + errors.Count}/{rows.Count} 项已处理）"));
+                onActivity?.Invoke(new(AiStreamStage.Submitting,
+                    Processed: output.Count + errors.Count, Total: rows.Count));
                 var response = await GenerateAsync(options, apiKey, item.Context, batch, targetLanguage, token, onActivity);
                 searchUsed |= response.SearchUsed;
                 foreach (var reference in response.References) references.TryAdd(reference.Url, reference);
@@ -118,7 +119,7 @@ public sealed class AiTranslationClient(HttpClient client, Func<CancellationToke
     {
         if (options.Protocol == "copilot-cli")
         {
-            activity?.Invoke(new("正在等待 GitHub Copilot CLI 返回译文"));
+            activity?.Invoke(new(AiStreamStage.WaitingForClient));
             var answer = await CopilotTranslation.GenerateAsync(options.Endpoint, options.Model, Instructions + "\n\n" + context, token);
             return (answer, false, []);
         }
@@ -164,14 +165,14 @@ public sealed class AiTranslationClient(HttpClient client, Func<CancellationToke
                 if (response.StatusCode is HttpStatusCode.BadRequest or HttpStatusCode.UnprocessableEntity && summary)
                 {
                     summary = false;
-                    activity?.Invoke(new("接口拒绝可选参数，正在尝试不请求摘要的兼容模式"));
+                    activity?.Invoke(new(AiStreamStage.RetryWithoutSummary));
                     continue;
                 }
                 if (response.StatusCode is HttpStatusCode.BadRequest or HttpStatusCode.UnprocessableEntity
                     && options.Protocol == "chat" && structured && !jsonObject)
                 {
                     jsonObject = true;
-                    activity?.Invoke(new("正在尝试 JSON 对象模式"));
+                    activity?.Invoke(new(AiStreamStage.RetryJson));
                     continue;
                 }
                 if (response.StatusCode is HttpStatusCode.BadRequest or HttpStatusCode.UnprocessableEntity && (search || structured))
@@ -179,13 +180,13 @@ public sealed class AiTranslationClient(HttpClient client, Func<CancellationToke
                     // Optional capabilities may be rejected by compatible endpoints. Retry without them, on the same endpoint.
                     search = false;
                     structured = false;
-                    activity?.Invoke(new("接口不支持可选能力，使用基础模式重试"));
+                    activity?.Invoke(new(AiStreamStage.RetryBasic));
                     continue;
                 }
                 if (response.StatusCode is HttpStatusCode.BadRequest or HttpStatusCode.UnprocessableEntity && streaming && !plan)
                 {
                     streaming = false;
-                    activity?.Invoke(new("接口未支持流式响应，等待完整结果"));
+                    activity?.Invoke(new(AiStreamStage.WaitingForReply));
                     continue;
                 }
                 if (plan && (int)response.StatusCode == 429)
@@ -193,7 +194,7 @@ public sealed class AiTranslationClient(HttpClient client, Func<CancellationToke
                 if (attempt < 2 && ((int)response.StatusCode == 429 || (int)response.StatusCode >= 500))
                 {
                     var delay = response.Headers.RetryAfter?.Delta ?? TimeSpan.FromSeconds(2 << attempt);
-                    activity?.Invoke(new("服务限流或暂不可用，正在等待重试"));
+                    activity?.Invoke(new(AiStreamStage.WaitingToRetry));
                     await Task.Delay(TimeSpan.FromSeconds(Math.Clamp(delay.TotalSeconds, 1, 15)), token);
                     continue;
                 }

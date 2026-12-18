@@ -1,4 +1,5 @@
 using System.IO.Pipes;
+using Satli_Gui.Localization;
 
 namespace Satli_Gui.Services;
 
@@ -54,7 +55,7 @@ internal static class ElevatedCliWorker
             response = new ElevatedCliResponse(
                 -1,
                 [],
-                $"管理员工作进程执行失败：{exception.Message}",
+                UiText.Format("ElevatedWorkerFailed", exception.Message),
                 diagnostics);
         }
         await ElevatedCliProtocol.WriteResponseAsync(pipe, response);

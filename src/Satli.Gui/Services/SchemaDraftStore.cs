@@ -1,6 +1,7 @@
 using System.Text.Json;
 using System.Text.RegularExpressions;
 using Satli_Gui.Models;
+using Satli_Gui.Localization;
 
 namespace Satli_Gui.Services;
 
@@ -42,7 +43,7 @@ public sealed class SchemaDraftStore
         if (draftRows.Length != draftRows.Select(row => row.ApiName).Distinct().Count()
             || draftRows.Any(row => string.IsNullOrWhiteSpace(row.ApiName)))
         {
-            throw new InvalidDataException("草稿包含空白或重复的成就 API ID。");
+            throw new InvalidDataException(UiText.Get("DraftDuplicateOrBlankIds"));
         }
         var draft = new SchemaDraft(
             CurrentVersion,
@@ -77,7 +78,7 @@ public sealed class SchemaDraftStore
         if (!File.Exists(path))
         {
             if (Directory.Exists(_directory) && Directory.EnumerateFiles(_directory, $"{appId}-*.json").Any())
-                throw new InvalidDataException("没有与当前来源、Variant 和目标语言匹配的草稿。其他草稿保留，未自动套用。");
+                throw new InvalidDataException(UiText.Get("NoMatchingDraft"));
             return null;
         }
         try
@@ -87,7 +88,7 @@ public sealed class SchemaDraftStore
             if (draft is null || draft.Version is not (1 or CurrentVersion) || draft.AppId != appId
                 || (draft.Version == CurrentVersion && (draft.VariantId != inspection.VariantId || draft.TargetLanguage != language)))
             {
-                throw new InvalidDataException("草稿版本或 App ID 无效。");
+                throw new InvalidDataException(UiText.Get("DraftInvalidVersionOrId"));
             }
             ValidateLanguage(draft.TargetLanguage);
             foreach (var row in draft.Rows)
@@ -99,7 +100,7 @@ public sealed class SchemaDraftStore
         }
         catch (JsonException exception)
         {
-            throw new InvalidDataException("草稿 JSON 已损坏。", exception);
+            throw new InvalidDataException(UiText.Get("DraftJsonCorrupt"), exception);
         }
     }
 
@@ -121,20 +122,20 @@ public sealed class SchemaDraftStore
                 inspection.SourceSha256,
                 StringComparison.OrdinalIgnoreCase))
         {
-            return "本地 schema 已变化，旧草稿未自动加载。";
+            return UiText.Get("DraftSchemaChanged");
         }
         var expected = inspection.Rows.Select(row => row.ApiName).ToHashSet(StringComparer.Ordinal);
         var actual = draft.Rows.Select(row => row.ApiName).ToHashSet(StringComparer.Ordinal);
         return expected.SetEquals(actual) && actual.Count == draft.Rows.Count
             ? null
-            : "草稿的成就 ID 集合与当前 schema 不一致，未自动加载。";
+            : UiText.Get("DraftAchievementIdsChanged");
     }
 
     private string DraftPath(string appId)
     {
         if (string.IsNullOrWhiteSpace(appId) || appId.Any(character => !char.IsAsciiDigit(character)))
         {
-            throw new ArgumentException("草稿 App ID 无效。", nameof(appId));
+            throw new ArgumentException(UiText.Get("DraftInvalidAppId"), nameof(appId));
         }
         return Path.Combine(_directory, $"{appId}.json");
     }
@@ -153,7 +154,7 @@ public sealed class SchemaDraftStore
         var language = value.Trim().ToLowerInvariant();
         if (!LanguagePattern.IsMatch(language) || language is "token" or "tokens")
         {
-            throw new ArgumentException($"无效的 Steam 语言代码：{value}");
+            throw new ArgumentException(UiText.Format("InvalidSteamLanguageCode", value));
         }
         return language;
     }
@@ -163,7 +164,7 @@ public sealed class SchemaDraftStore
         if (value.Any(character => character is '\0' or '\r' or '\n' or '\t'
                                    || char.IsControl(character)))
         {
-            throw new ArgumentException($"{apiName} 的{label}包含控制字符。");
+            throw new ArgumentException(UiText.Format("DraftFieldControlCharacters", apiName, label));
         }
         return value;
     }

@@ -3,6 +3,7 @@ using System.Text.Json;
 using System.Text.RegularExpressions;
 using System.Xml.Linq;
 using Satli_Gui.Models;
+using Satli_Gui.Localization;
 
 namespace Satli_Gui.Services;
 
@@ -115,9 +116,9 @@ public sealed class UpdateService
 
         if (metadata is null)
         {
-            var reason = failures.LastOrDefault()?.Message ?? "所有更新来源都没有返回有效版本信息。";
+            var reason = failures.LastOrDefault()?.Message ?? UiText.Get("UpdateSourcesNoVersion");
             throw new HttpRequestException(
-                $"无法从 GitHub Releases 页面、发布订阅或 API 获取更新信息：{reason}");
+                UiText.Format("GitHubUpdateSourcesUnavailable", reason));
         }
 
         var releasePage = metadata.ReleasePage;
@@ -125,7 +126,7 @@ public sealed class UpdateService
         Version latestVersion;
         if (!TryParseVersion(tag, out latestVersion))
         {
-            throw new InvalidDataException("GitHub Release 返回了无效的三段版本标签。");
+            throw new InvalidDataException(UiText.Get("GitHubReleaseInvalidVersion"));
         }
 
         var isAvailable = latestVersion > Normalize(_currentVersion);
@@ -137,8 +138,8 @@ public sealed class UpdateService
         var installer = installerAsset?.Download
             ?? new Uri($"{RepositoryUrl}/releases/download/{tag}/{installerName}");
         var message = isAvailable
-            ? $"发现新版本 v{latestText}。"
-            : $"当前已是最新版本 v{currentText}。";
+            ? UiText.Format("UpdateFoundSentence", latestText)
+            : UiText.Format("AlreadyUpToDate", currentText);
         return new UpdateCheckResult(
             isAvailable,
             currentText,
@@ -146,7 +147,7 @@ public sealed class UpdateService
             releasePage,
             installer,
             string.IsNullOrWhiteSpace(metadata.ReleaseNotes)
-                ? "暂时无法读取此版本的发布说明，请打开发布页查看。"
+                ? UiText.Get("ReleaseNotesReadFailed")
                 : metadata.ReleaseNotes,
             message);
     }
@@ -172,14 +173,14 @@ public sealed class UpdateService
         }
         catch (OperationCanceledException) when (!cancellationToken.IsCancellationRequested)
         {
-            throw new TimeoutException($"{endpoint.Host} 响应更新检查超时。");
+            throw new TimeoutException(UiText.Format("UpdateCheckEndpointTimeout", endpoint.Host));
         }
         using (response)
         {
             if (response.StatusCode is HttpStatusCode.Forbidden or HttpStatusCode.TooManyRequests)
             {
                 throw new HttpRequestException(
-                    "GitHub 更新来源暂时拒绝了更新请求，请稍后重试。",
+                    UiText.Get("GitHubUpdateTemporarilyRefused"),
                     null,
                     response.StatusCode);
             }
@@ -295,14 +296,14 @@ public sealed class UpdateService
         if (!update.IsUpdateAvailable
             || update.InstallerDownload is null)
         {
-            throw new InvalidOperationException("当前更新信息不包含可下载的安装程序。");
+            throw new InvalidOperationException(UiText.Get("UpdateHasNoInstaller"));
         }
 
         var fileName = Path.GetFileName(update.InstallerDownload.LocalPath);
         var expectedName = $"SATLI-Setup-v{update.LatestVersion}.exe";
         if (!fileName.Equals(expectedName, StringComparison.OrdinalIgnoreCase))
         {
-            throw new InvalidDataException($"安装程序文件名无效：{fileName}");
+            throw new InvalidDataException(UiText.Format("InvalidInstallerFilename", fileName));
         }
         Directory.CreateDirectory(_updateDirectory);
         var destination = Path.Combine(_updateDirectory, fileName);
@@ -320,7 +321,7 @@ public sealed class UpdateService
             var total = response.Content.Headers.ContentLength;
             if (total is > MaximumInstallerBytes)
             {
-                throw new InvalidDataException("安装程序超过 1 GiB 安全上限。");
+                throw new InvalidDataException(UiText.Get("InstallerTooLarge"));
             }
             long received = 0;
             {
@@ -343,7 +344,7 @@ public sealed class UpdateService
                     received += count;
                     if (received > MaximumInstallerBytes)
                     {
-                        throw new InvalidDataException("安装程序超过 1 GiB 安全上限。");
+                        throw new InvalidDataException(UiText.Get("InstallerTooLarge"));
                     }
                     await target.WriteAsync(buffer.AsMemory(0, count), cancellationToken);
                     if (total is > 0)
@@ -356,7 +357,7 @@ public sealed class UpdateService
             if (total is >= 0 && received != total.Value)
             {
                 throw new InvalidDataException(
-                    $"安装程序下载不完整：预期 {total.Value} 字节，实际 {received} 字节。");
+                    UiText.Format("InstallerIncompleteDownload", total.Value, received));
             }
             File.Move(partial, destination, overwrite: true);
             progress?.Report(1);

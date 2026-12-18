@@ -4,6 +4,7 @@ using Satli.Core.Formats;
 using Satli.Core.TranslationProjects;
 using Satli_Gui.Services;
 using Satli_Gui.Controls;
+using Satli_Gui.Localization;
 
 namespace Satli_Gui.Pages;
 
@@ -39,40 +40,45 @@ public sealed partial class AchievementEditorPage
                 }
                 catch { proposals.Remove(pair.Key); }
             }
-            var retryOnly = new CheckBox { Content = "仅生成尚无有效待审结果的项目", IsChecked = proposals.Count > 0 };
+            var retryOnly = new CheckBox { Content = UiText.Get("AiOnlyMissingProposals"), IsChecked = proposals.Count > 0 };
             var content = new StackPanel { Spacing = 12 };
             var profile = App.ViewModel.Settings.Ai;
             var provider = AiProvider.Find(profile.Protocol, profile.Endpoint);
             var service = provider.IsCustom && Uri.TryCreate(profile.Endpoint, UriKind.Absolute, out var uri)
-                ? uri.IdnHost : provider.Name;
+                ? uri.IdnHost : AiProviderText.Name(provider);
             content.Children.Add(new TextBlock
             {
-                Text = $"目标语言：{_targetLanguage}；成就：{sources.Length}；已有待审结果：{proposals.Count}。\n"
-                    + "翻译内容包含游戏名、App ID、API ID 和所有可用语言文本。模型可能消耗订阅额度或产生费用，译文需人工校对。",
+                Text = UiText.Format("AiContextSummary", _targetLanguage, sources.Length, proposals.Count)
+                    + UiText.Get("AiConsentText"),
                 TextWrapping = TextWrapping.Wrap,
             });
             var mode = new ComboBox
             {
-                Header = "翻译方式", HorizontalAlignment = HorizontalAlignment.Stretch,
-                ItemsSource = new[] { $"直接发送至 {service} · {profile.Model}", "手动复制到聊天应用，再粘贴回复" },
+                Header = UiText.Get("AiMethod"), HorizontalAlignment = HorizontalAlignment.Stretch,
+                ItemsSource = new[]
+                {
+                    UiText.Format("AiSendDirect", service, profile.Model),
+                    UiText.Get("AiManualMethod"),
+                },
                 SelectedIndex = App.ViewModel.Settings.Offline || string.IsNullOrEmpty(profile.Model) ? 1 : 0,
             };
             content.Children.Add(mode);
             var usage = new HyperlinkButton
             {
-                Content = "使用 ChatGPT 订阅 · 管理用量", NavigateUri = new Uri("https://chatgpt.com/settings/usage"),
+                Content = UiText.Get("AiManageUsage"),
+                NavigateUri = new Uri("https://chatgpt.com/settings/usage"),
             };
             if (provider.IsPlan) content.Children.Add(usage);
             content.Children.Add(retryOnly);
             var choice = new ContentDialog
             {
-                XamlRoot = XamlRoot, Title = "AI 翻译", Content = content,
-                PrimaryButtonText = "生成参考译文", SecondaryButtonText = proposals.Count > 0 ? "查看待审结果" : "",
-                CloseButtonText = "取消", DefaultButton = ContentDialogButton.Close,
+                XamlRoot = XamlRoot, Title = UiText.Get("AITranslation"), Content = content,
+                PrimaryButtonText = UiText.Get("AiGenerateSuggestions"), SecondaryButtonText = proposals.Count > 0 ? UiText.Get("AiViewSuggestions") : "",
+                CloseButtonText = UiText.Get("Cancel"), DefaultButton = ContentDialogButton.Close,
             };
             void UpdateMode()
             {
-                choice.PrimaryButtonText = mode.SelectedIndex == 1 ? "准备提示词" : "生成参考译文";
+                choice.PrimaryButtonText = mode.SelectedIndex == 1 ? UiText.Get("AiPreparePrompt") : UiText.Get("AiGenerateSuggestions");
                 choice.IsPrimaryButtonEnabled = mode.SelectedIndex == 1 || !App.ViewModel.Settings.Offline;
                 usage.Visibility = mode.SelectedIndex == 1 ? Visibility.Collapsed : Visibility.Visible;
             }
@@ -110,8 +116,8 @@ public sealed partial class AchievementEditorPage
                     using var progressContent = new AiGenerationProgress(requested.Length, XamlRoot.Size.Height);
                     var progressDialog = new ContentDialog
                     {
-                        XamlRoot = XamlRoot, Title = "正在生成 AI 参考译文", Content = progressContent,
-                        CloseButtonText = "取消并保留已完成结果",
+                        XamlRoot = XamlRoot, Title = UiText.Get("AiGeneratingSuggestions"), Content = progressContent,
+                        CloseButtonText = UiText.Get("AiCancelKeepCompleted"),
                     };
                     SizeAiDialog(progressDialog);
                     progressDialog.CloseButtonClick += (_, args) => { args.Cancel = true; cancel.Cancel(); };
@@ -144,7 +150,7 @@ public sealed partial class AchievementEditorPage
                 if (_project is null && (pair.Value.Name.Any(char.IsControl) || pair.Value.Description.Any(char.IsControl)))
                 {
                     proposals.Remove(pair.Key);
-                    errors[pair.Key] = "BIN 文本不能包含换行或控制字符，请重试此项。";
+                    errors[pair.Key] = UiText.Get("AiBinControlCharacters");
                 }
             }
             await store.SaveAsync(proposals, references.Values.ToArray());
@@ -152,7 +158,7 @@ public sealed partial class AchievementEditorPage
         }
         catch
         {
-            App.ViewModel.ShowInfo("AI 翻译未完成。请检查 AI 设置、模型权限及网络；已保存的人工草稿和待审结果保留。", InfoBarSeverity.Warning);
+            App.ViewModel.ShowInfo(UiText.Get("AiGenerationIncomplete"), InfoBarSeverity.Warning);
             await App.Logs.WriteAsync("警告", "AI 翻译", "生成或预览未完成；未记录请求、回复或密钥。");
         }
         finally
@@ -171,23 +177,23 @@ public sealed partial class AchievementEditorPage
         {
             var value = proposals[row.ApiName];
             return new AiPreviewItem(row.ApiName, value,
-                $"{row.ApiName}\n名称：{row.TargetName} → {value.Name}\n说明：{row.TargetDescription} → {value.Description}");
+                UiText.Format("AiSuggestionEntry", row.ApiName, row.TargetName, value.Name, row.TargetDescription, value.Description));
         }).ToArray();
         var content = new StackPanel { Spacing = 12 };
         content.Children.Add(new TextBlock
         {
-            Text = $"有效待审 {proposals.Count} 项；本轮失败 {errors.Count} 项。AI 生成不等于已审校。\n"
-                + "“填充空白”逐字段保留已有文本；“覆盖选中项”只替换下方选中的成就。取消会保留待审结果。",
+            Text = UiText.Format("AiSuggestionTotals", proposals.Count, errors.Count)
+                + UiText.Get("AiApplySuggestionsHelp"),
             TextWrapping = TextWrapping.Wrap,
         });
         content.Children.Add(list);
         if (errors.Count > 0) content.Children.Add(new TextBlock { TextWrapping = TextWrapping.Wrap,
-            Text = string.Join("\n", errors.Take(5).Select(pair => $"{pair.Key}：{pair.Value}")) + "\n再次点击 AI 翻译可重试缺少项目。" });
+            Text = string.Join("\n", errors.Take(5).Select(pair => $"{pair.Key}：{pair.Value}")) + UiText.Get("AiRetryMissing") });
         var referenceList = new StackPanel { Spacing = 4 };
-        referenceList.Children.Add(new TextBlock { Text = "参考网站", FontWeight = Microsoft.UI.Text.FontWeights.SemiBold });
+        referenceList.Children.Add(new TextBlock { Text = UiText.Get("AiSourceWebsites"), FontWeight = Microsoft.UI.Text.FontWeights.SemiBold });
         if (references.Count == 0) referenceList.Children.Add(new TextBlock
         {
-            Text = "服务未返回可核验的网站来源。", TextWrapping = TextWrapping.Wrap,
+            Text = UiText.Get("AiNoVerifiedSources"), TextWrapping = TextWrapping.Wrap,
         });
         foreach (var reference in references)
         {
@@ -205,9 +211,9 @@ public sealed partial class AchievementEditorPage
             HorizontalScrollBarVisibility = ScrollBarVisibility.Disabled });
         var dialog = new ContentDialog
         {
-            XamlRoot = XamlRoot, Title = "审阅 AI 参考译文", Content = content,
-            PrimaryButtonText = proposals.Count > 0 ? "填充空白" : "",
-            SecondaryButtonText = proposals.Count > 0 ? "覆盖选中项" : "", CloseButtonText = "保留待审，暂不填充",
+            XamlRoot = XamlRoot, Title = UiText.Get("AiReviewTitle"), Content = content,
+            PrimaryButtonText = proposals.Count > 0 ? UiText.Get("AiFillBlanks") : "",
+            SecondaryButtonText = proposals.Count > 0 ? UiText.Get("AiReplaceSelected") : "", CloseButtonText = UiText.Get("AiKeepSuggestionsForLater"),
             DefaultButton = ContentDialogButton.Close,
         };
         SizeAiDialog(dialog);

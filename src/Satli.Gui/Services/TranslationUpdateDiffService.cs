@@ -1,4 +1,5 @@
 using Satli_Gui.Models;
+using Satli_Gui.Localization;
 
 namespace Satli_Gui.Services;
 
@@ -15,7 +16,7 @@ public sealed class TranslationUpdateDiffService
         if (duplicateTarget is not null)
         {
             throw new InvalidDataException(
-                $"待安装预览包含重复的 App ID：{duplicateTarget.Key}。拒绝生成更新差异。");
+                UiText.Format("UpdateDiffDuplicateAppId", duplicateTarget.Key));
         }
 
         var targetsByAppId = targetPreviews.ToDictionary(
@@ -27,12 +28,12 @@ public sealed class TranslationUpdateDiffService
             if (!targetsByAppId.TryGetValue(game.AppId, out var target))
             {
                 throw new InvalidDataException(
-                    $"找不到 App ID {game.AppId} 的待更新内容，拒绝继续安装。");
+                    UiText.Format("UpdateDiffMissingAppId", game.AppId));
             }
             if (target.DeletesTarget)
             {
                 throw new InvalidDataException(
-                    $"App ID {game.AppId} 的更新预览意外要求删除目标文件，拒绝继续安装。");
+                    UiText.Format("UpdateDiffUnexpectedDeletion", game.AppId));
             }
 
             var current = await currentPreviewLoader(game);
@@ -43,7 +44,7 @@ public sealed class TranslationUpdateDiffService
             if (!current.AppId.Equals(game.AppId, StringComparison.Ordinal))
             {
                 throw new InvalidDataException(
-                    $"当前内容的 App ID 与游戏 {game.AppId} 不一致，拒绝生成更新差异。");
+                    UiText.Format("UpdateDiffCurrentAppIdMismatch", game.AppId));
             }
 
             results.Add(new TranslationUpdateDiff(

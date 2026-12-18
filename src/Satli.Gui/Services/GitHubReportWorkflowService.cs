@@ -1,5 +1,6 @@
 using Satli_Gui.Models;
 using Windows.System;
+using Satli_Gui.Localization;
 
 namespace Satli_Gui.Services;
 
@@ -20,7 +21,7 @@ public sealed class GitHubReportWorkflowService
     {
         if (!await Launcher.LaunchUriAsync(issueFormUri))
         {
-            throw new InvalidOperationException("系统未能打开 GitHub 文件错误报告草稿。");
+            throw new InvalidOperationException(UiText.Get("GitHubReportDraftOpenFailed"));
         }
     }
 
@@ -32,7 +33,7 @@ public sealed class GitHubReportWorkflowService
             || draft.ErrorType is not ("文件可能过期" or "文件可能不生效")
             || string.IsNullOrWhiteSpace(draft.Reason))
         {
-            throw new ArgumentException("GitHub 报告内容不完整或格式无效。");
+            throw new ArgumentException(UiText.Get("GitHubReportInvalid"));
         }
     }
 

@@ -3,6 +3,7 @@
     x:Class="Satli_Gui.Pages.LocalGamesPage"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:i18n="using:Satli_Gui.Localization"
     xmlns:controls="using:Satli_Gui.Controls"
     xmlns:models="using:Satli_Gui.Models">
     <Grid Padding="32,24,32,16" RowSpacing="16">
@@ -14,8 +15,8 @@
             <RowDefinition Height="Auto" />
         </Grid.RowDefinitions>
         <StackPanel Spacing="4">
-            <TextBlock Text="本地游戏" Style="{StaticResource TitleTextBlockStyle}" />
-            <TextBlock Text="查看本机游戏，或导入 Localizer Skill 生成的标准 BIN/ZIP。" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+            <TextBlock Text="{i18n:Loc Key=LocalGames}" Style="{StaticResource TitleTextBlockStyle}" />
+            <TextBlock Text="{i18n:Loc Key=BrowseLocalGamesOrImportAStandard}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
         </StackPanel>
         <CommandBar Grid.Row="1" DefaultLabelPosition="Right" IsDynamicOverflowEnabled="True">
             <CommandBar.Content>
@@ -26,7 +27,7 @@
                         Height="40"
                         VerticalAlignment="Center"
                         Style="{StaticResource ToolbarSearchBoxStyle}"
-                        PlaceholderText="搜索游戏名称或 App ID"
+                        PlaceholderText="{i18n:Loc Key=SearchByGameNameOrAppID}"
                         QueryIcon="Find"
                         Text="{x:Bind ViewModel.SearchText, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
                     <ComboBox
@@ -38,11 +39,11 @@
                         SelectedItem="{x:Bind ViewModel.SelectedFilterOption, Mode=TwoWay}" />
                 </StackPanel>
             </CommandBar.Content>
-            <AppBarButton Icon="OpenFile" Label="导入本地翻译（BIN）" Click="Import_Click" IsEnabled="{x:Bind Main.Settings.UseLegacyBinInstallation, Mode=OneWay}" ToolTipService.ToolTip="在设置中开启“使用旧方式安装”后解锁" AutomationProperties.Name="旧方式导入本地 BIN 或 ZIP，在设置中解锁" />
-            <AppBarButton Icon="Send" Label="发送文件到 lite" Click="SendLite_Click" AutomationProperties.Name="将本地 BIN 或 ZIP 转换并发送到 SATLI-lite" />
-            <AppBarButton Icon="Download" Label="文件导出为 JSON" Click="ExportJson_Click" AutomationProperties.Name="将 BIN 或 ZIP 导出为独立翻译 JSON" />
-            <AppBarButton Icon="Edit" Label="制作翻译" Click="Localizer_Click" AutomationProperties.Name="打开 Steam Achievement Localizer Skill" />
-            <AppBarButton Icon="Refresh" Label="重新扫描" Click="Refresh_Click" />
+            <AppBarButton Icon="OpenFile" Label="{i18n:Loc Key=ImportLocalTranslationBIN}" Click="Import_Click" IsEnabled="{x:Bind Main.Settings.UseLegacyBinInstallation, Mode=OneWay}" ToolTipService.ToolTip="{i18n:Loc Key=EnableLegacyInstallationInSettingsToUnlock}" AutomationProperties.Name="{i18n:Loc Key=ImportALocalBINOrZIPUsing}" />
+            <AppBarButton Icon="Send" Label="{i18n:Loc Key=SendFileToLite}" Click="SendLite_Click" AutomationProperties.Name="{i18n:Loc Key=ConvertALocalBINOrZIPAnd}" />
+            <AppBarButton Icon="Download" Label="{i18n:Loc Key=ExportFileAsJSON}" Click="ExportJson_Click" AutomationProperties.Name="{i18n:Loc Key=ExportABINOrZIPAsStandalone}" />
+            <AppBarButton Icon="Edit" Label="{i18n:Loc Key=CreateATranslation}" Click="Localizer_Click" AutomationProperties.Name="{i18n:Loc Key=OpenSteamAchievementLocalizerSkill}" />
+            <AppBarButton Icon="Refresh" Label="{i18n:Loc Key=Rescan}" Click="Refresh_Click" />
         </CommandBar>
         <ProgressBar
             Grid.Row="2"
@@ -50,7 +51,7 @@
             IsIndeterminate="{x:Bind ViewModel.Loading.IsIndeterminate, Mode=OneWay}"
             Maximum="{x:Bind ViewModel.Loading.Maximum, Mode=OneWay}"
             Value="{x:Bind ViewModel.Loading.Value, Mode=OneWay}"
-            AutomationProperties.Name="本地游戏加载进度" />
+            AutomationProperties.Name="{i18n:Loc Key=LocalGameLoadingProgress}" />
         <Grid Grid.Row="3">
         <ListView
             ItemsSource="{x:Bind ViewModel.VisibleGames, Mode=OneWay}"
@@ -81,32 +82,32 @@
                                 <Button
                                     Click="ViewAchievements_Click"
                                     Tag="{x:Bind}"
-                                    AutomationProperties.Name="查看本地游戏成就"
+                                    AutomationProperties.Name="{i18n:Loc Key=ViewLocalGameAchievements}"
                                     AutomationProperties.HelpText="{x:Bind GameName}">
                                     <StackPanel Orientation="Horizontal" Spacing="7">
                                         <SymbolIcon Symbol="View" />
-                                        <TextBlock Text="查看成就" VerticalAlignment="Center" />
+                                        <TextBlock Text="{i18n:Loc Key=ViewAchievements}" VerticalAlignment="Center" />
                                     </StackPanel>
                                 </Button>
                                 <Button
                                     Click="RequestTranslation_Click"
                                     Tag="{x:Bind}"
                                     Visibility="{x:Bind TranslationRequestVisibility}"
-                                    AutomationProperties.Name="请求社区翻译"
+                                    AutomationProperties.Name="{i18n:Loc Key=RequestACommunityTranslation}"
                                     AutomationProperties.HelpText="{x:Bind GameName}">
                                     <StackPanel Orientation="Horizontal" Spacing="7">
                                         <FontIcon Glyph="&#xE8F1;" FontSize="15" />
-                                        <TextBlock Text="请求翻译" VerticalAlignment="Center" />
+                                        <TextBlock Text="{i18n:Loc Key=RequestTranslation}" VerticalAlignment="Center" />
                                     </StackPanel>
                                 </Button>
                                 <Button
                                     Click="Edit_Click"
                                     Tag="{x:Bind}"
-                                    AutomationProperties.Name="编辑游戏成就"
+                                    AutomationProperties.Name="{i18n:Loc Key=EditGameAchievements}"
                                     AutomationProperties.HelpText="{x:Bind GameName}">
                                     <StackPanel Orientation="Horizontal" Spacing="7">
                                         <FontIcon Glyph="&#xE70F;" FontSize="15" />
-                                        <TextBlock Text="编辑" VerticalAlignment="Center" />
+                                        <TextBlock Text="{i18n:Loc Key=Edit}" VerticalAlignment="Center" />
                                     </StackPanel>
                                 </Button>
                             </StackPanel>
@@ -122,8 +123,8 @@
                 Spacing="8"
                 Visibility="{x:Bind ViewModel.EmptyStateVisibility, Mode=OneWay}">
                 <FontIcon Glyph="&#xE8FD;" FontSize="32" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
-                <TextBlock Text="当前分类或搜索条件下没有本地游戏" Style="{StaticResource SubtitleTextBlockStyle}" />
-                <TextBlock Text="可调整安装状态或搜索条件。" HorizontalAlignment="Center" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                <TextBlock Text="{i18n:Loc Key=NoLocalGamesMatchThisFilterOr}" Style="{StaticResource SubtitleTextBlockStyle}" />
+                <TextBlock Text="{i18n:Loc Key=ChangeTheInstallationFilterOrSearch}" HorizontalAlignment="Center" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
             </StackPanel>
         </Grid>
         <TextBlock Grid.Row="4" Text="{x:Bind ViewModel.StatusMessage, Mode=OneWay}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Style="{StaticResource CaptionTextBlockStyle}" />

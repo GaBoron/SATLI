@@ -1,4 +1,5 @@
 using Satli_Gui.Models;
+using Satli_Gui.Localization;
 
 namespace Satli_Gui.Services;
 
@@ -25,22 +26,22 @@ public static class DownloadSourceCatalog
         new(
             "jsdelivr",
             "jsDelivr",
-            "多 CDN 分发；GitHub Raw 不可用时备用。",
+            UiText.Get("DownloadSourceMirroredCdn"),
             $"https://cdn.jsdelivr.net/gh/{Repository}@main"),
         new(
             "github",
             "GitHub Raw",
-            "GitHub 官方原始文件；目录更新通常最直接。",
+            UiText.Get("DownloadSourceGitHubRaw"),
             $"https://raw.githubusercontent.com/{Repository}/main"),
         new(
             "jsdelivr-fastly",
             "jsDelivr · Fastly",
-            "jsDelivr 的 Fastly 域名；主域名不可用时备用。",
+            UiText.Get("DownloadSourceFastly"),
             $"https://fastly.jsdelivr.net/gh/{Repository}@main"),
         new(
             "staticdelivr",
             "StaticDelivr",
-            "面向 GitHub 开源文件的全球 CDN。",
+            UiText.Get("DownloadSourceGlobalCdn"),
             $"https://cdn.staticdelivr.com/gh/{Repository}/main"),
     ];
 

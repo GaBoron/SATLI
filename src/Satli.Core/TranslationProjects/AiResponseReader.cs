@@ -4,7 +4,34 @@ using System.Text.Json.Nodes;
 
 namespace Satli.Core.TranslationProjects;
 
-public sealed record AiStreamActivity(string Stage, string SummaryDelta = "", int ReceivedCharacters = 0);
+public enum AiStreamStage
+{
+    Submitting,
+    WaitingForClient,
+    RetryWithoutSummary,
+    RetryJson,
+    RetryBasic,
+    WaitingForReply,
+    WaitingToRetry,
+    Processing,
+    Translating,
+    Reasoning,
+    Summarizing,
+    SearchComplete,
+    Searching,
+    SearchResults,
+    Connected,
+    Validating,
+    ReasoningReceived,
+}
+
+public sealed record AiStreamActivity(
+    AiStreamStage Stage,
+    string SummaryDelta = "",
+    int ReceivedCharacters = 0,
+    int Processed = 0,
+    int Total = 0);
+
 public sealed record AiReference(string Title, string Url)
 {
     public static AiReference? Create(string? title, string? url)
@@ -23,7 +50,7 @@ internal static class AiResponseReader
     {
         if (response.Content.Headers.ContentType?.MediaType != "text/event-stream")
         {
-            activity?.Invoke(new("等待服务返回完整结果（此接口未使用流式响应）"));
+            activity?.Invoke(new(AiStreamStage.WaitingForReply));
             var completeRoot = JsonNode.Parse(await SteamPublicAchievements.ReadLimitedAsync(response, 4 * 1024 * 1024, token))
                 as JsonObject ?? throw new IntegrityException("服务未返回有效对象。");
             EmitCompletedReasoning(completeRoot, protocol, activity);
@@ -53,20 +80,23 @@ internal static class AiResponseReader
                     finished = true;
                 }
                 else if (type is "response.created" or "response.in_progress")
-                    activity?.Invoke(new("服务已接收，正在处理"));
+                    activity?.Invoke(new(AiStreamStage.Processing));
                 else if (type == "response.output_text.delta")
                 {
                     answer.Append(value["delta"]?.GetValue<string>());
-                    activity?.Invoke(new("正在生成译文", ReceivedCharacters: answer.Length));
+                    activity?.Invoke(new(AiStreamStage.Translating, ReceivedCharacters: answer.Length));
                 }
                 else if (type is "response.reasoning_summary_text.delta" or "response.reasoning_text.delta")
                 {
                     reasoningReceived = true;
-                    activity?.Invoke(new(type == "response.reasoning_text.delta" ? "正在思考（服务提供的文本）" : "正在思考（服务提供的摘要）",
+                    activity?.Invoke(new(type == "response.reasoning_text.delta"
+                        ? AiStreamStage.Reasoning : AiStreamStage.Summarizing,
                         value["delta"]?.GetValue<string>() ?? "", answer.Length));
                 }
                 else if (type.StartsWith("response.web_search_call.", StringComparison.Ordinal))
-                    activity?.Invoke(new(type.EndsWith("completed", StringComparison.Ordinal) ? "资料查询完成" : "正在查询资料", ReceivedCharacters: answer.Length));
+                    activity?.Invoke(new(type.EndsWith("completed", StringComparison.Ordinal)
+                        ? AiStreamStage.SearchComplete : AiStreamStage.Searching,
+                        ReceivedCharacters: answer.Length));
                 else if (type is "response.output_item.done" or "response.output_text.annotation.added") metadata.Add(value.DeepClone());
             }
             else if (protocol == "chat")
@@ -81,10 +111,10 @@ internal static class AiResponseReader
                 if (delta?["content"] is JsonValue text)
                 {
                     answer.Append(text.GetValue<string>());
-                    activity?.Invoke(new("正在生成译文", ReceivedCharacters: answer.Length));
+                    activity?.Invoke(new(AiStreamStage.Translating, ReceivedCharacters: answer.Length));
                 }
                 if (delta?["reasoning_content"] is JsonValue reasoning)
-                    activity?.Invoke(new("正在思考（服务提供的文本）", reasoning.GetValue<string>(), answer.Length));
+                    activity?.Invoke(new(AiStreamStage.Reasoning, reasoning.GetValue<string>(), answer.Length));
                 if (delta?["annotations"] is JsonArray annotations) metadata.Add(annotations.DeepClone());
             }
             else
@@ -95,8 +125,8 @@ internal static class AiResponseReader
                     var block = value["content_block"]?.DeepClone() as JsonObject ?? throw new IntegrityException("缺少内容块。");
                     blocks[index] = block;
                     if (block["type"]?.ToString() is "tool_use" or "server_tool_use") inputs[index] = new StringBuilder();
-                    if (block["type"]?.ToString() == "server_tool_use") activity?.Invoke(new("正在查询资料"));
-                    if (block["type"]?.ToString() == "web_search_tool_result") activity?.Invoke(new("收到资料查询结果"));
+                    if (block["type"]?.ToString() == "server_tool_use") activity?.Invoke(new(AiStreamStage.Searching));
+                    if (block["type"]?.ToString() == "web_search_tool_result") activity?.Invoke(new(AiStreamStage.SearchResults));
                 }
                 else if (type == "content_block_delta")
                 {
@@ -107,21 +137,21 @@ internal static class AiResponseReader
                             var text = delta["text"]?.GetValue<string>() ?? throw new IntegrityException("缺少文本。");
                             blocks[index]["text"] = (blocks[index]["text"]?.ToString() ?? "") + text;
                             answer.Append(text);
-                            activity?.Invoke(new("正在生成译文", ReceivedCharacters: answer.Length));
+                            activity?.Invoke(new(AiStreamStage.Translating, ReceivedCharacters: answer.Length));
                             break;
                         case "input_json_delta":
                             inputs[index].Append(delta["partial_json"]?.GetValue<string>());
-                            activity?.Invoke(new("正在生成译文", ReceivedCharacters: inputs.Values.Sum(input => input.Length)));
+                            activity?.Invoke(new(AiStreamStage.Translating, ReceivedCharacters: inputs.Values.Sum(input => input.Length)));
                             break;
                         case "thinking_delta":
-                            activity?.Invoke(new("正在思考（服务提供的文本）", delta["thinking"]?.GetValue<string>() ?? "", answer.Length));
+                            activity?.Invoke(new(AiStreamStage.Reasoning, delta["thinking"]?.GetValue<string>() ?? "", answer.Length));
                             break;
                         case "citations_delta": metadata.Add(delta["citation"]?.DeepClone()); break;
                     }
                 }
                 else if (type == "message_delta") stopReason = value["delta"]?["stop_reason"]?.ToString() ?? "";
                 else if (type == "message_stop") finished = true;
-                else if (type == "ping") activity?.Invoke(new("服务连接正常，等待生成结果", ReceivedCharacters: answer.Length));
+                else if (type == "ping") activity?.Invoke(new(AiStreamStage.Connected, ReceivedCharacters: answer.Length));
             }
             if (answer.Length > 4 * 1024 * 1024 || inputs.Values.Sum(input => input.Length) > 4 * 1024 * 1024)
                 throw new IntegrityException("AI 回复超过大小限制。");
@@ -139,7 +169,7 @@ internal static class AiResponseReader
             root = new JsonObject { ["content"] = new JsonArray(blocks.Values.Select(block => (JsonNode)block).ToArray()), ["stop_reason"] = stopReason };
         }
         root["stream_metadata"] = metadata;
-        activity?.Invoke(new("正在校验生成结果", ReceivedCharacters: answer.Length));
+        activity?.Invoke(new(AiStreamStage.Validating, ReceivedCharacters: answer.Length));
         return root;
     }
 
@@ -148,7 +178,7 @@ internal static class AiResponseReader
         if (activity is null) return;
         void Emit(string? text)
         {
-            if (!string.IsNullOrEmpty(text)) activity(new("收到服务提供的思考文本或摘要", text));
+            if (!string.IsNullOrEmpty(text)) activity(new(AiStreamStage.ReasoningReceived, text));
         }
         if (protocol == "chat") Emit(root["choices"]?.AsArray().FirstOrDefault()?["message"]?["reasoning_content"]?.GetValue<string>());
         else if (protocol == "anthropic")

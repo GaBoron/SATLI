@@ -3,6 +3,7 @@ using Microsoft.UI.Xaml.Controls;
 using Satli_Gui.Models;
 using Satli_Gui.Services;
 using Satli_Gui.ViewModels;
+using Satli_Gui.Localization;
 
 namespace Satli_Gui.Pages;
 
@@ -51,7 +52,7 @@ public sealed partial class CloudGamesPage : Page
             await ReplacementConfirmationDialog.ShowCatalogReadOnlyAsync(
                 XamlRoot,
                 previews,
-                $"查看云端成就 · {game.GameName}");
+                UiText.Format("ViewOnlineAchievementsFor", game.GameName));
         }
     }
 
@@ -63,7 +64,7 @@ public sealed partial class CloudGamesPage : Page
         }
         if (App.ViewModel.Settings.Offline)
         {
-            App.ViewModel.ShowInfo("离线模式下无法提交 GitHub 报告。", InfoBarSeverity.Warning);
+            App.ViewModel.ShowInfo(UiText.Get("GitHubReportOffline"), InfoBarSeverity.Warning);
             return;
         }
         try
@@ -92,12 +93,12 @@ public sealed partial class CloudGamesPage : Page
                 $"草稿已准备。App ID={draft.AppId}；游戏={draft.GameName}；错误类型={draft.ErrorType}。",
                 detailed: true);
             App.ViewModel.ShowInfo(
-                "GitHub 文件错误报告草稿已预填；请在浏览器中确认后提交。",
+                UiText.Get("GitHubReportDraftReady"),
                 InfoBarSeverity.Success);
         }
         catch (Exception exception)
         {
-            App.ViewModel.ShowInfo($"GitHub 报告提交失败：{exception.Message}", InfoBarSeverity.Error);
+            App.ViewModel.ShowInfo(UiText.Format("GitHubReportFailed", exception.Message), InfoBarSeverity.Error);
             await App.Logs.WriteExceptionDetailsAsync("GitHub 报告", exception);
         }
     }
@@ -107,15 +108,15 @@ public sealed partial class CloudGamesPage : Page
         _reportDrafts.TryGetValue(game.AppId, out var previous);
         var errorType = new ComboBox
         {
-            Header = "错误类型",
-            ItemsSource = new[] { "文件可能过期", "文件可能不生效" },
+            Header = UiText.Get("ReportIssueType"),
+            ItemsSource = new[] { UiText.Get("ReportPossiblyOutdated"), UiText.Get("ReportPossiblyIneffective") },
             SelectedIndex = previous?.ErrorType == "文件可能不生效" ? 1 : 0,
             HorizontalAlignment = HorizontalAlignment.Stretch,
         };
         var reason = new TextBox
         {
-            Header = "错误说明",
-            PlaceholderText = "请写清观察到的变化、日期、版本号或复现信息。",
+            Header = UiText.Get("ReportIssueDescription"),
+            PlaceholderText = UiText.Get("ReportIssuePlaceholder"),
             Text = previous?.Reason ?? string.Empty,
             AcceptsReturn = true,
             TextWrapping = TextWrapping.Wrap,
@@ -123,7 +124,7 @@ public sealed partial class CloudGamesPage : Page
         };
         var reference = new TextBox
         {
-            Header = "参考来源（可选）",
+            Header = UiText.Get("ReportReferenceOptional"),
             PlaceholderText = $"https://store.steampowered.com/news/app/{game.AppId}/",
             Text = previous?.Reference ?? string.Empty,
         };
@@ -139,10 +140,10 @@ public sealed partial class CloudGamesPage : Page
         var dialog = new ContentDialog
         {
             XamlRoot = XamlRoot,
-            Title = "报告成就文件错误",
+            Title = UiText.Get("ReportAchievementFile"),
             Content = content,
-            PrimaryButtonText = "打开网页草稿",
-            CloseButtonText = "取消",
+            PrimaryButtonText = UiText.Get("OpenWebDraft"),
+            CloseButtonText = UiText.Get("Cancel"),
             DefaultButton = ContentDialogButton.Primary,
             IsPrimaryButtonEnabled = !string.IsNullOrWhiteSpace(reason.Text),
         };
@@ -156,7 +157,7 @@ public sealed partial class CloudGamesPage : Page
         return new GitHubReportDraft(
             game.GameName,
             game.AppId,
-            errorType.SelectedItem?.ToString() ?? "文件可能过期",
+            errorType.SelectedIndex == 1 ? "文件可能不生效" : "文件可能过期",
             reason.Text,
             reference.Text);
     }

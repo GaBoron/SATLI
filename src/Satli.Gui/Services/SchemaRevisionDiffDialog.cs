@@ -3,6 +3,7 @@ using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Media;
 using Satli_Gui.Models;
+using Satli_Gui.Localization;
 
 namespace Satli_Gui.Services;
 
@@ -13,7 +14,7 @@ public static class SchemaRevisionDiffDialog
 
     public static async Task ShowAsync(XamlRoot xamlRoot, SchemaRevisionDiff diff, string title)
     {
-        await ShowCoreAsync(xamlRoot, diff, title, "上一个 Git 修订", confirmText: null);
+        await ShowCoreAsync(xamlRoot, diff, title, UiText.Get("PreviousGitRevision"), confirmText: null);
     }
 
     public static Task<bool> ConfirmAsync(
@@ -33,7 +34,7 @@ public static class SchemaRevisionDiffDialog
     {
         var languageBox = new ComboBox
         {
-            Header = "显示语言",
+            Header = UiText.Get("AchievementDisplayLanguage"),
             MinWidth = 220,
             ItemsSource = diff.Languages,
             SelectedItem = diff.DefaultLanguage,
@@ -55,8 +56,8 @@ public static class SchemaRevisionDiffDialog
             var added = values.Count(value =>
                 value.Kind is RevisionDiffKind.Added or RevisionDiffKind.Modified);
             summary.Text = diff.HasParent
-                ? $"完整显示 {rows.Count} 项成就；相对{comparisonBaseline}，删除 {removed} 行，新增 {added} 行。"
-                : $"没有{comparisonBaseline}可比较；完整显示 {rows.Count} 项成就。";
+                ? UiText.Format("RevisionDiffSummary", rows.Count, comparisonBaseline, removed, added)
+                : UiText.Format("RevisionNoBaseline", comparisonBaseline, rows.Count);
             tableHost.Children.Clear();
             tableHost.Children.Add(BuildTable(rows));
         }
@@ -78,7 +79,7 @@ public static class SchemaRevisionDiffDialog
             XamlRoot = xamlRoot,
             Title = title,
             Content = content,
-            CloseButtonText = confirmText is null ? "关闭" : "取消",
+            CloseButtonText = confirmText is null ? UiText.Get("Close") : UiText.Get("Cancel"),
             DefaultButton = confirmText is null
                 ? ContentDialogButton.Close
                 : ContentDialogButton.Primary,
@@ -122,8 +123,8 @@ public static class SchemaRevisionDiffDialog
                 IsOpen = true,
                 IsClosable = false,
                 Severity = InfoBarSeverity.Informational,
-                Title = "没有成就内容",
-                Message = "此修订中没有识别到成就记录。",
+                Title = UiText.Get("NoAchievementData"),
+                Message = UiText.Get("NoAchievementsInRevision"),
             };
         }
 
@@ -156,9 +157,9 @@ public static class SchemaRevisionDiffDialog
         var grid = CreateGrid();
         grid.Background = Resource<Brush>("SubtleFillColorSecondaryBrush");
         AddText(grid, 0, "#", FontWeights.SemiBold);
-        AddText(grid, 1, "成就 ID", FontWeights.SemiBold);
-        AddText(grid, 2, "名称", FontWeights.SemiBold);
-        AddText(grid, 3, "说明", FontWeights.SemiBold);
+        AddText(grid, 1, UiText.Get("AchievementId"), FontWeights.SemiBold);
+        AddText(grid, 2, UiText.Get("AchievementName"), FontWeights.SemiBold);
+        AddText(grid, 3, UiText.Get("AchievementDescription"), FontWeights.SemiBold);
         return grid;
     }
 

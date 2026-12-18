@@ -5,6 +5,7 @@ using Satli_Gui.Models;
 using Windows.System;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
+using Satli_Gui.Localization;
 
 namespace Satli_Gui.Services;
 
@@ -28,12 +29,12 @@ public sealed class ContributionWorkflowService
                 ? "JSON" : "ZIP";
             var dialog = new ContentDialog
             {
-                XamlRoot = root, Title = "投稿到社区",
-                Content = $"{attachmentType} 已完成结构、语言字段和完整性校验。\n\n"
-                    + $"类型：{(draft.IsUpdate ? "更新已有译本" : "新译本投稿")}\n"
-                    + $"检测到的语言：{draft.Languages}\n摘要：{draft.Summary}\n\n"
-                    + $"打开表单后，请把资源管理器中选中的 {attachmentType} 拖入附件区域，并由你确认提交。",
-                PrimaryButtonText = "打开投稿表单", CloseButtonText = "稍后投稿", DefaultButton = ContentDialogButton.Close,
+                XamlRoot = root, Title = UiText.Get("SubmitToCommunity"),
+                Content = UiText.Format("SubmissionAttachmentValidated", attachmentType)
+                    + UiText.Format("SubmissionTypeFormat", UiText.Get(draft.IsUpdate ? "SubmissionUpdateType" : "SubmissionNewType"))
+                    + UiText.Format("SubmissionLanguageSummary", draft.Languages, draft.Summary)
+                    + UiText.Format("SubmissionAttachmentInstructions", attachmentType),
+                PrimaryButtonText = UiText.Get("OpenSubmissionForm"), CloseButtonText = UiText.Get("SubmitLater"), DefaultButton = ContentDialogButton.Close,
             };
             if (await dialog.ShowAsync() == ContentDialogResult.Primary)
             {
@@ -47,7 +48,7 @@ public sealed class ContributionWorkflowService
         }
         catch (Exception exception)
         {
-            App.ViewModel.ShowInfo($"文件已导出，但投稿准备未完成：{exception.Message}", InfoBarSeverity.Warning);
+            App.ViewModel.ShowInfo(UiText.Format("SubmissionPreparationFailed", exception.Message), InfoBarSeverity.Warning);
             await App.Logs.WriteAsync("警告", "翻译投稿", "附件导出成功，但投稿准备或打开表单失败。");
             await App.Logs.WriteAsync("详细", "翻译投稿", $"异常类型={exception.GetType().Name}。", detailed: true);
         }
@@ -60,32 +61,32 @@ public sealed class ContributionWorkflowService
     {
         if (string.IsNullOrWhiteSpace(result.Output))
         {
-            throw new InvalidDataException("投稿附件路径为空。");
+            throw new InvalidDataException(UiText.Get("MissingSubmissionAttachmentPath"));
         }
         var attachmentPath = Path.GetFullPath(result.Output);
         var isJson = Path.GetExtension(attachmentPath).Equals(".json", StringComparison.OrdinalIgnoreCase);
         var expectedName = $"UserGameStatsSchema_{game.AppId}.{(isJson ? "json" : "zip")}";
         if (!Path.GetFileName(attachmentPath).Equals(expectedName, StringComparison.OrdinalIgnoreCase))
         {
-            throw new InvalidDataException($"投稿文件必须命名为 {expectedName}。");
+            throw new InvalidDataException(UiText.Format("ExpectedSubmissionFilename", expectedName));
         }
         if (!File.Exists(attachmentPath))
         {
-            throw new FileNotFoundException("找不到刚导出的投稿附件。", attachmentPath);
+            throw new FileNotFoundException(UiText.Get("SubmissionAttachmentMissing"), attachmentPath);
         }
 
         if (isJson && new FileInfo(attachmentPath).Length > TranslationJson.MaximumBytes)
-            throw new InvalidDataException("投稿 JSON 超过 32 MiB 限制。");
+            throw new InvalidDataException(UiText.Get("SubmissionJsonTooLarge"));
         var schema = isJson ? File.ReadAllBytes(attachmentPath)
             : SchemaZipArchive.ReadSingleSchema(attachmentPath, game.AppId);
         var schemaSha256 = Convert.ToHexString(SHA256.HashData(schema)).ToLowerInvariant();
         if (!schemaSha256.Equals(result.OutputSha256, StringComparison.OrdinalIgnoreCase))
         {
-            throw new InvalidDataException("投稿附件内容与导出结果不一致。");
+            throw new InvalidDataException(UiText.Get("SubmissionAttachmentChanged"));
         }
         var json = isJson ? TranslationJson.Parse(schema, game.AppId) : null;
         if (json is not null && json["version"]!.GetValue<int>() != 2)
-            throw new InvalidDataException("独立投稿必须使用格式 2 JSON。");
+            throw new InvalidDataException(UiText.Get("StandaloneSubmissionRequiresV2"));
         var languages = (json is not null
                 ? json["languages"]!.AsArray().Select(item => item!.GetValue<string>())
                 : result.SubmissionLanguages ?? result.CompleteLanguages ?? [])
@@ -96,7 +97,7 @@ public sealed class ContributionWorkflowService
             .ToArray();
         if (languages.Length == 0)
         {
-            throw new InvalidDataException("投稿文件没有任何可识别的语言字段。");
+            throw new InvalidDataException(UiText.Get("SubmissionHasNoLanguages"));
         }
 
         var isUpdate = game.Variants.Count > 0;
@@ -137,7 +138,7 @@ public sealed class ContributionWorkflowService
     {
         if (!await Launcher.LaunchUriAsync(draft.IssueFormUri))
         {
-            throw new InvalidOperationException("系统未能打开 GitHub 投稿表单。");
+            throw new InvalidOperationException(UiText.Get("SubmissionFormOpenFailed"));
         }
         var startInfo = new ProcessStartInfo("explorer.exe") { UseShellExecute = true };
         startInfo.ArgumentList.Add($"/select,{draft.AttachmentPath}");

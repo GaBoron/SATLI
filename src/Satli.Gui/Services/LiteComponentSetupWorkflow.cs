@@ -1,3 +1,5 @@
+using Satli_Gui.Localization;
+
 namespace Satli_Gui.Services;
 
 /// <summary>Runs component setup after the user's single confirmation, then starts the selected Steam.</summary>
@@ -9,39 +11,39 @@ public sealed class LiteComponentSetupWorkflow(ISteamProcessController steam)
         var restartTarget = new SteamRestartTarget(Path.Combine(Path.GetFullPath(steamDirectory), "steam.exe"), ShowWindow: true);
         if (steam.IsRunning())
         {
-            progress?.Invoke("正在关闭 Steam…");
+            progress?.Invoke(UiText.Get("ClosingSteam"));
             try { await steam.CloseForRestartAsync(); }
             catch (SteamProcessOperationException exception) when (exception.TimedOut)
             {
-                progress?.Invoke("Steam 退出超时，正在强制关闭…");
+                progress?.Invoke(UiText.Get("ForceClosingAfterSteamTimeout"));
                 await steam.ForceCloseAsync();
             }
         }
         // A bootstrap process may reappear while Steam finishes shutting down.
         if (steam.IsRunning())
         {
-            progress?.Invoke("正在结束剩余 Steam 进程…");
+            progress?.Invoke(UiText.Get("ClosingRemainingSteamProcesses"));
             await steam.ForceCloseAsync();
         }
-        if (steam.IsRunning()) throw new SteamProcessOperationException("无法结束 Steam 进程，未开始组件安装。");
+        if (steam.IsRunning()) throw new SteamProcessOperationException(UiText.Get("SteamStopFailedNoInstall"));
 
-        progress?.Invoke("正在安装 Millennium 和 SATLI-lite…");
+        progress?.Invoke(UiText.Get("InstallingMillenniumAndLite"));
         await installAsync();
-        progress?.Invoke("组件安装完成，正在检查 Steam 启动情况…");
+        progress?.Invoke(UiText.Get("ComponentsInstalledCheckingSteam"));
         var startedAt = DateTime.UtcNow;
         try
         {
             await steam.RestartAsync(restartTarget);
             if (await Task.Run(() => HasNewCrashReport(steamDirectory, startedAt)))
-                return new(true, true, false, "启动期间检测到新的 Millennium 崩溃报告。若 Steam 无法打开，请退出 Steam 后暂停 Millennium。");
+                return new(true, true, false, UiText.Get("SteamStartupMillenniumCrash"));
             if (!steam.IsRunning(restartTarget.ExecutablePath))
-                return new(true, true, false, "组件已安装，暂未检测到所选 Steam 持续运行。若更新结束后仍无法打开，可暂停 Millennium 再试。");
-            progress?.Invoke("已检测到所选 Steam 进程仍在运行，请确认窗口已打开。");
+                return new(true, true, false, UiText.Get("SteamStartupNotConfirmed"));
+            progress?.Invoke(UiText.Get("ConfirmSteamWindowOpen"));
             return new(true, true, true);
         }
         catch (Exception exception)
         {
-            return new(true, true, false, $"组件已安装，但未能确认 Steam 启动（{exception.GetType().Name}）。请手动启动 Steam，仍无法打开时可暂停 Millennium。");
+            return new(true, true, false, UiText.Format("InstalledButSteamStartupUnknown", exception.GetType().Name));
         }
     }
 

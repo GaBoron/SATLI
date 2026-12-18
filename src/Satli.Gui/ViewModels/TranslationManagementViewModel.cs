@@ -4,6 +4,7 @@ using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Satli_Gui.Models;
 using Satli_Gui.Services;
+using Satli_Gui.Localization;
 
 namespace Satli_Gui.ViewModels;
 
@@ -40,9 +41,9 @@ public sealed partial class TranslationManagementViewModel : ObservableObject
     public IReadOnlyList<GameInstallFilterOption> FilterOptions => GameInstallFiltering.Options;
     public int SelectedCount => Games.Count(item => item.IsSelected);
     public bool HasSelection => SelectedCount > 0;
-    public string SelectedCountText => $"已选 {SelectedCount} 项";
+    public string SelectedCountText => UiText.Format("SelectedCount", SelectedCount);
     public string SelectionActionText =>
-        GameSelectionOperations.AreAllSelected(VisibleGames) ? "取消全选" : "全选";
+        GameSelectionOperations.AreAllSelected(VisibleGames) ? UiText.Get("DeselectAll") : UiText.Get("SelectAll");
     public int UpdateAvailableCount
     {
         get => _updateAvailableCount;
@@ -169,6 +170,6 @@ public sealed partial class TranslationManagementViewModel : ObservableObject
 
     private static string ResultError(CliRunResult result) =>
         string.IsNullOrWhiteSpace(result.ErrorMessage)
-            ? $"SATLI 操作失败，退出码 {result.ExitCode}。"
+            ? UiText.Format("SatliOperationFailed", result.ExitCode)
             : result.ErrorMessage;
 }

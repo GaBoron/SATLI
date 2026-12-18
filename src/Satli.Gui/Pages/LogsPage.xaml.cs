@@ -3,6 +3,7 @@ using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Dispatching;
 using Satli_Gui.Models;
+using Satli_Gui.Localization;
 
 namespace Satli_Gui.Pages;
 
@@ -31,10 +32,10 @@ public sealed partial class LogsPage : Page
         var dialog = new ContentDialog
         {
             XamlRoot = XamlRoot,
-            Title = "清理全部日志？",
-            Content = "这会把本机日志目录中的 SATLI GUI 日志移入回收站。",
-            PrimaryButtonText = "清理",
-            CloseButtonText = "取消",
+            Title = UiText.Get("ConfirmClearAllLogs"),
+            Content = UiText.Get("ClearLogsMovesToRecycleBin"),
+            PrimaryButtonText = UiText.Get("Clear"),
+            CloseButtonText = UiText.Get("Cancel"),
             DefaultButton = ContentDialogButton.Close,
         };
         if (await dialog.ShowAsync() != ContentDialogResult.Primary)
@@ -47,11 +48,11 @@ public sealed partial class LogsPage : Page
             await App.Logs.ClearAsync();
             _allEntries = [];
             ApplyFilter();
-            App.ViewModel.ShowInfo("日志已清理。", InfoBarSeverity.Success);
+            App.ViewModel.ShowInfo(UiText.Get("LogsCleared"), InfoBarSeverity.Success);
         }
         catch (Exception exception)
         {
-            App.ViewModel.ShowInfo($"无法清理日志：{exception.Message}", InfoBarSeverity.Error);
+            App.ViewModel.ShowInfo(UiText.Format("LogsClearFailed", exception.Message), InfoBarSeverity.Error);
         }
     }
 
@@ -82,7 +83,7 @@ public sealed partial class LogsPage : Page
         }
         catch (Exception exception)
         {
-            App.ViewModel.ShowInfo($"无法读取日志：{exception.Message}", InfoBarSeverity.Error);
+            App.ViewModel.ShowInfo(UiText.Format("LogsReadFailed", exception.Message), InfoBarSeverity.Error);
         }
         finally
         {

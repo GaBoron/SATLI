@@ -1,5 +1,6 @@
 using System.Text.Json;
 using Satli_Gui.Models;
+using Satli_Gui.Localization;
 
 namespace Satli_Gui.Services;
 
@@ -17,7 +18,7 @@ public sealed class LocalImportService
         var result = await RunAsync(
             BuildArguments(sourcePath, settings, dryRun: true, expectedSha256: null),
             settings,
-            "正在校验本地翻译并读取成就内容…");
+            UiText.Get("ValidatingLocalTranslation"));
         return ParsePreview(result);
     }
 
@@ -29,7 +30,7 @@ public sealed class LocalImportService
         await RunAsync(
             BuildArguments(sourcePath, settings, dryRun: false, expectedSha256),
             settings,
-            "正在备份并安装本地翻译…");
+            UiText.Get("BackingUpInstallingLocalTranslation"));
     }
 
     public static LocalImportPreview ParsePreview(CliRunResult result)
@@ -41,7 +42,7 @@ public sealed class LocalImportService
         if (payloads.Count != 1)
         {
             throw new InvalidDataException(
-                $"本地导入预览数量无效：期望 1 个，收到 {payloads.Count} 个。拒绝继续。"
+                UiText.Format("LocalImportPreviewCountError", payloads.Count)
             );
         }
 
@@ -49,13 +50,13 @@ public sealed class LocalImportService
         var sha256 = GetRequiredString(payload, "schema_sha256");
         if (sha256.Length != 64 || sha256.Any(character => !Uri.IsHexDigit(character)))
         {
-            throw new InvalidDataException("本地导入预览返回了无效的 schema SHA-256。拒绝继续。");
+            throw new InvalidDataException(UiText.Get("LocalImportPreviewInvalidHash"));
         }
         var source = GetRequiredString(payload, "source");
-        var replacement = ReplacementPreview.FromPayload(payload, "本地翻译");
+        var replacement = ReplacementPreview.FromPayload(payload, UiText.Get("LocalTranslation"));
         if (string.IsNullOrWhiteSpace(replacement.AppId) || replacement.Rows.Count == 0)
         {
-            throw new InvalidDataException("本地导入预览缺少 App ID 或成就内容。拒绝继续。");
+            throw new InvalidDataException(UiText.Get("LocalImportPreviewIncomplete"));
         }
         return new LocalImportPreview(replacement, sha256.ToLowerInvariant(), source);
     }
@@ -75,7 +76,7 @@ public sealed class LocalImportService
         {
             throw new InvalidOperationException(
                 string.IsNullOrWhiteSpace(result.ErrorMessage)
-                    ? "本地导入命令执行失败。"
+                    ? UiText.Get("LocalImportCommandFailed")
                     : result.ErrorMessage);
         }
         return result;
@@ -112,7 +113,7 @@ public sealed class LocalImportService
             || value.ValueKind != JsonValueKind.String
             || string.IsNullOrWhiteSpace(value.GetString()))
         {
-            throw new InvalidDataException($"本地导入预览缺少 {propertyName}。拒绝继续。");
+            throw new InvalidDataException(UiText.Format("LocalImportPreviewMissingField", propertyName));
         }
         return value.GetString()!;
     }

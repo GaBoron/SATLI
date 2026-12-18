@@ -8,6 +8,7 @@ using System.Web;
 using Microsoft.IdentityModel.JsonWebTokens;
 using Microsoft.IdentityModel.Tokens;
 using Satli.Core;
+using Satli_Gui.Localization;
 
 namespace Satli_Gui.Services;
 
@@ -49,7 +50,7 @@ internal sealed class OpenAiPlanAuthorization(HttpClient http)
         else if (existing.Email.Length > 0) query["login_hint"] = existing.Email;
         using var form = new FormUrlEncodedContent(query);
         var uri = new Uri($"{Issuer}/api/accounts/authorize?{await form.ReadAsStringAsync(token)}");
-        if (!await launch(uri)) throw new UsageException("无法打开系统浏览器。");
+        if (!await launch(uri)) throw new UsageException(UiText.Get("AiBrowserFailed"));
         var (code, client) = await ReceiveAsync(listener, state, existing?.Client, token);
         listener.Stop();
 
@@ -132,7 +133,7 @@ internal sealed class OpenAiPlanAuthorization(HttpClient http)
         if (string.IsNullOrWhiteSpace(access) || string.IsNullOrWhiteSpace(refresh) || string.IsNullOrWhiteSpace(identity)
             || !string.Equals(data["token_type"]?.ToString(), "Bearer", StringComparison.OrdinalIgnoreCase)
             || !scope.Split(' ').Contains(Permission) || seconds <= 0)
-            throw new UsageException("未获得订阅使用权限，请重新授权。");
+            throw new UsageException(UiText.Get("AiSignInAgain"));
         return new(access, refresh, identity, scope, DateTimeOffset.UtcNow.AddSeconds(seconds));
     }
 

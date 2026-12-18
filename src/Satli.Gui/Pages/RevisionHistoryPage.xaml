@@ -3,6 +3,7 @@
     x:Class="Satli_Gui.Pages.RevisionHistoryPage"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:i18n="using:Satli_Gui.Localization"
     xmlns:controls="using:Satli_Gui.Controls"
     xmlns:models="using:Satli_Gui.Models">
     <Grid x:Name="PageLayout" Padding="32,24,32,16" RowSpacing="12">
@@ -17,12 +18,12 @@
             <Button Click="Back_Click" Height="40" Padding="12,0">
                 <StackPanel Orientation="Horizontal" Spacing="7">
                     <FontIcon Glyph="&#xE72B;" FontSize="15" />
-                    <TextBlock Text="返回" VerticalAlignment="Center" />
+                    <TextBlock Text="{i18n:Loc Key=Back}" VerticalAlignment="Center" />
                 </StackPanel>
             </Button>
             <StackPanel Grid.Column="1" Spacing="3">
-                <TextBlock x:Name="TitleText" Text="修订历史" Style="{StaticResource TitleTextBlockStyle}" />
-                <TextBlock Text="Git 历史只追加；把旧版本设为当前时会生成新的提交。" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                <TextBlock x:Name="TitleText" Text="{i18n:Loc Key=Revisions}" Style="{StaticResource TitleTextBlockStyle}" />
+                <TextBlock Text="{i18n:Loc Key=GitHistoryIsAppendOnlyMakingAn}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
             </StackPanel>
         </Grid>
         <ProgressBar Grid.Row="1" x:Name="BusyProgress" IsIndeterminate="True" />
@@ -43,16 +44,16 @@
                             <StackPanel Spacing="4">
                                 <StackPanel Orientation="Horizontal" Spacing="8">
                                     <TextBlock Text="{Binding TitleText}" Style="{StaticResource BodyStrongTextBlockStyle}" />
-                                    <TextBlock Text="当前版本" Visibility="{x:Bind CurrentVisibility}" Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}" />
+                                    <TextBlock Text="{i18n:Loc Key=CurrentVersion}" Visibility="{x:Bind CurrentVisibility}" Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}" />
                                 </StackPanel>
                                 <TextBlock Text="{x:Bind SummaryText}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
                                 <TextBlock Text="{x:Bind HashText}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextTrimming="CharacterEllipsis" />
                             </StackPanel>
                             <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
-                                <Button Content="预览" Click="Preview_Click" Tag="{x:Bind}" IsEnabled="{x:Bind CanPreview}" />
-                                <Button Content="导出" Click="Export_Click" Tag="{x:Bind}" IsEnabled="{x:Bind CanPreview}" />
-                                <Button Content="导出 JSON" Click="ExportJson_Click" Tag="{x:Bind}" IsEnabled="{x:Bind CanPreview}" />
-                                <Button Content="设为当前" Click="Activate_Click" Tag="{x:Bind}" IsEnabled="{x:Bind CanActivate}" ToolTipService.ToolTip="写回 BIN 需在设置中开启“使用旧方式安装”" />
+                                <Button Content="{i18n:Loc Key=Preview}" Click="Preview_Click" Tag="{x:Bind}" IsEnabled="{x:Bind CanPreview}" />
+                                <Button Content="{i18n:Loc Key=Export}" Click="Export_Click" Tag="{x:Bind}" IsEnabled="{x:Bind CanPreview}" />
+                                <Button Content="{i18n:Loc Key=ExportJSON}" Click="ExportJson_Click" Tag="{x:Bind}" IsEnabled="{x:Bind CanPreview}" />
+                                <Button Content="{i18n:Loc Key=MakeCurrent}" Click="Activate_Click" Tag="{x:Bind}" IsEnabled="{x:Bind CanActivate}" ToolTipService.ToolTip="{i18n:Loc Key=EnableLegacyInstallationInSettingsToWrite}" />
                             </StackPanel>
                         </Grid>
                     </Border>

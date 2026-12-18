@@ -1,4 +1,5 @@
 using Satli_Gui.Models;
+using Satli_Gui.Localization;
 
 namespace Satli_Gui.Services;
 
@@ -22,11 +23,11 @@ public static class SteamLibrarySettingsValidator
         var normalized = Normalize(settings);
         if (!normalized.SteamId.All(char.IsAsciiDigit) || normalized.SteamId.Length != 17)
         {
-            throw new ArgumentException("SteamID64 应为 17 位数字。");
+            throw new ArgumentException(UiText.Get("SteamId64Invalid"));
         }
         if (normalized.ApiKey.Length != 32 || !normalized.ApiKey.All(Uri.IsHexDigit))
         {
-            throw new ArgumentException("Steam Web API Key 应为 32 位十六进制字符。");
+            throw new ArgumentException(UiText.Get("SteamWebApiKeyInvalid"));
         }
         return normalized;
     }

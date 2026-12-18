@@ -2,6 +2,7 @@ using System.Text;
 using System.Text.Json;
 using Satli.Core;
 using Satli.Core.FileSystem;
+using Satli_Gui.Localization;
 
 namespace Satli_Gui.Services;
 
@@ -21,7 +22,7 @@ internal sealed class OpenAiPlanAccounts(string path)
         {
             var store = await LoadAsync(token);
             return store.Accounts.Select((account, i) => new PlanAccount(account.Id,
-                $"{i + 1} · {account.Email}" + (account.Tokens is null ? "（已退出）" : ""),
+                $"{i + 1} · {account.Email}" + (account.Tokens is null ? UiText.Get("AiSignedOutSuffix") : ""),
                 account.Tokens is not null)).ToArray();
         }
         finally { _gate.Release(); }
@@ -60,7 +61,7 @@ internal sealed class OpenAiPlanAccounts(string path)
         {
             var store = await LoadAsync(token);
             var account = Find(store, id);
-            var tokens = account.Tokens ?? throw new UsageException("请重新登录订阅账户。");
+            var tokens = account.Tokens ?? throw new UsageException(UiText.Get("AiSignInAgain"));
             if (tokens.Expires <= DateTimeOffset.UtcNow.AddMinutes(2))
             {
                 tokens = await new OpenAiPlanAuthorization(http).RefreshAsync(account, token);
@@ -90,7 +91,7 @@ internal sealed class OpenAiPlanAccounts(string path)
     }
 
     private static PlanRegistration Find(Vault store, string id) => store.Accounts.SingleOrDefault(a => a.Id == id)
-        ?? throw new UsageException("请先登录订阅账户。");
+        ?? throw new UsageException(UiText.Get("AiSignInRequired"));
 
     private async Task<Vault> LoadAsync(CancellationToken token)
     {

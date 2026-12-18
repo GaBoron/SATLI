@@ -5,6 +5,7 @@ using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Satli_Gui.Models;
 using Satli_Gui.Services;
+using Satli_Gui.Localization;
 
 namespace Satli_Gui.ViewModels;
 
@@ -14,7 +15,7 @@ public sealed class GameInventoryViewModel : ObservableObject
     private readonly IGameInventoryLoader _loader;
     private readonly GameInventoryPreloader _preloader;
     private string _searchText = string.Empty;
-    private string _statusMessage = "准备就绪";
+    private string _statusMessage = UiText.Get("Ready");
     private bool _isBusy;
     private bool _isLoading = true;
     private bool _initialized;
@@ -120,9 +121,9 @@ public sealed class GameInventoryViewModel : ObservableObject
         IsLoading = true;
         StatusMessage = preload is null
             ? _scope == GameInventoryScope.Local
-                ? "正在扫描本地 Steam 游戏…"
-                : "正在读取云端翻译索引…"
-            : $"正在等待{ScopeLabel()}游戏清单后台预加载…";
+                ? UiText.Get("ScanningLocalSteamGames")
+                : UiText.Get("ReadingOnlineTranslationIndex")
+            : UiText.Format("WaitingForInventoryPreload", ScopeLabel());
         Loading.Start(StatusMessage);
         var stopwatch = Stopwatch.StartNew();
         var usedPreload = false;
@@ -177,7 +178,7 @@ public sealed class GameInventoryViewModel : ObservableObject
                 }
             }
             ApplyFilter();
-            StatusMessage = $"共 {Games.Count} 个{(_scope == GameInventoryScope.Local ? "本地游戏" : "云端条目")}";
+            StatusMessage = UiText.Format(_scope == GameInventoryScope.Local ? "LocalGameInventoryCount" : "OnlineGameInventoryCount", Games.Count);
             Loading.Finish(StatusMessage);
             await App.Logs.WriteAsync("信息", "游戏清单", StatusMessage);
             await App.Logs.WriteAsync(
@@ -189,7 +190,7 @@ public sealed class GameInventoryViewModel : ObservableObject
         }
         catch (Exception exception)
         {
-            StatusMessage = "加载失败";
+            StatusMessage = UiText.Get("LoadingFailed");
             Loading.Fail(StatusMessage);
             App.ViewModel.ShowInfo(exception.Message, InfoBarSeverity.Error);
             await App.Logs.WriteAsync(
@@ -233,7 +234,7 @@ public sealed class GameInventoryViewModel : ObservableObject
         if (satliEvent.Event == "warning"
             && satliEvent.Payload.TryGetProperty("message", out var warning))
         {
-            var message = warning.GetString() ?? "正在使用本地缓存。";
+            var message = warning.GetString() ?? UiText.Get("UsingLocalCache");
             App.ViewModel.ShowInfo(message, InfoBarSeverity.Warning);
             _ = App.Logs.WriteAsync("警告", "游戏清单", message);
             return;
@@ -289,5 +290,5 @@ public sealed class GameInventoryViewModel : ObservableObject
     }
 
     private string ScopeLabel() =>
-        _scope == GameInventoryScope.Local ? "本地" : "云端";
+        _scope == GameInventoryScope.Local ? UiText.Get("Local") : UiText.Get("Online");
 }

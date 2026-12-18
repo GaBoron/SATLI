@@ -2,6 +2,7 @@ using System.Collections.ObjectModel;
 using System.Text.Json;
 using CommunityToolkit.Mvvm.ComponentModel;
 using Microsoft.UI.Xaml;
+using Satli_Gui.Localization;
 
 namespace Satli_Gui.Models;
 
@@ -32,7 +33,7 @@ public sealed class GameItem : ObservableObject
     private string _installedAt = string.Empty;
     private string _installedSha256 = string.Empty;
     private bool _displayOverrideEnabled;
-    private string _liteStateText = "尚未查询 SATLI-lite";
+    private string _liteStateText = UiText.Get("LiteStatusNotChecked");
     private bool _liteKnown;
     private bool _liteStatusVisible;
     private bool _liteInstalled;
@@ -236,12 +237,12 @@ public sealed class GameItem : ObservableObject
 
     public string StateText => InstalledState switch
     {
-        "installed" => "已安装",
-        "modified" => "文件已变化",
-        "missing" => "文件缺失",
-        "restored" => "已恢复",
-        "unreadable" => "无法读取",
-        _ => "未管理",
+        "installed" => UiText.Get("FilterInstalled"),
+        "modified" => UiText.Get("ManagedFileChanged"),
+        "missing" => UiText.Get("ManagedFileMissing"),
+        "restored" => UiText.Get("ManagedFileRestored"),
+        "unreadable" => UiText.Get("ManagedFileUnreadable"),
+        _ => UiText.Get("ManagedFileUnmanaged"),
     };
 
     public bool IsModified => InstalledState == "modified";
@@ -255,7 +256,7 @@ public sealed class GameItem : ObservableObject
     public bool CanToggleProtection => LiteKnown
         || InstalledState is "installed" or "modified" or "missing" or "unreadable";
     public string ProtectionStatusText => LiteStateText;
-    public string ProtectionActionText => "通过 SATLI-lite 管理";
+    public string ProtectionActionText => UiText.Get("ManageWithSATLILite");
     public Visibility ProtectionVisibility => LiteKnown || LiteStatusVisible ? Visibility.Visible : Visibility.Collapsed;
     public bool RequiresForceRestore => InstalledState is "modified" or "missing";
     public bool IsUpdateAvailable
@@ -284,24 +285,24 @@ public sealed class GameItem : ObservableObject
             && InstalledSource == "catalog"
             && !string.IsNullOrWhiteSpace(InstalledVariantId)
             && Variants.All(item => item.VariantId != InstalledVariantId));
-    public string RestoreActionText => RequiresForceRestore ? "强制恢复" : "恢复";
+    public string RestoreActionText => RequiresForceRestore ? UiText.Get("ForceRestore") : UiText.Get("Restore");
     public string InstalledSourceText => IsLocalEdit
-        ? "来源：本地编辑"
+        ? UiText.Get("SourceLocalEdit")
         : IsLocalImport
-            ? "来源：本地导入"
+            ? UiText.Get("SourceLocalImport")
             : InstalledSource == "catalog"
-            ? "来源：社区翻译库"
-            : "来源：历史安装记录";
+            ? UiText.Get("SourceCommunityCatalog")
+            : UiText.Get("SourceInstallationHistory");
     public string InstalledVersionText
     {
         get
         {
             if (string.IsNullOrWhiteSpace(InstalledVariantId) || InstalledState is "unmanaged" or "restored")
             {
-                return "已安装版本：无";
+                return UiText.Get("InstalledVersionNone");
             }
             var variant = Variants.FirstOrDefault(item => item.VariantId == InstalledVariantId);
-            return $"已安装版本：{variant?.DisplayName ?? InstalledVariantId}";
+            return UiText.Format("InstalledVersionName", variant?.DisplayName ?? InstalledVariantId);
         }
     }
     public string ManagedSummaryText => $"{InstalledSourceText} · {InstalledVersionText}";
@@ -318,19 +319,19 @@ public sealed class GameItem : ObservableObject
         : Visibility.Collapsed;
     public bool HasCatalogWarning => !IsLocalEdit && !IsLocalImport && !IsCurrent && !HasNativeChinese;
     public string CatalogText => IsLocalEdit
-        ? "本地编辑译本"
+        ? UiText.Get("LocallyEditedTranslation")
         : IsLocalImport
-            ? "本地导入译本"
+            ? UiText.Get("LocallyImportedTranslation")
         : HasNativeChinese
-        ? "本游戏自带中文"
-        : $"索引状态：{CatalogStatusPresentation.Label(CatalogStatus)}";
+        ? UiText.Get("GameHasBuiltInChinese")
+        : UiText.Format("CatalogStatusFormat", CatalogStatusPresentation.Label(CatalogStatus));
     public string CatalogWarningText => IsLocalEdit || IsLocalImport || HasNativeChinese
         ? string.Empty
         : CatalogStatusPresentation.Warning(CatalogStatus);
     public string Subtitle => $"App ID {AppId}" + (string.IsNullOrWhiteSpace(DiscoveryText) ? string.Empty : $" · {DiscoveryText}");
     public string ContributorText => Contributors.Count == 0
-        ? "译本作者：未提供"
-        : $"译本作者：{string.Join("、", Contributors)}";
+        ? UiText.Get("TranslationAuthorsUnknown")
+        : UiText.Format("TranslationAuthorsFormat", string.Join("、", Contributors));
     public string CloudMetadataText => $"App ID {AppId} · {ContributorText}";
     public bool HasBinAsset => Variants.Any(option => option.HasBin);
     public bool HasJsonAsset => Variants.Any(option => option.HasJson);
@@ -340,7 +341,7 @@ public sealed class GameItem : ObservableObject
         var item = new GameItem
         {
             AppId = GetString(payload, "app_id", "0"),
-            GameName = GetString(payload, "game_name", "未知游戏"),
+            GameName = GetString(payload, "game_name", UiText.Get("UnknownGame")),
             CatalogStatus = GetString(payload, "catalog_status", "unknown"),
             Contributors = GetStringArray(payload, "contributors"),
             DiscoveryText = payload.TryGetProperty("discovery", out var discovery)
@@ -411,8 +412,8 @@ public sealed class GameItem : ObservableObject
 
     private static string DiscoveryLabel(string source) => source switch
     {
-        "installed" => "已安装",
-        "account-cache" => "账号缓存",
+        "installed" => UiText.Get("FilterInstalled"),
+        "account-cache" => UiText.Get("AccountCache"),
         "steam-web-api" => "Steam Web API",
         _ => source,
     };

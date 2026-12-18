@@ -5,6 +5,7 @@ using Satli.Core.Formats;
 using Satli.Core.TranslationProjects;
 using Satli_Gui.Models;
 using AchievementTranslation = Satli.Core.Formats.AchievementTranslation;
+using Satli_Gui.Localization;
 
 namespace Satli_Gui.Services;
 
@@ -22,7 +23,7 @@ internal sealed class AiProposalStore
     public async Task<Dictionary<string, AchievementTranslation>> LoadAsync()
     {
         if (!File.Exists(_path)) return new(StringComparer.Ordinal);
-        if (new FileInfo(_path).Length > 64 * 1024 * 1024) throw new InvalidDataException("待审结果过大。");
+        if (new FileInfo(_path).Length > 64 * 1024 * 1024) throw new InvalidDataException(UiText.Get("AiProposalTooLarge"));
         return JsonSerializer.Deserialize<Dictionary<string, AchievementTranslation>>(await File.ReadAllTextAsync(_path))
             ?? new(StringComparer.Ordinal);
     }

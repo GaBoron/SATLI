@@ -1,6 +1,7 @@
 using Microsoft.UI.Xaml.Controls;
 using Satli_Gui.Models;
 using Satli_Gui.Services;
+using Satli_Gui.Localization;
 
 namespace Satli_Gui.ViewModels;
 
@@ -43,13 +44,13 @@ public sealed partial class TranslationManagementViewModel
                     return;
                 }
                 ShowInfo(
-                    $"检测到 {game.GameName} 的 Steam 成就 schema 发生外部变化（{Describe(change.ChangeType)}）。"
-                    + $" 当前 BIN 状态：{game.StateText}。可选择通过 SATLI-lite 管理独立 JSON 显示；无需继续修改 BIN。",
+                    UiText.Format("SteamSchemaChanged", game.GameName, Describe(change.ChangeType))
+                    + UiText.Format("SteamSchemaChangedLiteSuggestion", game.StateText),
                     InfoBarSeverity.Warning);
             }
             catch (Exception exception)
             {
-                ShowException("监测 Steam 文件变化", exception);
+                ShowException(UiText.Get("WatchingSteamFileChanges"), exception);
             }
             finally
             {
@@ -64,9 +65,9 @@ public sealed partial class TranslationManagementViewModel
 
     private static string Describe(WatcherChangeTypes changeType) => changeType switch
     {
-        WatcherChangeTypes.Created => "重新创建",
-        WatcherChangeTypes.Deleted => "删除",
-        WatcherChangeTypes.Renamed => "重命名或替换",
-        _ => "内容或属性变化",
+        WatcherChangeTypes.Created => UiText.Get("SteamFileRecreated"),
+        WatcherChangeTypes.Deleted => UiText.Get("SteamFileDeleted"),
+        WatcherChangeTypes.Renamed => UiText.Get("SteamFileRenamedOrReplaced"),
+        _ => UiText.Get("SteamFileContentsOrAttributesChanged"),
     };
 }

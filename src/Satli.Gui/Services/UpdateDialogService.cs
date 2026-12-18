@@ -2,6 +2,7 @@ using System.Diagnostics;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Satli_Gui.Controls;
+using Satli_Gui.Localization;
 
 namespace Satli_Gui.Services;
 
@@ -34,7 +35,7 @@ public static class UpdateDialogService
         };
         var status = new TextBlock
         {
-            Text = "下载完成后会打开安装界面并关闭当前窗口。",
+            Text = UiText.Get("UpdateInstallerWindowHelp"),
             TextWrapping = TextWrapping.Wrap,
         };
         var content = new StackPanel { Spacing = 12, MinWidth = 560 };
@@ -52,10 +53,10 @@ public static class UpdateDialogService
         var dialog = new ContentDialog
         {
             XamlRoot = xamlRoot,
-            Title = $"发现新版本 v{update.LatestVersion}",
+            Title = UiText.Format("UpdateFoundTitle", update.LatestVersion),
             Content = content,
-            PrimaryButtonText = "下载并安装",
-            CloseButtonText = "取消",
+            PrimaryButtonText = UiText.Get("DownloadAndInstall"),
+            CloseButtonText = UiText.Get("Cancel"),
             DefaultButton = ContentDialogButton.Close,
         };
         dialog.Resources["ContentDialogMaxWidth"] = 720d;
@@ -67,11 +68,11 @@ public static class UpdateDialogService
             dialog.IsPrimaryButtonEnabled = false;
             progress.Visibility = Visibility.Visible;
             progress.IsIndeterminate = false;
-            status.Text = "正在下载安装程序…";
+            status.Text = UiText.Get("DownloadingInstaller");
             var reporter = new Progress<double>(value =>
             {
                 progress.Value = value * 100;
-                status.Text = $"正在下载安装程序… {value:P0}";
+                status.Text = UiText.Format("DownloadingInstallerProgress", value);
             });
             try
             {
@@ -79,7 +80,7 @@ public static class UpdateDialogService
                     update,
                     reporter,
                     cancellation.Token);
-                status.Text = "下载完成，正在打开安装界面…";
+                status.Text = UiText.Get("OpeningDownloadedInstaller");
                 Process.Start(new ProcessStartInfo(installer)
                 {
                     UseShellExecute = true,
@@ -92,14 +93,14 @@ public static class UpdateDialogService
             }
             catch (OperationCanceledException)
             {
-                status.Text = "下载已取消。";
+                status.Text = UiText.Get("DownloadCancelled");
                 dialog.IsPrimaryButtonEnabled = true;
             }
             catch (Exception exception)
             {
                 status.Text = NetworkErrorMessage.IsNetworkError(exception)
-                    ? NetworkErrorMessage.Describe(exception, "下载更新")
-                    : $"更新下载失败：{exception.Message}";
+                    ? NetworkErrorMessage.Describe(exception, UiText.Get("DownloadUpdate"))
+                    : UiText.Format("UpdateDownloadFailed", exception.Message);
                 dialog.IsPrimaryButtonEnabled = true;
                 await App.Logs.WriteAsync("错误", "更新", status.Text);
                 await App.Logs.WriteExceptionDetailsAsync("更新", exception);
@@ -130,8 +131,8 @@ public static class UpdateDialogService
             new Uri($"{UpdateService.RepositoryUrl}/"));
         var status = new TextBlock
         {
-            Text = "打开 Microsoft Store 后，请在产品页选择“更新”。如果已开启应用自动更新，"
-                + "Store 也可能已在后台开始下载。",
+            Text = UiText.Get("MicrosoftStoreUpdateInstructions")
+                + UiText.Get("MicrosoftStoreMayBeDownloading"),
             TextWrapping = TextWrapping.Wrap,
         };
         var content = new StackPanel { Spacing = 12, MinWidth = 560 };
@@ -139,7 +140,7 @@ public static class UpdateDialogService
         {
             Text = hasKnownVersion
                 ? $"v{update.CurrentVersion} → v{update.LatestVersion}"
-                : $"当前版本 v{update.CurrentVersion} → Microsoft Store 更新",
+                : UiText.Format("MicrosoftStoreUpdateCurrentVersion", update.CurrentVersion),
             Style = Application.Current.Resources["SubtitleTextBlockStyle"] as Style,
         });
         content.Children.Add(new Border
@@ -153,11 +154,11 @@ public static class UpdateDialogService
         {
             XamlRoot = xamlRoot,
             Title = hasKnownVersion
-                ? $"Microsoft Store 中有新版本 v{update.LatestVersion}"
-                : "Microsoft Store 中有可用更新",
+                ? UiText.Format("MicrosoftStoreVersionAvailable", update.LatestVersion)
+                : UiText.Get("MicrosoftStoreUpdateAvailable"),
             Content = content,
-            PrimaryButtonText = "在 Microsoft Store 中更新",
-            CloseButtonText = "稍后",
+            PrimaryButtonText = UiText.Get("UpdateInMicrosoftStore"),
+            CloseButtonText = UiText.Get("Later"),
             DefaultButton = ContentDialogButton.Primary,
         };
         dialog.Resources["ContentDialogMaxWidth"] = 720d;
@@ -171,13 +172,13 @@ public static class UpdateDialogService
                 args.Cancel = !opened;
                 if (!opened)
                 {
-                    status.Text = "无法打开 Microsoft Store，请稍后在 Store 的“库”页面检查更新。";
+                    status.Text = UiText.Get("MicrosoftStoreOpenHelp");
                 }
             }
             catch (Exception exception)
             {
                 args.Cancel = true;
-                status.Text = $"无法打开 Microsoft Store：{exception.Message}";
+                status.Text = UiText.Format("MicrosoftStoreOpenFailed", exception.Message);
                 await App.Logs.WriteExceptionDetailsAsync("更新", exception);
             }
             finally

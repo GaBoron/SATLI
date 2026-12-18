@@ -4,6 +4,7 @@ using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Navigation;
 using Satli_Gui.Models;
 using Satli_Gui.Services;
+using Satli_Gui.Localization;
 
 namespace Satli_Gui.Pages;
 
@@ -28,10 +29,10 @@ public sealed partial class RevisionHistoryPage : Page
         if (_game is null)
         {
             SetBusyState(false);
-            App.ViewModel.ShowInfo("无法打开修订历史：缺少游戏信息。", InfoBarSeverity.Error);
+            App.ViewModel.ShowInfo(UiText.Get("RevisionHistoryMissingGame"), InfoBarSeverity.Error);
             return;
         }
-        TitleText.Text = $"修订历史 · {_game.GameName}";
+        TitleText.Text = UiText.Format("RevisionHistoryForGame", _game.GameName);
         await LoadAsync();
     }
 
@@ -49,8 +50,8 @@ public sealed partial class RevisionHistoryPage : Page
             Revisions.Add(item);
         }
         StatusText.Text = items.Count == 0
-            ? "尚无正式修订；保存或导出不同内容后会创建 Git 提交。"
-            : $"共 {items.Count} 个 Git 修订。";
+            ? UiText.Get("NoPublishedRevisions")
+            : UiText.Format("GitRevisionCount", items.Count);
         await App.Logs.WriteAsync(
             "详细",
             "Git 修订",
@@ -75,7 +76,7 @@ public sealed partial class RevisionHistoryPage : Page
             await SchemaRevisionDiffDialog.ShowAsync(
                 XamlRoot,
                 diff,
-                $"Git 差异 · {revision.TitleText} · {revision.ShortCommit}");
+                UiText.Format("GitDiffTitle", revision.TitleText, revision.ShortCommit));
         });
     }
 
@@ -88,11 +89,11 @@ public sealed partial class RevisionHistoryPage : Page
         var formatDialog = new ContentDialog
         {
             XamlRoot = XamlRoot,
-            Title = $"导出修订 {revision.ShortCommit}",
-            Content = "选择导出为可直接使用的 BIN，或便于分享的 ZIP。",
-            PrimaryButtonText = "导出 ZIP",
-            SecondaryButtonText = "导出 BIN",
-            CloseButtonText = "取消",
+            Title = UiText.Format("ExportSpecificRevision", revision.ShortCommit),
+            Content = UiText.Get("ChooseRevisionExportFormat"),
+            PrimaryButtonText = UiText.Get("ExportZip"),
+            SecondaryButtonText = UiText.Get("ExportBIN"),
+            CloseButtonText = UiText.Get("Cancel"),
             DefaultButton = ContentDialogButton.Primary,
         };
         var formatResult = await formatDialog.ShowAsync();
@@ -107,14 +108,14 @@ public sealed partial class RevisionHistoryPage : Page
         {
             output = NativeFilePickerService.PickSaveFile(
                 App.WindowHandle,
-                "导出 Git 修订",
+                UiText.Get("ExportGitRevision"),
                 $"UserGameStatsSchema_{_game.AppId}{extension}",
-                format == "bin" ? "BIN 文件" : "ZIP 压缩文件",
+                format == "bin" ? UiText.Get("BinFile") : UiText.Get("ZipArchive"),
                 extension);
         }
         catch (Exception exception)
         {
-            App.ViewModel.ShowInfo($"无法打开保存位置选择器：{exception.Message}", InfoBarSeverity.Error);
+            App.ViewModel.ShowInfo(UiText.Format("SavePickerFailed", exception.Message), InfoBarSeverity.Error);
             await App.Logs.WriteExceptionDetailsAsync("文件选择器", exception);
             return;
         }
@@ -132,7 +133,7 @@ public sealed partial class RevisionHistoryPage : Page
                 $"修订导出完成。App ID={_game.AppId}；修订={revision.ShortCommit}；" +
                 $"格式={format}；文件={Path.GetFileName(output)}。",
                 detailed: true);
-            App.ViewModel.ShowInfo($"已导出修订：{output}", InfoBarSeverity.Success);
+            App.ViewModel.ShowInfo(UiText.Format("GitRevisionExported", output), InfoBarSeverity.Success);
         });
     }
 
@@ -158,8 +159,8 @@ public sealed partial class RevisionHistoryPage : Page
             if (!await ReplacementConfirmationDialog.ShowAsync(
                     XamlRoot,
                     previews,
-                    $"比较当前文件与修订 {revision.ShortCommit}",
-                    "备份并设为当前"))
+                    UiText.Format("CompareCurrentWithRevision", revision.ShortCommit),
+                    UiText.Get("BackUpAndMakeCurrent")))
             {
                 return;
             }
@@ -175,7 +176,7 @@ public sealed partial class RevisionHistoryPage : Page
                     "Git 修订",
                     $"修订已激活。App ID={_game.AppId}；修订={revision.ShortCommit}。",
                     detailed: true);
-                App.ViewModel.ShowInfo("所选修订已设为当前版本，并创建了新的 Git 提交。", InfoBarSeverity.Success);
+                App.ViewModel.ShowInfo(UiText.Get("RevisionMadeCurrent"), InfoBarSeverity.Success);
                 await LoadCoreAsync();
                 return true;
             });
@@ -205,7 +206,7 @@ public sealed partial class RevisionHistoryPage : Page
         }
         catch (Exception exception)
         {
-            App.ViewModel.ShowInfo($"修订操作失败：{exception.Message}", InfoBarSeverity.Error);
+            App.ViewModel.ShowInfo(UiText.Format("RevisionOperationFailed", exception.Message), InfoBarSeverity.Error);
             await App.Logs.WriteExceptionDetailsAsync("Git 修订", exception);
         }
         finally

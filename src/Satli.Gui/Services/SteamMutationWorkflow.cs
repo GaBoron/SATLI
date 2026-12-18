@@ -1,3 +1,5 @@
+using Satli_Gui.Localization;
+
 namespace Satli_Gui.Services;
 
 public enum SteamRunningChoice
@@ -77,7 +79,7 @@ public sealed class SteamMutationWorkflow
                 true,
                 true,
                 false,
-                $"翻译操作已成功，但无法重新启动 Steam：{exception.Message}");
+                UiText.Format("SteamRestartAfterMutationFailed", exception.Message));
         }
     }
 }

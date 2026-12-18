@@ -1,4 +1,5 @@
 using System.Text;
+using Satli_Gui.Localization;
 
 namespace Satli_Gui.Models;
 
@@ -18,15 +19,15 @@ public sealed record InstallOperationSummary(
             if (Failed == 0)
             {
                 return Succeeded == 1
-                    ? "所选翻译已安装。"
-                    : $"所选 {Succeeded} 个翻译已安装。";
+                    ? UiText.Get("SelectedTranslationInstalled")
+                    : UiText.Format("SelectedTranslationsInstalled", Succeeded);
             }
 
             var builder = new StringBuilder();
-            builder.Append($"批量安装已完成：成功 {Succeeded} 个，失败 {Failed} 个。");
+            builder.Append(UiText.Format("BatchInstallSummary", Succeeded, Failed));
             if (Succeeded > 0)
             {
-                builder.Append(" 单项失败未中止后续任务。");
+                builder.Append(UiText.Get("BatchInstallDidNotStop"));
             }
             foreach (var failure in Failures)
             {

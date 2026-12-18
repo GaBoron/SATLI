@@ -1,6 +1,7 @@
 using System.Diagnostics;
 using Satli_Gui.Models;
 using Satli_Gui.Services;
+using Satli_Gui.Localization;
 
 namespace Satli_Gui.ViewModels;
 
@@ -56,13 +57,13 @@ public sealed partial class TranslationManagementViewModel
                     && satliEvent.Payload.TryGetProperty("app_id", out var appId))
                 {
                     App.DispatcherQueue.TryEnqueue(
-                        () => _operation.SetStatus($"正在处理 App ID {appId.GetString()}…"));
+                        () => _operation.SetStatus(UiText.Format("ProcessingGameAppId", appId.GetString())));
                 }
                 else if (satliEvent.Event == "warning"
                     && satliEvent.Payload.TryGetProperty("message", out var warning))
                 {
                     App.DispatcherQueue.TryEnqueue(
-                        () => ShowInfo(warning.GetString() ?? "正在使用本地缓存。"));
+                        () => ShowInfo(warning.GetString() ?? UiText.Get("UsingLocalCache")));
                 }
             }, diagnostic, settings.Network, settings.SteamLibrary, settings.DownloadSources);
         }
@@ -70,7 +71,7 @@ public sealed partial class TranslationManagementViewModel
         {
             if (tracksGameLoading)
             {
-                _operation.GameLoading.Fail("游戏加载失败");
+                _operation.GameLoading.Fail(UiText.Get("GameLoadingFailed"));
             }
             await Task.WhenAll(diagnosticWrites);
             await App.Logs.WriteAsync(
@@ -82,7 +83,7 @@ public sealed partial class TranslationManagementViewModel
         await Task.WhenAll(diagnosticWrites);
         if (tracksGameLoading)
         {
-            _operation.GameLoading.Finish(result.IsSuccess ? "游戏加载完成" : "游戏加载失败");
+            _operation.GameLoading.Finish(result.IsSuccess ? UiText.Get("GameLoadingComplete") : UiText.Get("GameLoadingFailed"));
         }
         await App.Logs.WriteAsync(
             result.IsSuccess ? "信息" : "错误",

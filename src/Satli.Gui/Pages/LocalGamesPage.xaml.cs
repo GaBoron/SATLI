@@ -4,6 +4,7 @@ using Satli_Gui.Models;
 using Satli_Gui.Services;
 using Satli_Gui.ViewModels;
 using Windows.System;
+using Satli_Gui.Localization;
 
 namespace Satli_Gui.Pages;
 
@@ -37,12 +38,12 @@ public sealed partial class LocalGamesPage : Page
         {
             if (!await Launcher.LaunchUriAsync(LocalizerUri))
             {
-                App.ViewModel.ShowInfo("无法打开 Steam Achievement Localizer Skill 页面。", InfoBarSeverity.Error);
+                App.ViewModel.ShowInfo(UiText.Get("LocalizerSkillOpenFailed"), InfoBarSeverity.Error);
             }
         }
         catch (Exception exception)
         {
-            App.ViewModel.ShowInfo($"无法打开 Localizer Skill 页面：{exception.Message}", InfoBarSeverity.Error);
+            App.ViewModel.ShowInfo(UiText.Format("LocalizerSkillOpenError", exception.Message), InfoBarSeverity.Error);
         }
     }
 
@@ -68,8 +69,8 @@ public sealed partial class LocalGamesPage : Page
             if (!await ReplacementConfirmationDialog.ShowAsync(
                     XamlRoot,
                     [preview.Replacement],
-                    "确认导入本地翻译",
-                    "导入并安装"))
+                    UiText.Get("ConfirmLocalTranslationImport"),
+                    UiText.Get("ImportAndInstall")))
             {
                 return;
             }
@@ -84,14 +85,14 @@ public sealed partial class LocalGamesPage : Page
                 await ViewModel.RefreshAsync();
                 await App.ViewModel.Translations.ScanAsync(refreshCatalog: false);
                 App.ViewModel.ShowInfo(
-                    $"已导入并安装 {preview.Replacement.GameName}（App ID {preview.Replacement.AppId}）。",
+                    UiText.Format("LocalTranslationImported", preview.Replacement.GameName, preview.Replacement.AppId),
                     InfoBarSeverity.Success);
                 return true;
             });
         }
         catch (Exception exception)
         {
-            App.ViewModel.ShowInfo($"本地导入失败：{exception.Message}", InfoBarSeverity.Error);
+            App.ViewModel.ShowInfo(UiText.Format("LocalTranslationImportFailed", exception.Message), InfoBarSeverity.Error);
             await App.Logs.WriteExceptionDetailsAsync("本地导入", exception);
         }
         finally
@@ -161,7 +162,7 @@ public sealed partial class LocalGamesPage : Page
             await ReplacementConfirmationDialog.ShowReadOnlyAsync(
                 XamlRoot,
                 [preview],
-                $"查看本地成就 · {game.GameName}");
+                UiText.Format("ViewLocalAchievementsFor", game.GameName));
         }
     }
 
@@ -179,13 +180,13 @@ public sealed partial class LocalGamesPage : Page
         {
             return NativeFilePickerService.PickOpenFile(
                 App.WindowHandle,
-                "选择 Localizer Skill 生成的 BIN 或 ZIP",
-                ("Steam 成就 schema", "*.bin"),
-                ("ZIP 压缩文件", "*.zip"));
+                UiText.Get("PickLocalizerSkillFile"),
+                (UiText.Get("SteamAchievementSchema"), "*.bin"),
+                (UiText.Get("ZipArchive"), "*.zip"));
         }
         catch (Exception exception)
         {
-            App.ViewModel.ShowInfo($"无法打开本地导入文件选择器：{exception.Message}", InfoBarSeverity.Error);
+            App.ViewModel.ShowInfo(UiText.Format("ImportPickerFailed", exception.Message), InfoBarSeverity.Error);
             await App.Logs.WriteExceptionDetailsAsync("文件选择器", exception);
             return null;
         }

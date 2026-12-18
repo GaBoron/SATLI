@@ -1,0 +1,3409 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms</value>
+  </resheader>
+  <data name="AIAPIType" xml:space="preserve">
+    <value>AI 介面型別</value>
+  </data>
+  <data name="AITranslation" xml:space="preserve">
+    <value>AI 翻譯</value>
+  </data>
+  <data name="APIEndpoint" xml:space="preserve">
+    <value>介面地址</value>
+  </data>
+  <data name="APIKey" xml:space="preserve">
+    <value>API 金鑰</value>
+  </data>
+  <data name="About" xml:space="preserve">
+    <value>關於</value>
+  </data>
+  <data name="AboutAppVersion" xml:space="preserve">
+    <value>軟體版本：v{0}</value>
+  </data>
+  <data name="AboutDistributionChannel" xml:space="preserve">
+    <value>安裝來源：{0}</value>
+  </data>
+  <data name="AccountCache" xml:space="preserve">
+    <value>賬號快取</value>
+  </data>
+  <data name="AchievementDescription" xml:space="preserve">
+    <value>說明</value>
+  </data>
+  <data name="AchievementDisplayLanguage" xml:space="preserve">
+    <value>顯示語言</value>
+  </data>
+  <data name="AchievementEditFailed" xml:space="preserve">
+    <value>成就編輯操作失敗：{0}</value>
+  </data>
+  <data name="AchievementEditor" xml:space="preserve">
+    <value>成就編輯器</value>
+  </data>
+  <data name="AchievementEditorMissingGame" xml:space="preserve">
+    <value>無法開啟成就編輯器：缺少遊戲資訊。</value>
+  </data>
+  <data name="AchievementEditorSummary" xml:space="preserve">
+    <value>App ID {0} · {1} 個成就 · </value>
+  </data>
+  <data name="AchievementFilterSummary" xml:space="preserve">
+    <value>目標語言 {0} · 顯示 {1}/{2} · </value>
+  </data>
+  <data name="AchievementHasUnsavedChanges" xml:space="preserve">
+    <value> · 有未儲存修改</value>
+  </data>
+  <data name="AchievementIDOrText" xml:space="preserve">
+    <value>成就 ID 或文字</value>
+  </data>
+  <data name="AchievementId" xml:space="preserve">
+    <value>成就 ID</value>
+  </data>
+  <data name="AchievementMissingFields" xml:space="preserve">
+    <value>缺少名稱 {0} · 缺少說明 {1}</value>
+  </data>
+  <data name="AchievementName" xml:space="preserve">
+    <value>名稱</value>
+  </data>
+  <data name="AiAddAccount" xml:space="preserve">
+    <value>新增其他帳戶</value>
+  </data>
+  <data name="AiApplySuggestionsHelp" xml:space="preserve">
+    <value>「填充空白」逐欄位保留已有文字；「覆蓋選中項」只替換下方選中的成就。取消會保留待審結果。</value>
+  </data>
+  <data name="AiAuthorized" xml:space="preserve">
+    <value>授權成功，請取得模型清單。</value>
+  </data>
+  <data name="AiAuthorizing" xml:space="preserve">
+    <value>正在要求訂閱授權…</value>
+  </data>
+  <data name="AiAvailableModels" xml:space="preserve">
+    <value>可用模型</value>
+  </data>
+  <data name="AiBatchSaved" xml:space="preserve">
+    <value>批次已完成並儲存</value>
+  </data>
+  <data name="AiBinControlCharacters" xml:space="preserve">
+    <value>BIN 文字不能包含換行或控制字元，請重試此項。</value>
+  </data>
+  <data name="AiBrowserConsent" xml:space="preserve">
+    <value>請在系統瀏覽器中完成授權，再回到這裡。</value>
+  </data>
+  <data name="AiBrowserFailed" xml:space="preserve">
+    <value>無法開啟系統瀏覽器。</value>
+  </data>
+  <data name="AiCancelKeepCompleted" xml:space="preserve">
+    <value>取消並保留已完成結果</value>
+  </data>
+  <data name="AiCharactersReceived" xml:space="preserve">
+    <value> · 本批已接收 {0} 字元</value>
+  </data>
+  <data name="AiCheckContinue" xml:space="preserve">
+    <value>驗證並繼續</value>
+  </data>
+  <data name="AiCheckPreview" xml:space="preserve">
+    <value>驗證並預覽</value>
+  </data>
+  <data name="AiCheckReply" xml:space="preserve">
+    <value>找不到有效譯文。請檢查 JSON、目標語言、成就 ID 和預留位置，再貼上完整回覆。</value>
+  </data>
+  <data name="AiChooseModel" xml:space="preserve">
+    <value>輸入模型 ID 或從清單選擇</value>
+  </data>
+  <data name="AiClearProviderKey" xml:space="preserve">
+    <value>清除此服務的金鑰</value>
+  </data>
+  <data name="AiClientMissing" xml:space="preserve">
+    <value>找不到獨立版 copilot.exe</value>
+  </data>
+  <data name="AiClientSetup" xml:space="preserve">
+    <value>請將獨立版 copilot.exe 加入 PATH，登入後重新啟動 SATLI。</value>
+  </data>
+  <data name="AiConnecting" xml:space="preserve">
+    <value>正在連線服務</value>
+  </data>
+  <data name="AiConsentText" xml:space="preserve">
+    <value>翻譯內容包含遊戲名稱、App ID、API ID 和所有可用語言的文字。模型可能消耗訂閱額度或產生費用，譯文需要人工校對。</value>
+  </data>
+  <data name="AiContextSummary" xml:space="preserve">
+    <value>目標語言：{0}；成就：{1}；已有待審結果：{2}。
+</value>
+  </data>
+  <data name="AiContinueWithPlan" xml:space="preserve">
+    <value>使用 ChatGPT 繼續</value>
+  </data>
+  <data name="AiCopyManually" xml:space="preserve">
+    <value>請按 Ctrl+C 複製</value>
+  </data>
+  <data name="AiCopyPrompt" xml:space="preserve">
+    <value>複製提示詞</value>
+  </data>
+  <data name="AiCustomHint" xml:space="preserve">
+    <value>只填寫你信任的完整 HTTPS 介面網址，請勿包含認證資訊、查詢參數或片段。</value>
+  </data>
+  <data name="AiElapsed" xml:space="preserve">
+    <value>已用時 {0}</value>
+  </data>
+  <data name="AiEnterModel" xml:space="preserve">
+    <value>輸入模型 ID</value>
+  </data>
+  <data name="AiFetchModels" xml:space="preserve">
+    <value>取得模型清單</value>
+  </data>
+  <data name="AiFetchingModels" xml:space="preserve">
+    <value>正在取得模型清單…</value>
+  </data>
+  <data name="AiFillBlanks" xml:space="preserve">
+    <value>填充空白</value>
+  </data>
+  <data name="AiFollowLatest" xml:space="preserve">
+    <value>跟隨最新內容</value>
+  </data>
+  <data name="AiGenerateSuggestions" xml:space="preserve">
+    <value>生成參考譯文</value>
+  </data>
+  <data name="AiGeneratingSuggestions" xml:space="preserve">
+    <value>正在生成 AI 參考譯文</value>
+  </data>
+  <data name="AiGenerationIncomplete" xml:space="preserve">
+    <value>AI 翻譯未完成。請檢查 AI 設定、模型許可權及網路；已儲存的人工草稿和待審結果保留。</value>
+  </data>
+  <data name="AiHintArk" xml:space="preserve">
+    <value>可填寫已啟用的模型 ID 或推論端點 ID。</value>
+  </data>
+  <data name="AiHintChutes" xml:space="preserve">
+    <value>訂閱僅限個人互動與低頻率 API 使用，請留意方案限制。</value>
+  </data>
+  <data name="AiHintCopilot" xml:space="preserve">
+    <value>請先安裝獨立版 GitHub Copilot CLI 並登入。請確認程式路徑，只使用可信任的本機用戶端。CLI 會使用自己的帳戶與網路設定，可能保留本機工作階段。模型可填 auto。</value>
+  </data>
+  <data name="AiHintGo" xml:space="preserve">
+    <value>使用 Go 方案金鑰，限 {0} 模型。</value>
+  </data>
+  <data name="AiHintInference" xml:space="preserve">
+    <value>可使用帳戶的推論額度，超出後可能另行收費。</value>
+  </data>
+  <data name="AiHintMiMo" xml:space="preserve">
+    <value>使用對應區域的 MiMo Token Plan 金鑰，請先確認方案支援目前用途。</value>
+  </data>
+  <data name="AiHintMiniMax" xml:space="preserve">
+    <value>訂閱金鑰使用方案額度，一般 API 金鑰按用量計費。請確認金鑰類型和可用模型。</value>
+  </data>
+  <data name="AiHintOllama" xml:space="preserve">
+    <value>使用 Ollama 雲端帳戶的模型額度。</value>
+  </data>
+  <data name="AiHintPersonal" xml:space="preserve">
+    <value>僅限訂閱內的個人非商業使用。</value>
+  </data>
+  <data name="AiHintPlan" xml:space="preserve">
+    <value>使用已授權的 ChatGPT 方案或點數。請登入後選取此帳戶可用的模型。</value>
+  </data>
+  <data name="AiHintPoe" xml:space="preserve">
+    <value>可使用 Poe 訂閱點數。請選擇支援文字對話的機器人。</value>
+  </data>
+  <data name="AiHintSonar" xml:space="preserve">
+    <value>請填寫 Sonar 模型 ID。此服務可能自行連網搜尋，不受下方連網選項控制。</value>
+  </data>
+  <data name="AiHintSpark" xml:space="preserve">
+    <value>填寫服務主控台的 API Password 和模型 ID。</value>
+  </data>
+  <data name="AiHintSynthetic" xml:space="preserve">
+    <value>請確認所選模型是否包含在訂閱中。</value>
+  </data>
+  <data name="AiItemsToGenerate" xml:space="preserve">
+    <value>待生成 {0} 項。</value>
+  </data>
+  <data name="AiKeepSuggestionsForLater" xml:space="preserve">
+    <value>保留待審，暫不填充</value>
+  </data>
+  <data name="AiKeyEncryptionFailed" xml:space="preserve">
+    <value>無法加密金鑰，設定未儲存。請檢查當前 Windows 使用者環境。</value>
+  </data>
+  <data name="AiKeyHint" xml:space="preserve">
+    <value>請使用允許第三方應用程式呼叫的 API 金鑰。一般會員與程式設計方案可能不含 API 額度。</value>
+  </data>
+  <data name="AiKeyPlaceholder" xml:space="preserve">
+    <value>留白以保留此介面的金鑰</value>
+  </data>
+  <data name="AiLocalClient" xml:space="preserve">
+    <value>本機用戶端</value>
+  </data>
+  <data name="AiLocalSignOutOnly" xml:space="preserve">
+    <value>已清除本機權杖，尚未確認遠端撤銷。請在服務商的帳戶設定中中斷連線。</value>
+  </data>
+  <data name="AiLocatingClient" xml:space="preserve">
+    <value>正在尋找本機用戶端…</value>
+  </data>
+  <data name="AiManageUsage" xml:space="preserve">
+    <value>管理用量</value>
+  </data>
+  <data name="AiManualBatch" xml:space="preserve">
+    <value>手動翻譯 · {0}–{1} / {2}</value>
+  </data>
+  <data name="AiManualHelp" xml:space="preserve">
+    <value>將提示詞傳送至你選擇的聊天應用程式，再將完整的 JSON 回覆貼到下方。SATLI 不會自動連網或讀取剪貼簿。</value>
+  </data>
+  <data name="AiManualMethod" xml:space="preserve">
+    <value>手動複製到聊天應用程式，再貼上回覆</value>
+  </data>
+  <data name="AiMethod" xml:space="preserve">
+    <value>翻譯方式</value>
+  </data>
+  <data name="AiModelCount" xml:space="preserve">
+    <value>已取得 {0} 個模型，請選擇支援對話的模型。</value>
+  </data>
+  <data name="AiModelId" xml:space="preserve">
+    <value>模型 ID</value>
+  </data>
+  <data name="AiModelNoValidResult" xml:space="preserve">
+    <value>服務未返回有效譯文。請檢查模型、介面、許可權或額度。</value>
+  </data>
+  <data name="AiModelReply" xml:space="preserve">
+    <value>模型回覆</value>
+  </data>
+  <data name="AiModelTestPassed" xml:space="preserve">
+    <value>模型連線與譯文驗證通過。變更設定後請儲存。</value>
+  </data>
+  <data name="AiNameArkBeijing" xml:space="preserve">
+    <value>火山方舟 · 北京</value>
+  </data>
+  <data name="AiNameBailianBeijing" xml:space="preserve">
+    <value>阿里雲百鍊 · 北京</value>
+  </data>
+  <data name="AiNameBailianSingapore" xml:space="preserve">
+    <value>阿里雲百鍊 · 新加坡</value>
+  </data>
+  <data name="AiNameCustom" xml:space="preserve">
+    <value>自訂相容介面</value>
+  </data>
+  <data name="AiNameGlm" xml:space="preserve">
+    <value>智譜 GLM</value>
+  </data>
+  <data name="AiNameHunyuan" xml:space="preserve">
+    <value>騰訊混元</value>
+  </data>
+  <data name="AiNameKimiChina" xml:space="preserve">
+    <value>Kimi · 中國</value>
+  </data>
+  <data name="AiNameKimiGlobal" xml:space="preserve">
+    <value>Kimi · 國際</value>
+  </data>
+  <data name="AiNameMiMo" xml:space="preserve">
+    <value>小米 MiMo</value>
+  </data>
+  <data name="AiNameMiMoAmsterdam" xml:space="preserve">
+    <value>小米 MiMo Token Plan · 阿姆斯特丹</value>
+  </data>
+  <data name="AiNameMiMoChina" xml:space="preserve">
+    <value>小米 MiMo Token Plan · 中國</value>
+  </data>
+  <data name="AiNameMiMoSingapore" xml:space="preserve">
+    <value>小米 MiMo Token Plan · 新加坡</value>
+  </data>
+  <data name="AiNameMiniMaxChina" xml:space="preserve">
+    <value>MiniMax · 中國</value>
+  </data>
+  <data name="AiNameMiniMaxGlobal" xml:space="preserve">
+    <value>MiniMax · 國際</value>
+  </data>
+  <data name="AiNameModelScope" xml:space="preserve">
+    <value>魔搭 ModelScope</value>
+  </data>
+  <data name="AiNameNanoApi" xml:space="preserve">
+    <value>NanoGPT · 通用 API</value>
+  </data>
+  <data name="AiNameNanoSubscription" xml:space="preserve">
+    <value>NanoGPT · 訂閱專用</value>
+  </data>
+  <data name="AiNamePlan" xml:space="preserve">
+    <value>ChatGPT 訂閱</value>
+  </data>
+  <data name="AiNameQianfan" xml:space="preserve">
+    <value>百度千帆</value>
+  </data>
+  <data name="AiNameSiliconFlowChina" xml:space="preserve">
+    <value>矽基流動</value>
+  </data>
+  <data name="AiNameSiliconFlowGlobal" xml:space="preserve">
+    <value>SiliconFlow · 國際</value>
+  </data>
+  <data name="AiNameSpark" xml:space="preserve">
+    <value>訊飛星火 · v1</value>
+  </data>
+  <data name="AiNameStepFun" xml:space="preserve">
+    <value>階躍星辰</value>
+  </data>
+  <data name="AiNoModels" xml:space="preserve">
+    <value>找不到可用的模型，請檢查帳戶權限。</value>
+  </data>
+  <data name="AiNoSavedKey" xml:space="preserve">
+    <value>此介面尚未儲存金鑰。金鑰依服務分開加密儲存，更改網址或通訊協定後須重新填寫。</value>
+  </data>
+  <data name="AiNoVerifiedSources" xml:space="preserve">
+    <value>服務未返回可核驗的網站來源。</value>
+  </data>
+  <data name="AiOnlyMissingProposals" xml:space="preserve">
+    <value>僅生成尚無有效待審結果的專案</value>
+  </data>
+  <data name="AiOperationCancelled" xml:space="preserve">
+    <value>操作已取消或逾時。</value>
+  </data>
+  <data name="AiPasteReply" xml:space="preserve">
+    <value>貼上這一批的完整回覆</value>
+  </data>
+  <data name="AiPlanAccount" xml:space="preserve">
+    <value>訂閱帳戶</value>
+  </data>
+  <data name="AiPlanConnected" xml:space="preserve">
+    <value>已連結訂閱帳戶</value>
+  </data>
+  <data name="AiPlanFailed" xml:space="preserve">
+    <value>操作失敗，請檢查網路和方案權限，或重新登入。</value>
+  </data>
+  <data name="AiPlanNotice" xml:space="preserve">
+    <value>儲存設定後，參考翻譯會使用此帳戶的方案額度或點數。可在服務商的帳戶設定中管理用量。</value>
+  </data>
+  <data name="AiPreparePrompt" xml:space="preserve">
+    <value>準備提示詞</value>
+  </data>
+  <data name="AiProgressValidated" xml:space="preserve">
+    <value>已驗證 {0}/{1} 項；失敗 {2} 項。</value>
+  </data>
+  <data name="AiPromptAndSource" xml:space="preserve">
+    <value>提示詞與成就原文</value>
+  </data>
+  <data name="AiPromptCopied" xml:space="preserve">
+    <value>已複製</value>
+  </data>
+  <data name="AiProposalTooLarge" xml:space="preserve">
+    <value>待審結果過大。</value>
+  </data>
+  <data name="AiProvider" xml:space="preserve">
+    <value>服務商</value>
+  </data>
+  <data name="AiProviderFailed" xml:space="preserve">
+    <value>操作失敗，請檢查金鑰和權限。若介面未提供模型清單，可手動輸入模型 ID。</value>
+  </data>
+  <data name="AiReadingAccounts" xml:space="preserve">
+    <value>正在讀取訂閱帳戶…</value>
+  </data>
+  <data name="AiReasoningSummary" xml:space="preserve">
+    <value>服務提供的思考過程 / 摘要</value>
+  </data>
+  <data name="AiReplaceSelected" xml:space="preserve">
+    <value>覆蓋選中項</value>
+  </data>
+  <data name="AiResponseSilence" xml:space="preserve">
+    <value> · 未收到新響應 {0} 秒</value>
+  </data>
+  <data name="AiRetryMissing" xml:space="preserve">
+    <value>
+再次點選 AI 翻譯可重試缺少專案。</value>
+  </data>
+  <data name="AiReviewTitle" xml:space="preserve">
+    <value>審閱 AI 參考譯文</value>
+  </data>
+  <data name="AiSelectChatModel" xml:space="preserve">
+    <value>選擇可用的對話模型</value>
+  </data>
+  <data name="AiSendDirect" xml:space="preserve">
+    <value>直接傳送至 {0} · {1}</value>
+  </data>
+  <data name="AiSettingsNotice" xml:space="preserve">
+    <value>測試會使用目前填寫的設定，儲存後編輯器才會使用。測試、翻譯及搜尋可能消耗訂閱額度或產生費用。翻譯會傳送遊戲資訊及多語言成就文字，請人工校對結果。</value>
+  </data>
+  <data name="AiSettingsSaveFailed" xml:space="preserve">
+    <value>AI 設定儲存失敗，請重試。</value>
+  </data>
+  <data name="AiSettingsSaved" xml:space="preserve">
+    <value>AI 設定已儲存。</value>
+  </data>
+  <data name="AiSignInAgain" xml:space="preserve">
+    <value>請重新登入並授權訂閱帳戶。</value>
+  </data>
+  <data name="AiSignInRequired" xml:space="preserve">
+    <value>請先登入訂閱帳戶。</value>
+  </data>
+  <data name="AiSignInSelect" xml:space="preserve">
+    <value>登入並取得模型清單後選擇</value>
+  </data>
+  <data name="AiSignOut" xml:space="preserve">
+    <value>登出帳戶</value>
+  </data>
+  <data name="AiSignedOut" xml:space="preserve">
+    <value>已登出帳戶。</value>
+  </data>
+  <data name="AiSignedOutSuffix" xml:space="preserve">
+    <value>（已登出）</value>
+  </data>
+  <data name="AiSigningOut" xml:space="preserve">
+    <value>正在登出訂閱帳戶…</value>
+  </data>
+  <data name="AiSourceWebsites" xml:space="preserve">
+    <value>參考網站</value>
+  </data>
+  <data name="AiStageConnected" xml:space="preserve">
+    <value>服務連線正常，正在等候結果</value>
+  </data>
+  <data name="AiStageProcessing" xml:space="preserve">
+    <value>服務已接收，正在處理</value>
+  </data>
+  <data name="AiStageReasoning" xml:space="preserve">
+    <value>正在思考（服務提供的文字）</value>
+  </data>
+  <data name="AiStageReasoningReceived" xml:space="preserve">
+    <value>已收到服務提供的思考文字或摘要</value>
+  </data>
+  <data name="AiStageRetryBasic" xml:space="preserve">
+    <value>介面不支援選用功能，正以基本模式重試</value>
+  </data>
+  <data name="AiStageRetryJson" xml:space="preserve">
+    <value>正在嘗試 JSON 物件模式</value>
+  </data>
+  <data name="AiStageRetryWithoutSummary" xml:space="preserve">
+    <value>介面拒絕選用參數，正嘗試不要求摘要的相容模式</value>
+  </data>
+  <data name="AiStageSearchComplete" xml:space="preserve">
+    <value>資料查詢完成</value>
+  </data>
+  <data name="AiStageSearchResults" xml:space="preserve">
+    <value>收到資料查詢結果</value>
+  </data>
+  <data name="AiStageSearching" xml:space="preserve">
+    <value>正在查詢資料</value>
+  </data>
+  <data name="AiStageSubmitting" xml:space="preserve">
+    <value>正在提交批次（已處理 {0}/{1} 項）</value>
+  </data>
+  <data name="AiStageSummarizing" xml:space="preserve">
+    <value>正在思考（服務提供的摘要）</value>
+  </data>
+  <data name="AiStageTranslating" xml:space="preserve">
+    <value>正在產生譯文</value>
+  </data>
+  <data name="AiStageValidating" xml:space="preserve">
+    <value>正在驗證結果</value>
+  </data>
+  <data name="AiStageWaitingForClient" xml:space="preserve">
+    <value>正在等待 GitHub Copilot CLI 傳回譯文</value>
+  </data>
+  <data name="AiStageWaitingForReply" xml:space="preserve">
+    <value>介面未使用串流回應，正在等待完整結果</value>
+  </data>
+  <data name="AiStageWaitingToRetry" xml:space="preserve">
+    <value>服務受限或暫時無法使用，正在等待重試</value>
+  </data>
+  <data name="AiStoredEncryptedKey" xml:space="preserve">
+    <value>已為此介面加密儲存金鑰，僅目前的 Windows 使用者可用。</value>
+  </data>
+  <data name="AiSuggestionEntry" xml:space="preserve">
+    <value>{0}
+名稱：{1} → {2}
+說明：{3} → {4}</value>
+  </data>
+  <data name="AiSuggestionTotals" xml:space="preserve">
+    <value>有效待審 {0} 項；本輪失敗 {1} 項。AI 生成不等於已審校。
+</value>
+  </data>
+  <data name="AiTestOffline" xml:space="preserve">
+    <value>離線模式下無法連線至 AI 服務。</value>
+  </data>
+  <data name="AiTestService" xml:space="preserve">
+    <value>測試模型（會呼叫服務）</value>
+  </data>
+  <data name="AiTestingModel" xml:space="preserve">
+    <value>正在測試模型…</value>
+  </data>
+  <data name="AiViewSuggestions" xml:space="preserve">
+    <value>檢視待審結果</value>
+  </data>
+  <data name="AiWaitingForReasoning" xml:space="preserve">
+    <value>等待服務返回思考文字或摘要；部分介面或模型不提供。</value>
+  </data>
+  <data name="AiWebSearch" xml:space="preserve">
+    <value>允許上網查證術語（視服務及模型而定）</value>
+  </data>
+  <data name="AlreadyUpToDate" xml:space="preserve">
+    <value>當前已是最新版本 v{0}。</value>
+  </data>
+  <data name="AppLanguage" xml:space="preserve">
+    <value>介面語言</value>
+  </data>
+  <data name="AppLanguageDescription" xml:space="preserve">
+    <value>跟隨 Windows，或選擇介面語言。重新啟動 SATLI 後生效。</value>
+  </data>
+  <data name="AppLanguageRestartNotice" xml:space="preserve">
+    <value>介面語言已儲存，重啟 SATLI 後生效。</value>
+  </data>
+  <data name="AppTheme" xml:space="preserve">
+    <value>應用主題</value>
+  </data>
+  <data name="ApplyJson" xml:space="preserve">
+    <value>應用 JSON</value>
+  </data>
+  <data name="ApplyLiteJsonExplanation" xml:space="preserve">
+    <value>將向 SATLI-lite 匯入並請求啟用 {0} 譯文。此操作不修改 Steam BIN，也不建立 BIN 安裝或備份記錄。若 lite 已有譯本，下一步會單獨確認覆蓋。</value>
+  </data>
+  <data name="ApplyUsingLite" xml:space="preserve">
+    <value>透過 SATLI-lite 應用</value>
+  </data>
+  <data name="Available" xml:space="preserve">
+    <value>可管理</value>
+  </data>
+  <data name="AvailableGames" xml:space="preserve">
+    <value>可管理遊戲</value>
+  </data>
+  <data name="Back" xml:space="preserve">
+    <value>返回</value>
+  </data>
+  <data name="BackUpAndMakeCurrent" xml:space="preserve">
+    <value>備份並設為當前</value>
+  </data>
+  <data name="BackingUpInstallingLocalTranslation" xml:space="preserve">
+    <value>正在備份並安裝本地翻譯…</value>
+  </data>
+  <data name="BatchInstallDidNotStop" xml:space="preserve">
+    <value> 單項失敗未中止後續任務。</value>
+  </data>
+  <data name="BatchInstallSummary" xml:space="preserve">
+    <value>批次安裝已完成：成功 {0} 個，失敗 {1} 個。</value>
+  </data>
+  <data name="BinFile" xml:space="preserve">
+    <value>BIN 檔案</value>
+  </data>
+  <data name="BinLegacy" xml:space="preserve">
+    <value>BIN（舊方式）</value>
+  </data>
+  <data name="BinLocked" xml:space="preserve">
+    <value>BIN（已鎖定）</value>
+  </data>
+  <data name="BinNotAvailableForVariant" xml:space="preserve">
+    <value>BIN（此譯本未提供）</value>
+  </data>
+  <data name="Browse" xml:space="preserve">
+    <value>瀏覽…</value>
+  </data>
+  <data name="BrowseLocalGamesOrImportAStandard" xml:space="preserve">
+    <value>檢視本機遊戲，或匯入 Localizer Skill 生成的標準 BIN/ZIP。</value>
+  </data>
+  <data name="BrowseTranslationsInTheOnlineCatalogAnd" xml:space="preserve">
+    <value>檢視雲端翻譯目錄收錄的全部翻譯及其當前狀態。</value>
+  </data>
+  <data name="CanTFindYourGame" xml:space="preserve">
+    <value>未找到遊戲？</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>取消</value>
+  </data>
+  <data name="CancelFetch" xml:space="preserve">
+    <value>取消獲取</value>
+  </data>
+  <data name="CatalogBrokenWarning" xml:space="preserve">
+    <value>該翻譯已標記為失效，不建議安裝。</value>
+  </data>
+  <data name="CatalogIneffectiveWarning" xml:space="preserve">
+    <value>該翻譯可能無法在當前遊戲版本中生效。</value>
+  </data>
+  <data name="CatalogNoJsonPreview" xml:space="preserve">
+    <value>當前目錄未提供 JSON 預覽，請重新整理目錄。</value>
+  </data>
+  <data name="CatalogOutdatedWarning" xml:space="preserve">
+    <value>該翻譯可能已經過期，安裝前請確認它仍適用於當前遊戲版本。</value>
+  </data>
+  <data name="CatalogPendingWarning" xml:space="preserve">
+    <value>該翻譯仍在審核中，當前不建議安裝。</value>
+  </data>
+  <data name="CatalogRefreshFailedUseCache" xml:space="preserve">
+    <value>雲端索引重新整理失敗，將嘗試使用已驗證的本地快取。</value>
+  </data>
+  <data name="CatalogRetiredWarning" xml:space="preserve">
+    <value>該翻譯已經停用，不建議繼續安裝。</value>
+  </data>
+  <data name="CatalogStatusBroken" xml:space="preserve">
+    <value>已失效</value>
+  </data>
+  <data name="CatalogStatusCurrent" xml:space="preserve">
+    <value>可用</value>
+  </data>
+  <data name="CatalogStatusFormat" xml:space="preserve">
+    <value>索引狀態：{0}</value>
+  </data>
+  <data name="CatalogStatusNotKnown" xml:space="preserve">
+    <value>收錄狀態未知</value>
+  </data>
+  <data name="CatalogStatusPending" xml:space="preserve">
+    <value>審核中</value>
+  </data>
+  <data name="CatalogStatusPossiblyIneffective" xml:space="preserve">
+    <value>可能不生效</value>
+  </data>
+  <data name="CatalogStatusPossiblyOutdated" xml:space="preserve">
+    <value>可能過期</value>
+  </data>
+  <data name="CatalogStatusRetired" xml:space="preserve">
+    <value>已停用</value>
+  </data>
+  <data name="CatalogStatusUnavailable" xml:space="preserve">
+    <value>不可用</value>
+  </data>
+  <data name="CatalogStatusUnlisted" xml:space="preserve">
+    <value>未收錄</value>
+  </data>
+  <data name="CatalogStatusUnrecognized" xml:space="preserve">
+    <value>未知狀態</value>
+  </data>
+  <data name="CatalogUnavailableWarning" xml:space="preserve">
+    <value>該翻譯當前不可用。</value>
+  </data>
+  <data name="CatalogUnknownWarning" xml:space="preserve">
+    <value>當前無法讀取雲端翻譯目錄，因此不能確認該遊戲是否已經收錄。</value>
+  </data>
+  <data name="CatalogUnlistedWarning" xml:space="preserve">
+    <value>雲端索引未收錄，當前沒有可安裝的社群翻譯。</value>
+  </data>
+  <data name="CatalogUnrecognizedWarning" xml:space="preserve">
+    <value>雲端索引返回了未識別的狀態，當前不建議安裝。</value>
+  </data>
+  <data name="ChangeTheFilterOrRefreshLater" xml:space="preserve">
+    <value>可修改篩選條件或稍後重新整理。</value>
+  </data>
+  <data name="ChangeTheInstallationFilterOrSearch" xml:space="preserve">
+    <value>可調整安裝狀態或搜尋條件。</value>
+  </data>
+  <data name="CheckAccessToTheTranslationCatalogAnd" xml:space="preserve">
+    <value>驗證翻譯目錄和軟體更新服務是否可訪問。</value>
+  </data>
+  <data name="CheckForSoftwareUpdates" xml:space="preserve">
+    <value>檢查軟體更新</value>
+  </data>
+  <data name="CheckForUpdates" xml:space="preserve">
+    <value>檢查更新</value>
+  </data>
+  <data name="CheckForUpdatesAtStartup" xml:space="preserve">
+    <value>啟動時檢查更新</value>
+  </data>
+  <data name="CheckLiteStatus" xml:space="preserve">
+    <value>查詢 lite 狀態</value>
+  </data>
+  <data name="CheckSatliLite" xml:space="preserve">
+    <value>查詢 SATLI-lite</value>
+  </data>
+  <data name="Checking" xml:space="preserve">
+    <value>檢查中…</value>
+  </data>
+  <data name="CheckingCatalogAndUpdateServices" xml:space="preserve">
+    <value>正在連線翻譯目錄和軟體更新服務…</value>
+  </data>
+  <data name="CheckingInstallationAndActivation" xml:space="preserve">
+    <value>正在檢查安裝與啟用狀態…</value>
+  </data>
+  <data name="CheckingInstallationStatus" xml:space="preserve">
+    <value>正在檢查安裝狀態…</value>
+  </data>
+  <data name="CheckingLiteInstallation" xml:space="preserve">
+    <value>正在檢查 SATLI-lite 安裝…</value>
+  </data>
+  <data name="CheckingLiveLiteStatus" xml:space="preserve">
+    <value>正在查詢 SATLI-lite 實際狀態…</value>
+  </data>
+  <data name="CheckingSoftwareUpdates" xml:space="preserve">
+    <value>正在檢查軟體更新…</value>
+  </data>
+  <data name="ChooseATranslationVersion" xml:space="preserve">
+    <value>選擇翻譯版本</value>
+  </data>
+  <data name="ChooseBINOrJSONInstallation" xml:space="preserve">
+    <value>選擇 BIN 或 JSON 安裝方式</value>
+  </data>
+  <data name="ChooseRevisionExportFormat" xml:space="preserve">
+    <value>選擇匯出為可直接使用的 BIN，或便於分享的 ZIP。</value>
+  </data>
+  <data name="ChooseSaveLocation" xml:space="preserve">
+    <value>選擇儲存位置</value>
+  </data>
+  <data name="ChooseTheSATLIDataFolder" xml:space="preserve">
+    <value>選擇 SATLI 資料目錄</value>
+  </data>
+  <data name="ChooseTheSteamFolder" xml:space="preserve">
+    <value>選擇 Steam 目錄</value>
+  </data>
+  <data name="Clear" xml:space="preserve">
+    <value>清理</value>
+  </data>
+  <data name="ClearLogs" xml:space="preserve">
+    <value>清理記錄</value>
+  </data>
+  <data name="ClearLogsMovesToRecycleBin" xml:space="preserve">
+    <value>這會把本機記錄目錄中的 SATLI GUI 記錄移入回收站。</value>
+  </data>
+  <data name="Close" xml:space="preserve">
+    <value>關閉</value>
+  </data>
+  <data name="CloseAndRestart" xml:space="preserve">
+    <value>關閉並重啟</value>
+  </data>
+  <data name="CloseNormally" xml:space="preserve">
+    <value>正常關閉</value>
+  </data>
+  <data name="ClosingRemainingSteamProcesses" xml:space="preserve">
+    <value>正在結束剩餘 Steam 程序…</value>
+  </data>
+  <data name="ClosingSteam" xml:space="preserve">
+    <value>正在關閉 Steam…</value>
+  </data>
+  <data name="CommunityTranslation" xml:space="preserve">
+    <value>社群譯本</value>
+  </data>
+  <data name="CompareCurrentWithRevision" xml:space="preserve">
+    <value>比較當前檔案與修訂 {0}</value>
+  </data>
+  <data name="ComponentsInstalledCheckingSteam" xml:space="preserve">
+    <value>元件安裝完成，正在檢查 Steam 啟動情況…</value>
+  </data>
+  <data name="ConfirmAndContinue" xml:space="preserve">
+    <value>確認並繼續</value>
+  </data>
+  <data name="ConfirmArchiveAndRestore" xml:space="preserve">
+    <value>確認歸檔並恢復</value>
+  </data>
+  <data name="ConfirmClearAllLogs" xml:space="preserve">
+    <value>清理全部記錄？</value>
+  </data>
+  <data name="ConfirmForceRestoreGames" xml:space="preserve">
+    <value>確認強制恢復 {0} 個遊戲並歸檔當前檔案</value>
+  </data>
+  <data name="ConfirmGameUpdate" xml:space="preserve">
+    <value>確認更新 · {0}</value>
+  </data>
+  <data name="ConfirmInstall" xml:space="preserve">
+    <value>確認安裝</value>
+  </data>
+  <data name="ConfirmLocalAchievementWrite" xml:space="preserve">
+    <value>寫回本地成就檔案</value>
+  </data>
+  <data name="ConfirmLocalBinInstall" xml:space="preserve">
+    <value>確認安裝本地 BIN</value>
+  </data>
+  <data name="ConfirmLocalTranslationImport" xml:space="preserve">
+    <value>確認匯入本地翻譯</value>
+  </data>
+  <data name="ConfirmNumberedGameUpdate" xml:space="preserve">
+    <value>確認更新 {0}/{1} · {2}</value>
+  </data>
+  <data name="ConfirmProjectSourceUpdate" xml:space="preserve">
+    <value>確認來源更新</value>
+  </data>
+  <data name="ConfirmRestore" xml:space="preserve">
+    <value>確認恢復</value>
+  </data>
+  <data name="ConfirmRestoreGames" xml:space="preserve">
+    <value>確認恢復 {0} 個遊戲</value>
+  </data>
+  <data name="ConfirmSteamWindowOpen" xml:space="preserve">
+    <value>已檢測到所選 Steam 程序仍在執行，請確認視窗已開啟。</value>
+  </data>
+  <data name="ConfirmTranslationInstallCount" xml:space="preserve">
+    <value>確認安裝 {0} 個翻譯</value>
+  </data>
+  <data name="ConfirmTranslationInstallCountOutdated" xml:space="preserve">
+    <value>確認安裝 {0} 個翻譯（{1} 個可能已過期）</value>
+  </data>
+  <data name="ConfirmUpdate" xml:space="preserve">
+    <value>確認更新</value>
+  </data>
+  <data name="ConfirmWriteBack" xml:space="preserve">
+    <value>確認寫回</value>
+  </data>
+  <data name="ConnectToTranslationCatalog" xml:space="preserve">
+    <value>連線翻譯目錄</value>
+  </data>
+  <data name="ConnectToUpdateService" xml:space="preserve">
+    <value>連線軟體更新服務</value>
+  </data>
+  <data name="Connection" xml:space="preserve">
+    <value>執行連線</value>
+  </data>
+  <data name="ConnectionTest" xml:space="preserve">
+    <value>連線測試</value>
+  </data>
+  <data name="Continue" xml:space="preserve">
+    <value>繼續</value>
+  </data>
+  <data name="ContinueEditing" xml:space="preserve">
+    <value>繼續編輯</value>
+  </data>
+  <data name="ContributeInstead" xml:space="preserve">
+    <value>已經完成翻譯？改為貢獻翻譯</value>
+  </data>
+  <data name="ConvertALocalBINOrZIPAnd" xml:space="preserve">
+    <value>將本地 BIN 或 ZIP 轉換併傳送到 SATLI-lite</value>
+  </data>
+  <data name="CopyrightAndLicenses" xml:space="preserve">
+    <value>版權與許可</value>
+  </data>
+  <data name="CreateATranslation" xml:space="preserve">
+    <value>製作翻譯</value>
+  </data>
+  <data name="CurrentAppVersion" xml:space="preserve">
+    <value>當前版本 v{0}。</value>
+  </data>
+  <data name="CurrentBinPreviewSource" xml:space="preserve">
+    <value>下表來自 Steam 當前使用的 BIN 檔案，並已透過 Binary KeyValues 位元組級 roundtrip 驗證。語言列表由該 BIN 的名稱和說明欄位自動掃描生成。</value>
+  </data>
+  <data name="CurrentEditorTranslation" xml:space="preserve">
+    <value>編輯器當前譯文</value>
+  </data>
+  <data name="CurrentFile" xml:space="preserve">
+    <value>當前檔案</value>
+  </data>
+  <data name="CurrentPreviewAppIdMismatch" xml:space="preserve">
+    <value>當前翻譯預覽的 App ID 與所選遊戲不一致。拒絕繼續。</value>
+  </data>
+  <data name="CurrentSATLIDataFolder" xml:space="preserve">
+    <value>當前 SATLI 資料目錄</value>
+  </data>
+  <data name="CurrentSteamFolder" xml:space="preserve">
+    <value>當前 Steam 目錄</value>
+  </data>
+  <data name="CurrentTranslationPreviewCountError" xml:space="preserve">
+    <value>當前翻譯預覽數量無效：期望 1 個，收到 {0} 個。拒絕繼續。</value>
+  </data>
+  <data name="CurrentVersion" xml:space="preserve">
+    <value>當前版本</value>
+  </data>
+  <data name="CurrentlyInstalledVersion" xml:space="preserve">
+    <value>當前已安裝版本</value>
+  </data>
+  <data name="CustomDNS" xml:space="preserve">
+    <value>自定義 DNS</value>
+  </data>
+  <data name="CustomDNSServers" xml:space="preserve">
+    <value>自定義 DNS 伺服器</value>
+  </data>
+  <data name="CustomDnsRequiresServer" xml:space="preserve">
+    <value>自定義 DNS 至少需要填寫一個伺服器地址。</value>
+  </data>
+  <data name="DNSResolution" xml:space="preserve">
+    <value>DNS 解析</value>
+  </data>
+  <data name="DNSServers" xml:space="preserve">
+    <value>DNS 伺服器</value>
+  </data>
+  <data name="Dark" xml:space="preserve">
+    <value>深色</value>
+  </data>
+  <data name="DebugLogsHelp" xml:space="preserve">
+    <value>包含詳細記錄，並記錄引數、CLI 事件摘要、標準錯誤、耗時、完整路徑、異常堆疊和執行環境；不記錄譯文正文，重啟後自動恢復為「詳細」。</value>
+  </data>
+  <data name="DebugThisSession" xml:space="preserve">
+    <value>除錯（本次）</value>
+  </data>
+  <data name="DeleteExpiredLogsAtStartupAndWhen" xml:space="preserve">
+    <value>啟動和設定變更時自動清理超過期限的記錄。</value>
+  </data>
+  <data name="DeselectAll" xml:space="preserve">
+    <value>取消全選</value>
+  </data>
+  <data name="DetailLevel" xml:space="preserve">
+    <value>詳細程度</value>
+  </data>
+  <data name="Detailed" xml:space="preserve">
+    <value>詳細</value>
+  </data>
+  <data name="DetailedLogsHelp" xml:space="preserve">
+    <value>包含基礎記錄，並增加 App ID、遊戲名、語言、數量、檔名、工程與 AI 生成結果摘要、介面資源載入結果、逐項事件、後臺預載入與並行準備耗時和異常型別；不記錄 AI 金鑰、授權憑證、請求或回覆正文。</value>
+  </data>
+  <data name="DetectAutomatically" xml:space="preserve">
+    <value>自動檢測</value>
+  </data>
+  <data name="DisplayTranslationsInSteam" xml:space="preserve">
+    <value>Steam 譯文顯示</value>
+  </data>
+  <data name="DnsIncompleteResponse" xml:space="preserve">
+    <value>DNS 響應不完整。</value>
+  </data>
+  <data name="DnsInvalidHostLabel" xml:space="preserve">
+    <value>DNS 主機名包含無效標籤。</value>
+  </data>
+  <data name="DnsInvalidNameEncoding" xml:space="preserve">
+    <value>DNS 名稱編碼無效。</value>
+  </data>
+  <data name="DnsInvalidResponse" xml:space="preserve">
+    <value>DNS 伺服器返回了無效響應。</value>
+  </data>
+  <data name="DnsMode" xml:space="preserve">
+    <value>DNS 模式</value>
+  </data>
+  <data name="DnsServerInvalid" xml:space="preserve">
+    <value>DNS 伺服器「{0}」無效。請填寫 IP 地址，可選埠格式為 1.1.1.1:53 或 [2606:4700:4700::1111]:53。</value>
+  </data>
+  <data name="DnsServerTimeout" xml:space="preserve">
+    <value>DNS 伺服器 {0} 響應超時。</value>
+  </data>
+  <data name="DoNotApplyYet" xml:space="preserve">
+    <value>暫不應用</value>
+  </data>
+  <data name="DownloadAndInstall" xml:space="preserve">
+    <value>下載並安裝</value>
+  </data>
+  <data name="DownloadCancelled" xml:space="preserve">
+    <value>下載已取消。</value>
+  </data>
+  <data name="DownloadSourceFastly" xml:space="preserve">
+    <value>jsDelivr 的 Fastly 域名；主域名不可用時備用。</value>
+  </data>
+  <data name="DownloadSourceGitHubRaw" xml:space="preserve">
+    <value>GitHub 官方原始檔案；目錄更新通常最直接。</value>
+  </data>
+  <data name="DownloadSourceGlobalCdn" xml:space="preserve">
+    <value>面向 GitHub 開原始檔的全球 CDN。</value>
+  </data>
+  <data name="DownloadSourceMirroredCdn" xml:space="preserve">
+    <value>多 CDN 分發；GitHub Raw 不可用時備用。</value>
+  </data>
+  <data name="DownloadSources" xml:space="preserve">
+    <value>下載源</value>
+  </data>
+  <data name="DownloadUpdate" xml:space="preserve">
+    <value>下載更新</value>
+  </data>
+  <data name="DownloadingInstaller" xml:space="preserve">
+    <value>正在下載安裝程式…</value>
+  </data>
+  <data name="DownloadingInstallerProgress" xml:space="preserve">
+    <value>正在下載安裝程式… {0:P0}</value>
+  </data>
+  <data name="DraftAchievementIdsChanged" xml:space="preserve">
+    <value>草稿的成就 ID 集合與當前 schema 不一致，未自動載入。</value>
+  </data>
+  <data name="DraftDuplicateOrBlankIds" xml:space="preserve">
+    <value>草稿包含空白或重複的成就 API ID。</value>
+  </data>
+  <data name="DraftFieldControlCharacters" xml:space="preserve">
+    <value>{0} 的{1}包含控制字元。</value>
+  </data>
+  <data name="DraftInvalidAppId" xml:space="preserve">
+    <value>草稿 App ID 無效。</value>
+  </data>
+  <data name="DraftInvalidVersionOrId" xml:space="preserve">
+    <value>草稿版本或 App ID 無效。</value>
+  </data>
+  <data name="DraftJsonCorrupt" xml:space="preserve">
+    <value>草稿 JSON 已損壞。</value>
+  </data>
+  <data name="DraftNoTrustedAchievementList" xml:space="preserve">
+    <value>草稿尚無可信成就列表。可重新獲取公開資料，或用 JSON 更新所選來源。</value>
+  </data>
+  <data name="DraftReadFailed" xml:space="preserve">
+    <value>無法讀取成就草稿：{0}</value>
+  </data>
+  <data name="DraftRestored" xml:space="preserve">
+    <value>已恢復 {0} 草稿（儲存於 {1:g}）。</value>
+  </data>
+  <data name="DraftSaveFailed" xml:space="preserve">
+    <value>草稿儲存失敗：{0}</value>
+  </data>
+  <data name="DraftSavedSuffix" xml:space="preserve">
+    <value> · 草稿已儲存</value>
+  </data>
+  <data name="DraftSavedWithWarning" xml:space="preserve">
+    <value>草稿已儲存；{0}</value>
+  </data>
+  <data name="DraftSchemaChanged" xml:space="preserve">
+    <value>本地 schema 已變化，舊草稿未自動載入。</value>
+  </data>
+  <data name="DragToReorderCatalogSourcesAreTried" xml:space="preserve">
+    <value>拖動調整順序；獲取翻譯目錄時從上到下嘗試，並優先使用 v2 Catalog。</value>
+  </data>
+  <data name="DragToReorderOrUseTheUp" xml:space="preserve">
+    <value>拖動調整順序；也可用上下方向鍵</value>
+  </data>
+  <data name="DragToReorderSourcesAreTriedFrom" xml:space="preserve">
+    <value>拖動調整順序；下載並驗證 BIN 檔案時從上到下嘗試。</value>
+  </data>
+  <data name="Edit" xml:space="preserve">
+    <value>編輯</value>
+  </data>
+  <data name="EditGameAchievements" xml:space="preserve">
+    <value>編輯遊戲成就</value>
+  </data>
+  <data name="EditGameFormat" xml:space="preserve">
+    <value>編輯 {0}</value>
+  </data>
+  <data name="EditTheCurrentTranslation" xml:space="preserve">
+    <value>編輯當前翻譯</value>
+  </data>
+  <data name="ElevatedWorkerDiagnostic" xml:space="preserve">
+    <value>管理員工作程序：{0}</value>
+  </data>
+  <data name="ElevatedWorkerEmptyRequest" xml:space="preserve">
+    <value>管理員工作程序收到空請求。</value>
+  </data>
+  <data name="ElevatedWorkerEmptyResponse" xml:space="preserve">
+    <value>管理員工作程序返回空響應。</value>
+  </data>
+  <data name="ElevatedWorkerFailed" xml:space="preserve">
+    <value>管理員工作程序執行失敗：{0}</value>
+  </data>
+  <data name="ElevatedWorkerInvalidLength" xml:space="preserve">
+    <value>管理員工作程序訊息長度無效。</value>
+  </data>
+  <data name="ElevatedWorkerPathUnknown" xml:space="preserve">
+    <value>無法確定管理員工作程序的程式路徑。</value>
+  </data>
+  <data name="ElevatedWorkerPayloadTooLarge" xml:space="preserve">
+    <value>管理員工作程序訊息超過安全大小上限。</value>
+  </data>
+  <data name="ElevatedWorkerStartFailed" xml:space="preserve">
+    <value>無法啟動管理員工作程序。</value>
+  </data>
+  <data name="ElevatedWorkerUnknownUser" xml:space="preserve">
+    <value>無法確定當前 Windows 使用者。</value>
+  </data>
+  <data name="ElevationCancelled" xml:space="preserve">
+    <value>已取消管理員許可權請求。</value>
+  </data>
+  <data name="ElevationResultMissing" xml:space="preserve">
+    <value>管理員工作程序未返回結果（退出碼 {0}）。</value>
+  </data>
+  <data name="ElevationWorkerEarlyExit" xml:space="preserve">
+    <value>管理員工作程序在建立安全連線前退出（退出碼 {0}）。</value>
+  </data>
+  <data name="EmailFeedback" xml:space="preserve">
+    <value>郵件反饋</value>
+  </data>
+  <data name="EmptyRevisionValue" xml:space="preserve">
+    <value>（空）</value>
+  </data>
+  <data name="EmptySatliEvent" xml:space="preserve">
+    <value>SATLI 返回了空事件。</value>
+  </data>
+  <data name="EnableAnyway" xml:space="preserve">
+    <value>仍要開啟</value>
+  </data>
+  <data name="EnableLegacyInstallationInSettingsToUnlock" xml:space="preserve">
+    <value>在設定中開啟「使用舊方式安裝」後解鎖</value>
+  </data>
+  <data name="EnableLegacyInstallationInSettingsToWrite" xml:space="preserve">
+    <value>寫回 BIN 需在設定中開啟「使用舊方式安裝」</value>
+  </data>
+  <data name="EnableLegacyInstallationToUnlockBINInstallation" xml:space="preserve">
+    <value>使用舊方式安裝，解鎖 BIN 安裝</value>
+  </data>
+  <data name="EnterSteamStoreGameName" xml:space="preserve">
+    <value>請填寫 Steam 商店中的遊戲名。</value>
+  </data>
+  <data name="ExampleAppId" xml:space="preserve">
+    <value>例如：123456</value>
+  </data>
+  <data name="ExitSteamToChangeMillennium" xml:space="preserve">
+    <value>請完全退出 Steam 後再更改 Millennium 啟動狀態。</value>
+  </data>
+  <data name="ExpectedSubmissionFilename" xml:space="preserve">
+    <value>投稿檔案必須命名為 {0}。</value>
+  </data>
+  <data name="Export" xml:space="preserve">
+    <value>匯出</value>
+  </data>
+  <data name="ExportABINOrZIPAsStandalone" xml:space="preserve">
+    <value>將 BIN 或 ZIP 匯出為獨立翻譯 JSON</value>
+  </data>
+  <data name="ExportBIN" xml:space="preserve">
+    <value>匯出 BIN</value>
+  </data>
+  <data name="ExportFileAsJSON" xml:space="preserve">
+    <value>檔案匯出為 JSON</value>
+  </data>
+  <data name="ExportGitRevision" xml:space="preserve">
+    <value>匯出 Git 修訂</value>
+  </data>
+  <data name="ExportJSON" xml:space="preserve">
+    <value>匯出 JSON</value>
+  </data>
+  <data name="ExportPetitionFiles" xml:space="preserve">
+    <value>匯出請願檔案</value>
+  </data>
+  <data name="ExportSpecificRevision" xml:space="preserve">
+    <value>匯出修訂 {0}</value>
+  </data>
+  <data name="ExportSteamAchievementSchema" xml:space="preserve">
+    <value>匯出 Steam 成就 schema</value>
+  </data>
+  <data name="ExportSubmissionZIP" xml:space="preserve">
+    <value>匯出投稿 ZIP</value>
+  </data>
+  <data name="ExportTranslationJSON" xml:space="preserve">
+    <value>匯出翻譯 JSON</value>
+  </data>
+  <data name="ExportTranslationJsonForApp" xml:space="preserve">
+    <value>匯出翻譯 JSON · {0}</value>
+  </data>
+  <data name="ExportTranslationRequestZip" xml:space="preserve">
+    <value>匯出翻譯請願 ZIP</value>
+  </data>
+  <data name="ExportZip" xml:space="preserve">
+    <value>匯出 ZIP</value>
+  </data>
+  <data name="ExportZipAndPrepareIssue" xml:space="preserve">
+    <value>匯出 ZIP 並準備 Issue</value>
+  </data>
+  <data name="ExportedWithRevision" xml:space="preserve">
+    <value>已匯出並記錄 Git 修訂：{0}</value>
+  </data>
+  <data name="ExportedWithWarning" xml:space="preserve">
+    <value>已匯出：{0}；{1}</value>
+  </data>
+  <data name="ExportingPetitionForApp" xml:space="preserve">
+    <value>正在匯出 App ID {0} 的翻譯請願檔案…</value>
+  </data>
+  <data name="Feedback" xml:space="preserve">
+    <value>反饋</value>
+  </data>
+  <data name="FileArchivedAndRestored" xml:space="preserve">
+    <value>已歸檔當前檔案並完成恢復。</value>
+  </data>
+  <data name="FilterAll" xml:space="preserve">
+    <value>全部</value>
+  </data>
+  <data name="FilterByInstallationStatus" xml:space="preserve">
+    <value>篩選安裝狀態</value>
+  </data>
+  <data name="FilterInstalled" xml:space="preserve">
+    <value>已安裝</value>
+  </data>
+  <data name="FilterLogs" xml:space="preserve">
+    <value>篩選記錄</value>
+  </data>
+  <data name="FilterNeedsAttention" xml:space="preserve">
+    <value>需處理</value>
+  </data>
+  <data name="FilterNotInstalled" xml:space="preserve">
+    <value>未安裝</value>
+  </data>
+  <data name="FindGamesThatMatchTheLocalAnd" xml:space="preserve">
+    <value>檢視本地與雲端索引匹配的遊戲，選擇需要安裝的成就翻譯。</value>
+  </data>
+  <data name="FindInstallManageAndRestoreCommunityMaintained" xml:space="preserve">
+    <value>掃描、安裝、管理與恢復社群維護的 Steam 成就翻譯。專案原始碼託管於 GitHub。</value>
+  </data>
+  <data name="FolderPickerFailed" xml:space="preserve">
+    <value>無法開啟資料夾選擇器：{0}</value>
+  </data>
+  <data name="Folders" xml:space="preserve">
+    <value>路徑</value>
+  </data>
+  <data name="FollowWindows" xml:space="preserve">
+    <value>跟隨系統</value>
+  </data>
+  <data name="FollowWindowsOrChooseALightOr" xml:space="preserve">
+    <value>選擇跟隨 Windows，或固定使用淺色、深色主題。</value>
+  </data>
+  <data name="ForceClose" xml:space="preserve">
+    <value>強制關閉</value>
+  </data>
+  <data name="ForceClosingAfterSteamTimeout" xml:space="preserve">
+    <value>Steam 退出超時，正在強制關閉…</value>
+  </data>
+  <data name="ForceRestore" xml:space="preserve">
+    <value>強制恢復</value>
+  </data>
+  <data name="ForceRestoringArchiving" xml:space="preserve">
+    <value>正在強制恢復並歸檔當前檔案…</value>
+  </data>
+  <data name="FullHTTPSURL" xml:space="preserve">
+    <value>完整 HTTPS 地址</value>
+  </data>
+  <data name="GameHasBuiltInChinese" xml:space="preserve">
+    <value>本遊戲自帶中文</value>
+  </data>
+  <data name="GameLoadingComplete" xml:space="preserve">
+    <value>遊戲載入完成</value>
+  </data>
+  <data name="GameLoadingFailed" xml:space="preserve">
+    <value>遊戲載入失敗</value>
+  </data>
+  <data name="GameLoadingProgress" xml:space="preserve">
+    <value>遊戲載入進度</value>
+  </data>
+  <data name="GameName" xml:space="preserve">
+    <value>遊戲名</value>
+  </data>
+  <data name="GameNameOptional" xml:space="preserve">
+    <value>遊戲名稱（可選）</value>
+  </data>
+  <data name="GamePreviewSummary" xml:space="preserve">
+    <value>{0} · App ID {1} · {2} · {3} 項成就</value>
+  </data>
+  <data name="Games" xml:space="preserve">
+    <value>遊戲</value>
+  </data>
+  <data name="GetOrManageAPIKey" xml:space="preserve">
+    <value>申請或管理 API Key</value>
+  </data>
+  <data name="GitDiffTitle" xml:space="preserve">
+    <value>Git 差異 · {0} · {1}</value>
+  </data>
+  <data name="GitHistoryIsAppendOnlyMakingAn" xml:space="preserve">
+    <value>Git 歷史只追加；把舊版本設為當前時會生成新的提交。</value>
+  </data>
+  <data name="GitHubReleaseInvalidVersion" xml:space="preserve">
+    <value>GitHub Release 返回了無效的三段版本標籤。</value>
+  </data>
+  <data name="GitHubReportDraftOpenFailed" xml:space="preserve">
+    <value>系統未能開啟 GitHub 檔案問題回報草稿。</value>
+  </data>
+  <data name="GitHubReportDraftReady" xml:space="preserve">
+    <value>GitHub 檔案問題回報草稿已預填；請在瀏覽器中確認後提交。</value>
+  </data>
+  <data name="GitHubReportFailed" xml:space="preserve">
+    <value>GitHub 報告提交失敗：{0}</value>
+  </data>
+  <data name="GitHubReportInvalid" xml:space="preserve">
+    <value>GitHub 報告內容不完整或格式無效。</value>
+  </data>
+  <data name="GitHubReportOffline" xml:space="preserve">
+    <value>離線模式下無法提交 GitHub 報告。</value>
+  </data>
+  <data name="GitHubStartupUpdatesHelp" xml:space="preserve">
+    <value>啟動後檢查 GitHub Releases；發現新版時顯示釋出說明和下載按鈕。</value>
+  </data>
+  <data name="GitHubUpdateSourcesUnavailable" xml:space="preserve">
+    <value>無法從 GitHub Releases 頁面、釋出訂閱或 API 獲取更新資訊：{0}</value>
+  </data>
+  <data name="GitHubUpdateTemporarilyRefused" xml:space="preserve">
+    <value>GitHub 更新來源暫時拒絕了更新請求，請稍後重試。</value>
+  </data>
+  <data name="GitRevisionCount" xml:space="preserve">
+    <value>共 {0} 個 Git 修訂。</value>
+  </data>
+  <data name="GitRevisionExported" xml:space="preserve">
+    <value>已匯出修訂：{0}</value>
+  </data>
+  <data name="HasLocalChanges" xml:space="preserve">
+    <value>含本地修改</value>
+  </data>
+  <data name="ImportALocalBINOrZIPUsing" xml:space="preserve">
+    <value>舊方式匯入本地 BIN 或 ZIP，在設定中解鎖</value>
+  </data>
+  <data name="ImportAndInstall" xml:space="preserve">
+    <value>匯入並安裝</value>
+  </data>
+  <data name="ImportJSON" xml:space="preserve">
+    <value>匯入 JSON</value>
+  </data>
+  <data name="ImportJSONRetrievePublicSourceTextOr" xml:space="preserve">
+    <value>匯入 JSON、獲取公開原文或繼續校對已儲存的譯文。</value>
+  </data>
+  <data name="ImportJsonTranslation" xml:space="preserve">
+    <value>匯入 JSON 譯文</value>
+  </data>
+  <data name="ImportLocalTranslationBIN" xml:space="preserve">
+    <value>匯入本地翻譯（BIN）</value>
+  </data>
+  <data name="ImportPickerFailed" xml:space="preserve">
+    <value>無法開啟本地匯入檔案選擇視窗：{0}</value>
+  </data>
+  <data name="ImportTranslationJson" xml:space="preserve">
+    <value>匯入翻譯 JSON</value>
+  </data>
+  <data name="InSteamOpenViewMyProfileAnd" xml:space="preserve">
+    <value>獲取方法：Steam 中開啟「檢視我的個人資料」並複製頁面 URL；若地址包含 /profiles/765…，其後的 17 位數字就是 SteamID64。也可在 Steam 賬戶明細頁面檢視。</value>
+  </data>
+  <data name="IncludeOwnedGamesUsingTheSteamWeb" xml:space="preserve">
+    <value>使用 Steam Web API 補全賬號遊戲庫</value>
+  </data>
+  <data name="IncludeYourSteamLibrary" xml:space="preserve">
+    <value>補全賬號遊戲庫</value>
+  </data>
+  <data name="IncompleteReplacementPreviews" xml:space="preserve">
+    <value>替換預覽數量不完整：請求 {0} 個，收到 {1} 個。拒絕繼續。</value>
+  </data>
+  <data name="IndexDownloadOrder" xml:space="preserve">
+    <value>索引下載順序</value>
+  </data>
+  <data name="Install" xml:space="preserve">
+    <value>安裝</value>
+  </data>
+  <data name="InstallBin" xml:space="preserve">
+    <value>安裝 BIN</value>
+  </data>
+  <data name="InstallLite" xml:space="preserve">
+    <value>下載並安裝 lite</value>
+  </data>
+  <data name="InstallManageSATLILite" xml:space="preserve">
+    <value>安裝 / 管理 SATLI-lite</value>
+  </data>
+  <data name="InstallMillenniumAndLite" xml:space="preserve">
+    <value>安裝 Millennium 和 lite</value>
+  </data>
+  <data name="InstallOrUpdateSelectedGames" xml:space="preserve">
+    <value>安裝或更新所選遊戲</value>
+  </data>
+  <data name="InstallTranslation" xml:space="preserve">
+    <value>安裝翻譯</value>
+  </data>
+  <data name="InstallUpdate" xml:space="preserve">
+    <value>安裝/更新</value>
+  </data>
+  <data name="InstallationMethod" xml:space="preserve">
+    <value>安裝方式</value>
+  </data>
+  <data name="InstalledButSteamStartupUnknown" xml:space="preserve">
+    <value>元件已安裝，但未能確認 Steam 啟動（{0}）。請手動啟動 Steam，仍無法開啟時可暫停 Millennium。</value>
+  </data>
+  <data name="InstalledVersionName" xml:space="preserve">
+    <value>已安裝版本：{0}</value>
+  </data>
+  <data name="InstalledVersionNone" xml:space="preserve">
+    <value>已安裝版本：無</value>
+  </data>
+  <data name="InstallerIncompleteDownload" xml:space="preserve">
+    <value>安裝程式下載不完整：預期 {0} 位元組，實際 {1} 位元組。</value>
+  </data>
+  <data name="InstallerTooLarge" xml:space="preserve">
+    <value>安裝程式超過 1 GiB 安全上限。</value>
+  </data>
+  <data name="InstallingMillenniumAndLite" xml:space="preserve">
+    <value>正在安裝 Millennium 和 SATLI-lite…</value>
+  </data>
+  <data name="InstallingTranslation" xml:space="preserve">
+    <value>正在安裝翻譯…</value>
+  </data>
+  <data name="InvalidAppIdOrVariant" xml:space="preserve">
+    <value>請輸入有效的 App ID 和譯本版本。</value>
+  </data>
+  <data name="InvalidFileExtension" xml:space="preserve">
+    <value>副檔名無效。</value>
+  </data>
+  <data name="InvalidInstallerFilename" xml:space="preserve">
+    <value>安裝程式檔名無效：{0}</value>
+  </data>
+  <data name="InvalidNetworkField" xml:space="preserve">
+    <value>{0}無效。</value>
+  </data>
+  <data name="InvalidSatliEvent" xml:space="preserve">
+    <value>SATLI 返回了無效事件。</value>
+  </data>
+  <data name="InvalidSteamLanguageCode" xml:space="preserve">
+    <value>無效的 Steam 語言程式碼：{0}</value>
+  </data>
+  <data name="JsonExportReceiptMismatch" xml:space="preserve">
+    <value>JSON 匯出回執與所選內容不一致。</value>
+  </data>
+  <data name="JsonIdVariantMismatch" xml:space="preserve">
+    <value>JSON 的 App ID / Variant 與所選草稿不一致。</value>
+  </data>
+  <data name="JsonProjectSourceSummary" xml:space="preserve">
+    <value>JSON 工程 · {0} · 來源：{1} · 獲取於 {2:g}</value>
+  </data>
+  <data name="KeepMatchingProjectEdits" xml:space="preserve">
+    <value>
+僅按完全相同的 API ID 保留人工譯文，請重新校對原文變化的專案。舊草稿及已移除專案的修改會繼續保留。</value>
+  </data>
+  <data name="Label30Days" xml:space="preserve">
+    <value>30 天</value>
+  </data>
+  <data name="Label32HexadecimalCharacters" xml:space="preserve">
+    <value>32 位十六進位制字元</value>
+  </data>
+  <data name="Label7Days" xml:space="preserve">
+    <value>7 天</value>
+  </data>
+  <data name="Label90Days" xml:space="preserve">
+    <value>90 天</value>
+  </data>
+  <data name="Language" xml:space="preserve">
+    <value>語言</value>
+  </data>
+  <data name="LastLiteResultRefreshPrompt" xml:space="preserve">
+    <value>上次處理結果，可重新整理確認</value>
+  </data>
+  <data name="LastRecordedStatus" xml:space="preserve">
+    <value>上次記錄</value>
+  </data>
+  <data name="Later" xml:space="preserve">
+    <value>稍後</value>
+  </data>
+  <data name="LegacyBinLocked" xml:space="preserve">
+    <value>BIN 安裝已鎖定。如需使用，請在「設定 → Steam 譯文顯示」開啟「使用舊方式安裝」。</value>
+  </data>
+  <data name="LegacyDisplayBridgeRecord" xml:space="preserve">
+    <value>舊顯示橋記錄</value>
+  </data>
+  <data name="LegacyDraftHasNoVariant" xml:space="preserve">
+    <value>發現 {0} 的舊版草稿。原始檔與 API ID 已核對，但舊版未記錄 Variant。是否恢復？</value>
+  </data>
+  <data name="LegacyInstallation" xml:space="preserve">
+    <value>使用舊方式安裝</value>
+  </data>
+  <data name="LegacyInstallationWarning" xml:space="preserve">
+    <value>舊方式：備份並寫入本機成就檔案，可能不生效或被 Steam 覆蓋。</value>
+  </data>
+  <data name="LegacyWritesSteamCache" xml:space="preserve">
+    <value>舊方式會寫入 Steam 成就快取，可能不生效或被覆蓋。</value>
+  </data>
+  <data name="LibraryConnectionTest" xml:space="preserve">
+    <value>遊戲庫連線測試</value>
+  </data>
+  <data name="Light" xml:space="preserve">
+    <value>淺色</value>
+  </data>
+  <data name="LiteActivation" xml:space="preserve">
+    <value>lite 啟用狀態</value>
+  </data>
+  <data name="LiteCatalogHasDifferentVersion" xml:space="preserve">
+    <value>社群目錄已有不同版本；應用前仍需確認覆蓋。</value>
+  </data>
+  <data name="LiteCatalogStatusMissingTranslation" xml:space="preserve">
+    <value>目錄中沒有此譯本，更新狀態需核對。</value>
+  </data>
+  <data name="LiteCatalogStatusNotLoaded" xml:space="preserve">
+    <value>目錄資訊未載入，更新狀態待核對。</value>
+  </data>
+  <data name="LiteChooseLanguage" xml:space="preserve">
+    <value>選擇傳送到 SATLI-lite 的語言</value>
+  </data>
+  <data name="LiteConfirmOverwrite" xml:space="preserve">
+    <value>確認覆蓋 SATLI-lite 中的譯本</value>
+  </data>
+  <data name="LiteDeliveredPending" xml:space="preserve">
+    <value>已投遞，等待 Steam / lite 啟動或處理。</value>
+  </data>
+  <data name="LiteDisplayDisabled" xml:space="preserve">
+    <value>顯示未啟用（請在 lite 中檢查遊戲及全域性開關）</value>
+  </data>
+  <data name="LiteDisplayEnabled" xml:space="preserve">
+    <value>顯示配置已啟用</value>
+  </data>
+  <data name="LiteEnableThenRefresh" xml:space="preserve">
+    <value>在 Steam 中啟用 SATLI lite 後點選「重新整理狀態」；連線成功後將自動繼續安裝剛才選中的譯文。</value>
+  </data>
+  <data name="LiteErrorCheckFormat" xml:space="preserve">
+    <value>請檢查譯文格式和目標語言後重試。</value>
+  </data>
+  <data name="LiteErrorCheckLogs" xml:space="preserve">
+    <value>請重新整理請求狀態並檢查 lite 記錄。</value>
+  </data>
+  <data name="LiteErrorCheckStorage" xml:space="preserve">
+    <value>請檢查外掛儲存許可權及容量，重新整理原請求後再決定是否重試。</value>
+  </data>
+  <data name="LiteErrorReconnectAndConfirm" xml:space="preserve">
+    <value>請連線 lite 後重新傳送，查詢當前譯本並再次確認覆蓋。</value>
+  </data>
+  <data name="LiteErrorRequestIdConflict" xml:space="preserve">
+    <value>請求標識已被其他內容佔用，請重新傳送並生成新請求。</value>
+  </data>
+  <data name="LiteErrorUpgrade" xml:space="preserve">
+    <value>請升級 SATLI 或 lite。</value>
+  </data>
+  <data name="LiteFirstInstallRequiresNetwork" xml:space="preserve">
+    <value>離線模式下無法首次下載 Millennium 或 SATLI-lite；本地譯文和 JSON 快取保留。</value>
+  </data>
+  <data name="LiteInstallationDescription" xml:space="preserve">
+    <value>使用 SATLI-lite 在 Steam 中顯示譯文；缺少 Millennium 時由 SATLI 一併下載安裝。</value>
+  </data>
+  <data name="LiteInventoryReadFailed" xml:space="preserve">
+    <value>讀取 lite 清單失敗，請檢查 Steam 路徑和外掛狀態後重新整理。</value>
+  </data>
+  <data name="LiteInventoryUnsupported" xml:space="preserve">
+    <value>當前外掛尚未提供公開清單。更新 lite 並重啟 Steam 後，可讀取已安裝譯文並快捷編輯。</value>
+  </data>
+  <data name="LiteJsonCacheChanged" xml:space="preserve">
+    <value>JSON 快取自驗證後發生變化，請重新下載。</value>
+  </data>
+  <data name="LiteLastSent" xml:space="preserve">
+    <value> 最近傳送：{0}</value>
+  </data>
+  <data name="LiteLocalEditProtected" xml:space="preserve">
+    <value> · 本地編輯或外部匯入受更新保護</value>
+  </data>
+  <data name="LiteLocalOrUnknownSource" xml:space="preserve">
+    <value>本地或未知來源，更新狀態需在 lite 中核對。</value>
+  </data>
+  <data name="LiteMatchesCatalog" xml:space="preserve">
+    <value>與當前目錄版本一致。</value>
+  </data>
+  <data name="LiteNotImported" xml:space="preserve">
+    <value>已連線 · lite 尚未匯入此遊戲的譯文</value>
+  </data>
+  <data name="LiteOverwriteLocalChanges" xml:space="preserve">
+    <value>lite 已有本地編輯或外部匯入的譯本。繼續將覆蓋當前內容，並由 lite 保留歷史。</value>
+  </data>
+  <data name="LiteOverwriteSavedTranslation" xml:space="preserve">
+    <value>lite 已儲存此遊戲的譯本。繼續將替換該譯本，並由 lite 保留歷史。</value>
+  </data>
+  <data name="LiteProcessedAt" xml:space="preserve">
+    <value> 處理時間：{0:g}。</value>
+  </data>
+  <data name="LiteProcessingFailedShort" xml:space="preserve">
+    <value>處理失敗：{0}</value>
+  </data>
+  <data name="LitePublicTranslationSnapshot" xml:space="preserve">
+    <value>SATLI-lite 公開譯文快照</value>
+  </data>
+  <data name="LiteReceivedPending" xml:space="preserve">
+    <value>已被 lite 接收，等待最終處理結果。</value>
+  </data>
+  <data name="LiteRefreshResultPending" xml:space="preserve">
+    <value>可重新整理原請求；尚未確認匯入或啟用。</value>
+  </data>
+  <data name="LiteReplaceAndEnable" xml:space="preserve">
+    <value>覆蓋並請求啟用</value>
+  </data>
+  <data name="LiteRequestFailed" xml:space="preserve">
+    <value>lite 處理失敗：{0}。{1}本地譯文和 JSON 快取已保留。</value>
+  </data>
+  <data name="LiteRequestPrefix" xml:space="preserve">
+    <value>請求 {0} </value>
+  </data>
+  <data name="LiteSavedNotDelivered" xml:space="preserve">
+    <value>已儲存待傳送；請重試投遞。</value>
+  </data>
+  <data name="LiteSavedVariantLanguage" xml:space="preserve">
+    <value>lite 已儲存 · {0} · {1} · </value>
+  </data>
+  <data name="LiteSetupAwaitingConnection" xml:space="preserve">
+    <value>已啟用，等待連線。</value>
+  </data>
+  <data name="LiteSetupAwaitingSteam" xml:space="preserve">
+    <value>已啟用，等待 Steam 啟動。</value>
+  </data>
+  <data name="LiteSetupCancelled" xml:space="preserve">
+    <value>已取消安裝或遷移；已有檔案保留。</value>
+  </data>
+  <data name="LiteSetupCheckPluginToggle" xml:space="preserve">
+    <value>尚未確認啟用狀態。請在 Steam → Millennium → Plugins 檢查 SATLI lite 開關，然後重新整理狀態。</value>
+  </data>
+  <data name="LiteSetupCloseSteamWarning" xml:space="preserve">
+    <value>請先儲存進度並退出遊戲。確認後將自動關閉 Steam、安裝元件並重新啟動。退出超時時會強制結束 Steam。</value>
+  </data>
+  <data name="LiteSetupConnectedReady" xml:space="preserve">
+    <value>已連線，可使用譯文。</value>
+  </data>
+  <data name="LiteSetupEnableInstructions" xml:space="preserve">
+    <value>在 Steam → Millennium → Plugins 中啟用 SATLI lite，然後重新整理狀態；仍未連線時重啟 Steam。</value>
+  </data>
+  <data name="LiteSetupEnablementUnknown" xml:space="preserve">
+    <value>已安裝，啟用狀態待確認。</value>
+  </data>
+  <data name="LiteSetupInstallBoth" xml:space="preserve">
+    <value>點選安裝，由 SATLI 一併下載安裝 Millennium 和 lite。</value>
+  </data>
+  <data name="LiteSetupInstallOnlyLite" xml:space="preserve">
+    <value>Millennium 已安裝，點選安裝 SATLI-lite。</value>
+  </data>
+  <data name="LiteSetupInstalledDisabled" xml:space="preserve">
+    <value>已安裝，尚未啟用。</value>
+  </data>
+  <data name="LiteSetupInstalledNeedsUpdate" xml:space="preserve">
+    <value>已安裝，需要更新。</value>
+  </data>
+  <data name="LiteSetupLegacyBridgePending" xml:space="preserve">
+    <value>發現舊顯示橋，等待遷移。</value>
+  </data>
+  <data name="LiteSetupLiteMissing" xml:space="preserve">
+    <value>Millennium 已安裝，lite 待安裝。</value>
+  </data>
+  <data name="LiteSetupMillenniumIncomplete" xml:space="preserve">
+    <value>Millennium 啟動檔案不完整，請檢查安裝。</value>
+  </data>
+  <data name="LiteSetupMillenniumMissing" xml:space="preserve">
+    <value>尚未安裝 Millennium。</value>
+  </data>
+  <data name="LiteSetupMillenniumPaused" xml:space="preserve">
+    <value>Millennium 已暫停，Steam 啟動時不載入外掛。</value>
+  </data>
+  <data name="LiteSetupOperationComplete" xml:space="preserve">
+    <value>安裝或遷移操作完成；顯示譯文仍需另行確認。</value>
+  </data>
+  <data name="LiteSetupReadyInstructions" xml:space="preserve">
+    <value>已就緒。可傳送譯文，或在 Steam 的 SATLI lite 設定中管理譯本、語言和顯示開關。</value>
+  </data>
+  <data name="LiteSetupRemoveLegacyFirst" xml:space="preserve">
+    <value>請先移除舊顯示橋，再啟用 SATLI-lite；原有快照和備份會保留。</value>
+  </data>
+  <data name="LiteSetupRestartAndRefresh" xml:space="preserve">
+    <value>lite 已啟用，但尚未連線。請完全退出並重啟 Steam，然後重新整理狀態。</value>
+  </data>
+  <data name="LiteSetupSteamThenRefresh" xml:space="preserve">
+    <value>啟動 Steam 後重新整理狀態。</value>
+  </data>
+  <data name="LiteSetupUpdateAndRestart" xml:space="preserve">
+    <value>請在 Millennium 中更新 SATLI-lite，然後重啟 Steam 並重新整理狀態。</value>
+  </data>
+  <data name="LiteSnapshotSummary" xml:space="preserve">
+    <value>已讀取 {0} 款遊戲 · 快照更新於 {1:g}</value>
+  </data>
+  <data name="LiteStatusConnected" xml:space="preserve">
+    <value>已連線</value>
+  </data>
+  <data name="LiteStatusDisabled" xml:space="preserve">
+    <value>未啟用</value>
+  </data>
+  <data name="LiteStatusEnabled" xml:space="preserve">
+    <value>已啟用</value>
+  </data>
+  <data name="LiteStatusIncompleteFiles" xml:space="preserve">
+    <value>檔案不完整</value>
+  </data>
+  <data name="LiteStatusLegacyMigration" xml:space="preserve">
+    <value>舊橋待遷移</value>
+  </data>
+  <data name="LiteStatusNeverConnected" xml:space="preserve">
+    <value>尚未連線</value>
+  </data>
+  <data name="LiteStatusNotChecked" xml:space="preserve">
+    <value>尚未查詢 SATLI-lite</value>
+  </data>
+  <data name="LiteStatusNotConnected" xml:space="preserve">
+    <value>未連線</value>
+  </data>
+  <data name="LiteStatusPaused" xml:space="preserve">
+    <value>已暫停</value>
+  </data>
+  <data name="LiteStatusPendingInstall" xml:space="preserve">
+    <value>待安裝</value>
+  </data>
+  <data name="LiteStatusSteamNotRunning" xml:space="preserve">
+    <value>Steam 未執行</value>
+  </data>
+  <data name="LiteStatusUnconfirmed" xml:space="preserve">
+    <value>尚未確認</value>
+  </data>
+  <data name="LiteStatusUnconfirmedHelp" xml:space="preserve">
+    <value>暫時無法確認狀態，請開啟管理入口檢查。</value>
+  </data>
+  <data name="LiteStatusUpdateRequired" xml:space="preserve">
+    <value>需要更新</value>
+  </data>
+  <data name="LiteStatusWaitingForActivation" xml:space="preserve">
+    <value>等待啟用</value>
+  </data>
+  <data name="LiteStatusWaitingForMillennium" xml:space="preserve">
+    <value>等待 Millennium</value>
+  </data>
+  <data name="LiteTargetLanguageNotInTranslation" xml:space="preserve">
+    <value>譯文不包含所選目標語言。</value>
+  </data>
+  <data name="LiteTranslationNotInstalled" xml:space="preserve">
+    <value>尚未安裝此遊戲譯文</value>
+  </data>
+  <data name="LiteTranslationStatusLoaded" xml:space="preserve">
+    <value>已讀取譯文狀態</value>
+  </data>
+  <data name="LiteVerifyDisplayInSteam" xml:space="preserve">
+    <value>。實際頁面顯示請在 Steam 中確認。</value>
+  </data>
+  <data name="LiteWaitCancelled" xml:space="preserve">
+    <value>已取消等待；已投遞請求仍可能繼續處理，請重新整理原請求狀態。</value>
+  </data>
+  <data name="Loading" xml:space="preserve">
+    <value>正在載入中</value>
+  </data>
+  <data name="LoadingContent" xml:space="preserve">
+    <value>正在載入內容</value>
+  </data>
+  <data name="LoadingEllipsis" xml:space="preserve">
+    <value>正在載入…</value>
+  </data>
+  <data name="LoadingFailed" xml:space="preserve">
+    <value>載入失敗</value>
+  </data>
+  <data name="LoadingGameCount" xml:space="preserve">
+    <value>正在載入遊戲 {0}/{1}</value>
+  </data>
+  <data name="LoadingGameCountFromZero" xml:space="preserve">
+    <value>正在載入遊戲 0/{0}</value>
+  </data>
+  <data name="LoadingTip" xml:space="preserve">
+    <value>載入提示</value>
+  </data>
+  <data name="LoadingTipAgain" xml:space="preserve">
+    <value>等等，這條 Tip 載入過幾次了？</value>
+  </data>
+  <data name="LoadingTipAllAchievements" xml:space="preserve">
+    <value>正在確認這不是「獲得全部成就」本身。</value>
+  </data>
+  <data name="LoadingTipBark" xml:space="preserve">
+    <value>汪！汪汪！汪汪汪！</value>
+  </data>
+  <data name="LoadingTipBin" xml:space="preserve">
+    <value>正在和古老的 BIN 檔案友好握手。</value>
+  </data>
+  <data name="LoadingTipBug" xml:space="preserve">
+    <value>有 Bug 怎麼辦？設定裡面有反饋渠道哦。</value>
+  </data>
+  <data name="LoadingTipCache" xml:space="preserve">
+    <value>快取正在熱身，馬上進入狀態。</value>
+  </data>
+  <data name="LoadingTipCatalog" xml:space="preserve">
+    <value>雲端目錄正在翻書，請勿催頁。</value>
+  </data>
+  <data name="LoadingTipContribute" xml:space="preserve">
+    <value>你也想貢獻自己的翻譯嗎？隨時歡迎！</value>
+  </data>
+  <data name="LoadingTipCounting" xml:space="preserve">
+    <value>Steam 在數遊戲，我們在數成就。</value>
+  </data>
+  <data name="LoadingTipCustomizable" xml:space="preserve">
+    <value>有沒有一種可能，顯示什麼 Tip 是可以更改的。</value>
+  </data>
+  <data name="LoadingTipDisk" xml:space="preserve">
+    <value>程式正在攻擊你的硬碟！等等別解除安裝！開玩笑的。</value>
+  </data>
+  <data name="LoadingTipDonate" xml:space="preserve">
+    <value>如果你喜歡這個軟體，可以去愛發電贊助作者呦。</value>
+  </data>
+  <data name="LoadingTipElevator" xml:space="preserve">
+    <value>別急，翻譯正在從雲端坐電梯下來。</value>
+  </data>
+  <data name="LoadingTipFileReports" xml:space="preserve">
+    <value>如果成就無法載入或者過時，可以去報告錯誤。</value>
+  </data>
+  <data name="LoadingTipFollow" xml:space="preserve">
+    <value>關注 GaBoron 喵，關注 GaBoron 謝謝喵~</value>
+  </data>
+  <data name="LoadingTipGitHub" xml:space="preserve">
+    <value>去 GitHub 看看作者的其他專案吧。</value>
+  </data>
+  <data name="LoadingTipHidden" xml:space="preserve">
+    <value>有些成就藏得很深，我們帶了手電筒。</value>
+  </data>
+  <data name="LoadingTipIsATip" xml:space="preserve">
+    <value>這是一條 Tip 。</value>
+  </data>
+  <data name="LoadingTipJump" xml:space="preserve">
+    <value>一、二、三，跳！跳進...</value>
+  </data>
+  <data name="LoadingTipLifetime" xml:space="preserve">
+    <value>一生短暫，要用力給人間留下印象。</value>
+  </data>
+  <data name="LoadingTipLocalizing" xml:space="preserve">
+    <value>正在給每個成就貼上中文翻譯。</value>
+  </data>
+  <data name="LoadingTipMac" xml:space="preserve">
+    <value>聽說 macOS 不能打遊戲，那我要開發 macOS 版嗎？</value>
+  </data>
+  <data name="LoadingTipMeow" xml:space="preserve">
+    <value>喵！喵喵！喵喵喵！</value>
+  </data>
+  <data name="LoadingTipNotATip" xml:space="preserve">
+    <value>這不是一條 Tip 。</value>
+  </data>
+  <data name="LoadingTipPixels" xml:space="preserve">
+    <value>正在檢查每一枚畫素有沒有好好上班。</value>
+  </data>
+  <data name="LoadingTipRap" xml:space="preserve">
+    <value>喜歡唱、跳、Rap ...</value>
+  </data>
+  <data name="LoadingTipSatli" xml:space="preserve">
+    <value>你說的對，但是 SATLI 是由 GaBoron 自主研發的一款更改 Steam 成就顯示文字的管理軟體。</value>
+  </data>
+  <data name="LoadingTipSpinner" xml:space="preserve">
+    <value>載入環如果會說話，它現在大概在說：快了快了。</value>
+  </data>
+  <data name="LoadingTipStretch" xml:space="preserve">
+    <value>掃描期間適合伸個懶腰，但別走太遠。</value>
+  </data>
+  <data name="LoadingTipSupportEmail" xml:space="preserve">
+    <value>有問題可以給 SATLI.support@proton.me 發郵件。</value>
+  </data>
+  <data name="LoadingTipThinking" xml:space="preserve">
+    <value>聽說 Loading 改成 Thinking 可以讓程式看起來更高階。</value>
+  </data>
+  <data name="LoadingTipTranslationEasy" xml:space="preserve">
+    <value>翻譯，輕而易舉啊！壞了壞了...</value>
+  </data>
+  <data name="LoadingTipTrivia" xml:space="preserve">
+    <value>冷知識：這是一條熱知識。</value>
+  </data>
+  <data name="LoadingTipUnlocked" xml:space="preserve">
+    <value>正在把 Achievement Unlocked 變得更親切一點。</value>
+  </data>
+  <data name="LoadingTipWhoWroteThese" xml:space="preserve">
+    <value>這些沙雕 Tip 到底是誰寫的（心虛）</value>
+  </data>
+  <data name="LoadingTipsFileHeader" xml:space="preserve">
+    <value># SATLI 載入提示：每行一條，空行和以 # 開頭的行會被忽略。</value>
+  </data>
+  <data name="LoadingTipsFilePersistence" xml:space="preserve">
+    <value># 儲存後會在下次掃描時隨機顯示；應用不會覆蓋你的修改。</value>
+  </data>
+  <data name="LoadingTipsFileShortcut" xml:space="preserve">
+    <value># 小彩蛋：雙擊應用載入頁裡的 Tip，可以再次開啟這個檔案。</value>
+  </data>
+  <data name="Local" xml:space="preserve">
+    <value>本地</value>
+  </data>
+  <data name="LocalBin" xml:space="preserve">
+    <value>本地 BIN</value>
+  </data>
+  <data name="LocalEditSavedWithRevision" xml:space="preserve">
+    <value>已儲存本地編輯並記錄 Git 修訂：修改 {0} 個欄位；備份位於 {1}</value>
+  </data>
+  <data name="LocalEditSavedWithWarning" xml:space="preserve">
+    <value>已儲存本地編輯：修改 {0} 個欄位；{1}</value>
+  </data>
+  <data name="LocalGameInventoryCount" xml:space="preserve">
+    <value>共 {0} 個本地遊戲</value>
+  </data>
+  <data name="LocalGameLoadingProgress" xml:space="preserve">
+    <value>本地遊戲載入進度</value>
+  </data>
+  <data name="LocalGames" xml:space="preserve">
+    <value>本地遊戲</value>
+  </data>
+  <data name="LocalImportCommandFailed" xml:space="preserve">
+    <value>本地匯入命令執行失敗。</value>
+  </data>
+  <data name="LocalImportPreviewCountError" xml:space="preserve">
+    <value>本地匯入預覽數量無效：期望 1 個，收到 {0} 個。拒絕繼續。</value>
+  </data>
+  <data name="LocalImportPreviewIncomplete" xml:space="preserve">
+    <value>本地匯入預覽缺少 App ID 或成就內容。拒絕繼續。</value>
+  </data>
+  <data name="LocalImportPreviewInvalidHash" xml:space="preserve">
+    <value>本地匯入預覽返回了無效的 schema SHA-256。拒絕繼續。</value>
+  </data>
+  <data name="LocalImportPreviewMissingField" xml:space="preserve">
+    <value>本地匯入預覽缺少 {0}。拒絕繼續。</value>
+  </data>
+  <data name="LocalTranslation" xml:space="preserve">
+    <value>本地翻譯</value>
+  </data>
+  <data name="LocalTranslationImportFailed" xml:space="preserve">
+    <value>本地匯入失敗：{0}</value>
+  </data>
+  <data name="LocalTranslationImported" xml:space="preserve">
+    <value>已匯入並安裝 {0}（App ID {1}）。</value>
+  </data>
+  <data name="LocalWriteCreatesBackup" xml:space="preserve">
+    <value>應用會在寫回前建立可恢復備份。</value>
+  </data>
+  <data name="LocalizerSkillOpenError" xml:space="preserve">
+    <value>無法開啟 Localizer Skill 頁面：{0}</value>
+  </data>
+  <data name="LocalizerSkillOpenFailed" xml:space="preserve">
+    <value>無法開啟 Steam Achievement Localizer Skill 頁面。</value>
+  </data>
+  <data name="LocallyEditedTranslation" xml:space="preserve">
+    <value>本地編輯譯本</value>
+  </data>
+  <data name="LocallyImportedTranslation" xml:space="preserve">
+    <value>本地匯入譯本</value>
+  </data>
+  <data name="LogKeyActionsAndResultsCancellationsWarnings" xml:space="preserve">
+    <value>記錄各功能的關鍵開始與結果、使用者取消、警告和錯誤摘要，適合日常使用。</value>
+  </data>
+  <data name="Logs" xml:space="preserve">
+    <value>記錄</value>
+  </data>
+  <data name="LogsClearFailed" xml:space="preserve">
+    <value>無法清理記錄：{0}</value>
+  </data>
+  <data name="LogsCleared" xml:space="preserve">
+    <value>記錄已清理。</value>
+  </data>
+  <data name="LogsReadFailed" xml:space="preserve">
+    <value>無法讀取記錄：{0}</value>
+  </data>
+  <data name="LogsStartupSettingsScansCacheInstallsRestores" xml:space="preserve">
+    <value>記錄啟動與設定、掃描與快取、安裝與恢復、本地編輯、草稿儲存與刪除、修訂、BIN/ZIP/JSON 匯出、Steam 程序保護與啟動檢查、Millennium 暫停與恢復、網路與更新、GitHub 表單和異常；不記錄憑據或成就檔案正文。</value>
+  </data>
+  <data name="MITLicense" xml:space="preserve">
+    <value>MIT 許可證</value>
+  </data>
+  <data name="MailAppOpenFailed" xml:space="preserve">
+    <value>無法開啟郵件應用，請手動傳送至 {0}。</value>
+  </data>
+  <data name="MakeCurrent" xml:space="preserve">
+    <value>設為當前</value>
+  </data>
+  <data name="ManageBinTranslationsPrompt" xml:space="preserve">
+    <value>管理本機 BIN 譯文、備份和恢復。</value>
+  </data>
+  <data name="ManageSATLISFoldersConnectionsAndAppearance" xml:space="preserve">
+    <value>管理 SATLI 使用的目錄、連線方式和外觀。介面語言將在下次啟動時生效。</value>
+  </data>
+  <data name="ManageTheSelectedTranslationWithSATLILite" xml:space="preserve">
+    <value>透過 SATLI-lite 管理所選譯文</value>
+  </data>
+  <data name="ManageWithSATLILite" xml:space="preserve">
+    <value>透過 SATLI-lite 管理</value>
+  </data>
+  <data name="Managed" xml:space="preserve">
+    <value>已管理</value>
+  </data>
+  <data name="ManagedBinTranslations" xml:space="preserve">
+    <value>BIN 譯文</value>
+  </data>
+  <data name="ManagedBinTranslationsEmptyHelp" xml:space="preserve">
+    <value>安裝或匯入 BIN 後會顯示在這裡。</value>
+  </data>
+  <data name="ManagedDisplayDisabled" xml:space="preserve">
+    <value>已停用</value>
+  </data>
+  <data name="ManagedFileChanged" xml:space="preserve">
+    <value>檔案已變化</value>
+  </data>
+  <data name="ManagedFileMissing" xml:space="preserve">
+    <value>檔案缺失</value>
+  </data>
+  <data name="ManagedFileRestored" xml:space="preserve">
+    <value>已恢復</value>
+  </data>
+  <data name="ManagedFileUnmanaged" xml:space="preserve">
+    <value>未管理</value>
+  </data>
+  <data name="ManagedFileUnreadable" xml:space="preserve">
+    <value>無法讀取</value>
+  </data>
+  <data name="ManagedInstallationFileChanged" xml:space="preserve">
+    <value>檔案與安裝時不同，可恢復原檔案或改用 JSON 顯示。</value>
+  </data>
+  <data name="ManagedJsonTranslations" xml:space="preserve">
+    <value>JSON 譯文</value>
+  </data>
+  <data name="ManagedLiteVariantAndLanguage" xml:space="preserve">
+    <value>版本：{0} · 語言：{1}</value>
+  </data>
+  <data name="ManualProxy" xml:space="preserve">
+    <value>手動代理</value>
+  </data>
+  <data name="ManualProxyAddress" xml:space="preserve">
+    <value>手動代理地址</value>
+  </data>
+  <data name="MicaIsDesignedForPersistentBackgroundsAcrylic" xml:space="preserve">
+    <value>Mica 適合長期背景；Acrylic 更通透但功耗更高，系統關閉透明效果時會自動回退。</value>
+  </data>
+  <data name="MicaRecommended" xml:space="preserve">
+    <value>Mica（推薦）</value>
+  </data>
+  <data name="MicrosoftStoreCanUpdateSATLIAutomaticallyYou" xml:space="preserve">
+    <value>除 Microsoft Store 的系統自動更新外，也可在此主動檢查新版並檢視更新內容。</value>
+  </data>
+  <data name="MicrosoftStoreEdition" xml:space="preserve">
+    <value>Microsoft Store 版</value>
+  </data>
+  <data name="MicrosoftStoreMayBeDownloading" xml:space="preserve">
+    <value>Store 也可能已在後臺開始下載。</value>
+  </data>
+  <data name="MicrosoftStoreOpenFailed" xml:space="preserve">
+    <value>無法開啟 Microsoft Store：{0}</value>
+  </data>
+  <data name="MicrosoftStoreOpenHelp" xml:space="preserve">
+    <value>無法開啟 Microsoft Store，請稍後在 Store 的「庫」頁面檢查更新。</value>
+  </data>
+  <data name="MicrosoftStoreUpdateAvailable" xml:space="preserve">
+    <value>Microsoft Store 中有可用更新</value>
+  </data>
+  <data name="MicrosoftStoreUpdateCurrentVersion" xml:space="preserve">
+    <value>當前版本 v{0} → Microsoft Store 更新</value>
+  </data>
+  <data name="MicrosoftStoreUpdateInstructions" xml:space="preserve">
+    <value>開啟 Microsoft Store 後，請在產品頁選擇「更新」。如果已開啟應用自動更新，</value>
+  </data>
+  <data name="MicrosoftStoreUpdates" xml:space="preserve">
+    <value>Microsoft Store 更新</value>
+  </data>
+  <data name="MicrosoftStoreVersionAvailable" xml:space="preserve">
+    <value>Microsoft Store 中有新版本 v{0}</value>
+  </data>
+  <data name="MigrationGameHasLegacyLock" xml:space="preserve">
+    <value>
+發現此遊戲的舊顯示鎖定記錄。將使用已預覽譯文透過新協議遷移；舊橋快照不會直接匯入。</value>
+  </data>
+  <data name="MigrationLegacySnapshotCount" xml:space="preserve">
+    <value>
+舊橋記錄了 {0} 個遊戲。移除安裝套件會保留這些快照，可隨後逐個選擇可信譯文傳送到 lite。</value>
+  </data>
+  <data name="MissingSubmissionAttachmentPath" xml:space="preserve">
+    <value>投稿附件路徑為空。</value>
+  </data>
+  <data name="More" xml:space="preserve">
+    <value>更多</value>
+  </data>
+  <data name="MoreActions" xml:space="preserve">
+    <value>更多操作</value>
+  </data>
+  <data name="NativePickerError" xml:space="preserve">
+    <value>系統檔案選擇視窗失敗（0x{0:X4}）。</value>
+  </data>
+  <data name="NativePickerMissingFileTypes" xml:space="preserve">
+    <value>至少需要一個檔案型別篩選器。</value>
+  </data>
+  <data name="Network" xml:space="preserve">
+    <value>網路</value>
+  </data>
+  <data name="NetworkAddressResolutionFailed" xml:space="preserve">
+    <value>{0}失敗：無法解析伺服器地址。請檢查 DNS 設定，或改回「跟隨系統」。</value>
+  </data>
+  <data name="NetworkChecksPassed" xml:space="preserve">
+    <value>網路連線正常：翻譯目錄（{0}）和軟體更新服務均可訪問。</value>
+  </data>
+  <data name="NetworkConnectFailed" xml:space="preserve">
+    <value>{0}失敗：無法建立網路連線。請檢查網路、DNS 和代理設定。</value>
+  </data>
+  <data name="NetworkConnectTimeout" xml:space="preserve">
+    <value>{0}失敗：建立連線超時，請檢查網路、DNS 或代理設定。</value>
+  </data>
+  <data name="NetworkConnectionLost" xml:space="preserve">
+    <value>{0}失敗：連線被中途斷開，請稍後重試。</value>
+  </data>
+  <data name="NetworkConnectionRefused" xml:space="preserve">
+    <value>{0}失敗：連線被拒絕。若正在使用代理，請確認代理已啟動且地址和埠正確。</value>
+  </data>
+  <data name="NetworkFailed" xml:space="preserve">
+    <value>{0}失敗：暫時無法連線到線上服務，請檢查網路、DNS 或代理設定後重試。</value>
+  </data>
+  <data name="NetworkForbidden" xml:space="preserve">
+    <value>{0}失敗：伺服器暫時拒絕訪問，請稍後再試。</value>
+  </data>
+  <data name="NetworkOperationCancelled" xml:space="preserve">
+    <value>{0}已取消。</value>
+  </data>
+  <data name="NetworkProxy" xml:space="preserve">
+    <value>網路代理</value>
+  </data>
+  <data name="NetworkProxyAuthRequired" xml:space="preserve">
+    <value>{0}失敗：代理伺服器需要身分驗證。請檢查代理使用者名稱和密碼。</value>
+  </data>
+  <data name="NetworkRateLimited" xml:space="preserve">
+    <value>{0}失敗：請求過於頻繁，請稍後再試。</value>
+  </data>
+  <data name="NetworkResourceMissing" xml:space="preserve">
+    <value>{0}失敗：伺服器上沒有找到需要的內容，可能是軟體版本或下載源已變更。</value>
+  </data>
+  <data name="NetworkResponseTimeout" xml:space="preserve">
+    <value>{0}失敗：等待伺服器響應超時，請檢查網路、DNS 或代理設定。</value>
+  </data>
+  <data name="NetworkServerAuthRejected" xml:space="preserve">
+    <value>{0}失敗：伺服器拒絕了身分驗證資訊。</value>
+  </data>
+  <data name="NetworkServerTimeout" xml:space="preserve">
+    <value>{0}失敗：伺服器響應超時，請檢查網路、DNS 或代理設定。</value>
+  </data>
+  <data name="NetworkServerUnreachable" xml:space="preserve">
+    <value>{0}失敗：當前網路無法到達伺服器，請檢查網路連線、DNS 和代理設定。</value>
+  </data>
+  <data name="NetworkServiceUnavailable" xml:space="preserve">
+    <value>{0}失敗：線上服務暫時不可用，請稍後再試。</value>
+  </data>
+  <data name="NetworkTlsFailed" xml:space="preserve">
+    <value>{0}失敗：無法建立安全連線。請檢查系統時間、證書或代理的 HTTPS 設定。</value>
+  </data>
+  <data name="NetworkUnexpectedHttpStatus" xml:space="preserve">
+    <value>{0}失敗：伺服器返回了 HTTP {1}，請稍後再試。</value>
+  </data>
+  <data name="NewDraftFromOnlineTranslation" xml:space="preserve">
+    <value>從線上譯本建立草稿</value>
+  </data>
+  <data name="NewFromPublicData" xml:space="preserve">
+    <value>公開資料新建</value>
+  </data>
+  <data name="NewProjectFromSteamData" xml:space="preserve">
+    <value>從 Steam 公開資料新建</value>
+  </data>
+  <data name="NextPage" xml:space="preserve">
+    <value>下一頁</value>
+  </data>
+  <data name="NoAchievementData" xml:space="preserve">
+    <value>沒有成就內容</value>
+  </data>
+  <data name="NoAchievementsInBin" xml:space="preserve">
+    <value>此 BIN 中沒有識別到成就記錄。</value>
+  </data>
+  <data name="NoAchievementsInRevision" xml:space="preserve">
+    <value>此修訂中沒有識別到成就記錄。</value>
+  </data>
+  <data name="NoCatalogSources" xml:space="preserve">
+    <value>沒有可用的索引下載源。</value>
+  </data>
+  <data name="NoGameToEdit" xml:space="preserve">
+    <value>缺少待編輯遊戲。</value>
+  </data>
+  <data name="NoGamesMatchThisFilterOrSearch" xml:space="preserve">
+    <value>當前分類或搜尋條件下沒有遊戲</value>
+  </data>
+  <data name="NoGamesToLoad" xml:space="preserve">
+    <value>沒有需要載入的遊戲</value>
+  </data>
+  <data name="NoLiteTranslationsRead" xml:space="preserve">
+    <value>暫無已讀取的 JSON 譯文</value>
+  </data>
+  <data name="NoLocalGamesMatchThisFilterOr" xml:space="preserve">
+    <value>當前分類或搜尋條件下沒有本地遊戲</value>
+  </data>
+  <data name="NoManagedBinTranslations" xml:space="preserve">
+    <value>暫無 BIN 管理記錄</value>
+  </data>
+  <data name="NoMatchingDraft" xml:space="preserve">
+    <value>沒有與當前來源、Variant 和目標語言匹配的草稿。其他草稿保留，未自動套用。</value>
+  </data>
+  <data name="NoMatchingLogEntries" xml:space="preserve">
+    <value>沒有符合條件的記錄</value>
+  </data>
+  <data name="NoOnlineGamesMatchThisFilterOr" xml:space="preserve">
+    <value>當前分類或搜尋條件下沒有云端遊戲</value>
+  </data>
+  <data name="NoOnlineTranslationForGame" xml:space="preserve">
+    <value>此遊戲沒有線上譯本</value>
+  </data>
+  <data name="NoOriginalBinToRestore" xml:space="preserve">
+    <value>恢復目標為空</value>
+  </data>
+  <data name="NoProxy" xml:space="preserve">
+    <value>不使用代理</value>
+  </data>
+  <data name="NoPublishedRevisions" xml:space="preserve">
+    <value>尚無正式修訂；儲存或匯出不同內容後會建立 Git 提交。</value>
+  </data>
+  <data name="NoReleaseNotes" xml:space="preserve">
+    <value>此版本未提供釋出說明。</value>
+  </data>
+  <data name="NoTranslationDraftsYetImportJSONOr" xml:space="preserve">
+    <value>還沒有譯文草稿。可匯入 JSON，或從公開資料新建。</value>
+  </data>
+  <data name="NotesOptional" xml:space="preserve">
+    <value>備註（可選）</value>
+  </data>
+  <data name="OfflineMode" xml:space="preserve">
+    <value>離線模式</value>
+  </data>
+  <data name="OfflineProjectSource" xml:space="preserve">
+    <value>當前為離線模式，請匯入 JSON 或關閉離線模式後重試。</value>
+  </data>
+  <data name="Online" xml:space="preserve">
+    <value>雲端</value>
+  </data>
+  <data name="OnlineGameInventoryCount" xml:space="preserve">
+    <value>共 {0} 個雲端條目</value>
+  </data>
+  <data name="OnlineGameLoadingProgress" xml:space="preserve">
+    <value>雲端遊戲載入進度</value>
+  </data>
+  <data name="OnlineGames" xml:space="preserve">
+    <value>雲端遊戲</value>
+  </data>
+  <data name="OnlineJson" xml:space="preserve">
+    <value>線上 JSON</value>
+  </data>
+  <data name="OnlineTranslations" xml:space="preserve">
+    <value>線上譯本</value>
+  </data>
+  <data name="Open" xml:space="preserve">
+    <value>開啟</value>
+  </data>
+  <data name="OpenAGitHubIssue" xml:space="preserve">
+    <value>提交 issue 反饋</value>
+  </data>
+  <data name="OpenAGitHubIssueOrEmailSATLI" xml:space="preserve">
+    <value>可透過 GitHub Issue 提交結構化反饋，或傳送郵件至 SATLI.support@proton.me。</value>
+  </data>
+  <data name="OpenATranslationRequest" xml:space="preserve">
+    <value>開啟翻譯請願</value>
+  </data>
+  <data name="OpenAppUpdateFailed" xml:space="preserve">
+    <value>無法開啟軟體更新頁面。</value>
+  </data>
+  <data name="OpenFolder" xml:space="preserve">
+    <value>開啟目錄</value>
+  </data>
+  <data name="OpenGitHubIssuesFailed" xml:space="preserve">
+    <value>無法開啟 GitHub Issue 反饋頁面。</value>
+  </data>
+  <data name="OpenLicenseFailed" xml:space="preserve">
+    <value>無法開啟 MIT 許可證頁面。</value>
+  </data>
+  <data name="OpenLoadingTipsFailed" xml:space="preserve">
+    <value>無法開啟載入提示檔案。</value>
+  </data>
+  <data name="OpenMicrosoftStore" xml:space="preserve">
+    <value>開啟 Microsoft Store</value>
+  </data>
+  <data name="OpenProjectHomeFailed" xml:space="preserve">
+    <value>無法開啟專案主頁。</value>
+  </data>
+  <data name="OpenReleasePage" xml:space="preserve">
+    <value>開啟發布頁</value>
+  </data>
+  <data name="OpenSteamAchievementLocalizerSkill" xml:space="preserve">
+    <value>開啟 Steam Achievement Localizer Skill</value>
+  </data>
+  <data name="OpenSubmissionForm" xml:space="preserve">
+    <value>開啟投稿表單</value>
+  </data>
+  <data name="OpenTheDataFolderInFileExplorer" xml:space="preserve">
+    <value>在檔案資源管理器中開啟資料目錄</value>
+  </data>
+  <data name="OpenTheLogFolderInFileExplorer" xml:space="preserve">
+    <value>在檔案資源管理器中開啟記錄目錄</value>
+  </data>
+  <data name="OpenTheProjectOnGitHub" xml:space="preserve">
+    <value>開啟專案 GitHub 主頁</value>
+  </data>
+  <data name="OpenTheSoftwareUpdatePage" xml:space="preserve">
+    <value>開啟軟體更新頁面</value>
+  </data>
+  <data name="OpenTheSteamWebAPIKeyPage" xml:space="preserve">
+    <value>開啟 Steam Web API Key 頁面</value>
+  </data>
+  <data name="OpenThirdPartyNoticesFailed" xml:space="preserve">
+    <value>無法開啟第三方宣告頁面。</value>
+  </data>
+  <data name="OpenTranslationPetitionFailed" xml:space="preserve">
+    <value>系統未能開啟 GitHub 翻譯請願表單。</value>
+  </data>
+  <data name="OpenWebDraft" xml:space="preserve">
+    <value>開啟網頁草稿</value>
+  </data>
+  <data name="OpeningDownloadedInstaller" xml:space="preserve">
+    <value>下載完成，正在開啟安裝介面…</value>
+  </data>
+  <data name="PageNumberFormat" xml:space="preserve">
+    <value>第 {0} / {1} 頁</value>
+  </data>
+  <data name="PasswordOptional" xml:space="preserve">
+    <value>密碼（可選）</value>
+  </data>
+  <data name="PauseMillennium" xml:space="preserve">
+    <value>暫停 Millennium</value>
+  </data>
+  <data name="PauseMillenniumExplanation" xml:space="preserve">
+    <value>請先完全退出 Steam。SATLI 會核對 Steam 目錄下的 wsock32.dll 並將其改名，暫時停用所有 Millennium 外掛和主題。譯文和設定保留，可在此恢復。</value>
+  </data>
+  <data name="PersonalKeyFromTheSteamWebAPI" xml:space="preserve">
+    <value>從 Steam 開發者 API Key 頁面獲取的個人金鑰</value>
+  </data>
+  <data name="PetitionExportedZipNotFound" xml:space="preserve">
+    <value>找不到剛匯出的請願 ZIP。</value>
+  </data>
+  <data name="PetitionFilenameRequired" xml:space="preserve">
+    <value>請願檔案必須命名為 {0}。</value>
+  </data>
+  <data name="PetitionNotesPlaceholder" xml:space="preserve">
+    <value>可填寫術語偏好、參考資料或其他希望譯者注意的內容。</value>
+  </data>
+  <data name="PetitionTargetLanguageCodes" xml:space="preserve">
+    <value>目標語言必須使用 Steam 語言程式碼，多個程式碼用逗號分隔。</value>
+  </data>
+  <data name="PetitionZipExported" xml:space="preserve">
+    <value>翻譯請願 ZIP 已匯出：{0}</value>
+  </data>
+  <data name="PickLocalizerSkillFile" xml:space="preserve">
+    <value>選擇 Localizer Skill 生成的 BIN 或 ZIP</value>
+  </data>
+  <data name="PreInstallFileRestored" xml:space="preserve">
+    <value>已恢復安裝前檔案。</value>
+  </data>
+  <data name="PreferStructuredTranslationOutput" xml:space="preserve">
+    <value>優先使用結構化譯文輸出</value>
+  </data>
+  <data name="Preferences" xml:space="preserve">
+    <value>首選項</value>
+  </data>
+  <data name="PreparingLiteComponents" xml:space="preserve">
+    <value>正在準備 Millennium 和 SATLI-lite，下載並驗證缺少的元件…</value>
+  </data>
+  <data name="PreparingLiteTranslation" xml:space="preserve">
+    <value>正在準備 SATLI-lite 譯文…</value>
+  </data>
+  <data name="PreparingTranslationSource" xml:space="preserve">
+    <value>正在準備譯文來源…</value>
+  </data>
+  <data name="Preview" xml:space="preserve">
+    <value>預覽</value>
+  </data>
+  <data name="PreviousGitRevision" xml:space="preserve">
+    <value>上一個 Git 修訂</value>
+  </data>
+  <data name="PreviousPage" xml:space="preserve">
+    <value>上一頁</value>
+  </data>
+  <data name="ProcessingGameAppId" xml:space="preserve">
+    <value>正在處理 App ID {0}…</value>
+  </data>
+  <data name="ProjectConfirmDeleteDraft" xml:space="preserve">
+    <value>要刪除翻譯和記錄嗎？</value>
+  </data>
+  <data name="ProjectConfirmDeleteRecord" xml:space="preserve">
+    <value>要刪除記錄嗎？</value>
+  </data>
+  <data name="ProjectDeleteCancelled" xml:space="preserve">
+    <value>已取消刪除。</value>
+  </data>
+  <data name="ProjectDeleteDraft" xml:space="preserve">
+    <value>刪除翻譯和記錄</value>
+  </data>
+  <data name="ProjectDeleteRecord" xml:space="preserve">
+    <value>刪除記錄</value>
+  </data>
+  <data name="ProjectDraftChanged" xml:space="preserve">
+    <value>草稿已變更，請先確認最新內容再刪除。</value>
+  </data>
+  <data name="ProjectDraftLink" xml:space="preserve">
+    <value>草稿路徑包含連結或重新分析點，已停止刪除。</value>
+  </data>
+  <data name="ProjectDraftNotFound" xml:space="preserve">
+    <value>找不到這份草稿，請檢查資料目錄。</value>
+  </data>
+  <data name="ProjectEditable" xml:space="preserve">
+    <value>可編輯</value>
+  </data>
+  <data name="ProjectJsonFilenameAppIdMismatch" xml:space="preserve">
+    <value>JSON 檔名與 App ID 不一致。</value>
+  </data>
+  <data name="ProjectJsonTooLarge" xml:space="preserve">
+    <value>JSON 超過 32 MiB。</value>
+  </data>
+  <data name="ProjectMissingSource" xml:space="preserve">
+    <value>待補充來源</value>
+  </data>
+  <data name="ProjectNoMatches" xml:space="preserve">
+    <value>找不到符合的草稿。請換個關鍵字或清空搜尋框。</value>
+  </data>
+  <data name="ProjectRecycleAction" xml:space="preserve">
+    <value>移至資源回收筒</value>
+  </data>
+  <data name="ProjectRecycleDraft" xml:space="preserve">
+    <value>將把這份草稿的原文、譯文和製作記錄移至資源回收筒。</value>
+  </data>
+  <data name="ProjectRecycleExclusions" xml:space="preserve">
+    <value>其他草稿、AI 待審結果、匯入與匯出的檔案及已安裝的譯文都會保留。</value>
+  </data>
+  <data name="ProjectRecycleFailed" xml:space="preserve">
+    <value>無法將草稿移至資源回收筒。請檢查檔案是否使用中及目錄權限後再試。</value>
+  </data>
+  <data name="ProjectRecyclePending" xml:space="preserve">
+    <value>將把這筆待補充來源的記錄移至資源回收筒。</value>
+  </data>
+  <data name="ProjectRecycled" xml:space="preserve">
+    <value>已將「{0}」的草稿移至資源回收筒。若要復原，請還原 {1}。</value>
+  </data>
+  <data name="ProjectRecycling" xml:space="preserve">
+    <value>正在移至資源回收筒…</value>
+  </data>
+  <data name="ProjectSavedAt" xml:space="preserve">
+    <value>儲存於 {0:g}</value>
+  </data>
+  <data name="ProjectSourceCancelled" xml:space="preserve">
+    <value>已取消或超時。已儲存的草稿保留，可重新獲取或補充 JSON。</value>
+  </data>
+  <data name="ProjectSourceDetails" xml:space="preserve">
+    <value>來源：{0}
+獲取時間：{1:O}
+請人工審校譯文；公開列表可能不含隱藏或未公開成就。</value>
+  </data>
+  <data name="ProjectTargetLanguageMismatch" xml:space="preserve">
+    <value>目標語言與工程不一致。</value>
+  </data>
+  <data name="ProxyAddress" xml:space="preserve">
+    <value>代理地址</value>
+  </data>
+  <data name="ProxyAddressInvalid" xml:space="preserve">
+    <value>代理地址必須是完整的 http:// 或 https:// 地址，例如 http://127.0.0.1:7890。</value>
+  </data>
+  <data name="ProxyCredentialsInAddress" xml:space="preserve">
+    <value>請在使用者名稱和密碼輸入框中填寫代理憑據，不要把憑據寫進代理地址。</value>
+  </data>
+  <data name="ProxyMode" xml:space="preserve">
+    <value>代理模式</value>
+  </data>
+  <data name="PublicDraftMissingSourceSaved" xml:space="preserve">
+    <value>無法建立公開資料草稿：{0}；待補充來源的草稿已儲存。</value>
+  </data>
+  <data name="PublicSourceFetchFailed" xml:space="preserve">
+    <value>公開資料獲取失敗，請補充 JSON 來源。</value>
+  </data>
+  <data name="ReadLiteTranslationsPrompt" xml:space="preserve">
+    <value>讀取 SATLI-lite 已儲存的譯文，開啟即可校對和修改。</value>
+  </data>
+  <data name="ReadingCurrentTranslation" xml:space="preserve">
+    <value>正在讀取當前翻譯內容…</value>
+  </data>
+  <data name="ReadingFilesToInstall" xml:space="preserve">
+    <value>正在讀取待安裝檔案內容…</value>
+  </data>
+  <data name="ReadingFilesToRestore" xml:space="preserve">
+    <value>正在讀取待恢復檔案內容…</value>
+  </data>
+  <data name="ReadingInstallationStatus" xml:space="preserve">
+    <value>正在讀取安裝狀態…</value>
+  </data>
+  <data name="ReadingOnlineAchievementsVariant" xml:space="preserve">
+    <value>正在讀取雲端成就（{0}）…</value>
+  </data>
+  <data name="ReadingOnlineTranslationIndex" xml:space="preserve">
+    <value>正在讀取雲端翻譯索引…</value>
+  </data>
+  <data name="Ready" xml:space="preserve">
+    <value>準備就緒</value>
+  </data>
+  <data name="RecoverLegacyDraft" xml:space="preserve">
+    <value>恢復舊版草稿</value>
+  </data>
+  <data name="RecycleLegacyBridge" xml:space="preserve">
+    <value>將舊橋移入回收站</value>
+  </data>
+  <data name="RecycleLegacyBridgeSafely" xml:space="preserve">
+    <value>請先正常退出 Steam，再將舊橋移入回收站；原快照、譯文和備份會保留。</value>
+  </data>
+  <data name="RecyclingLegacyBridge" xml:space="preserve">
+    <value>正在將舊顯示橋移入回收站…</value>
+  </data>
+  <data name="ReferenceDescription" xml:space="preserve">
+    <value>對照說明</value>
+  </data>
+  <data name="ReferenceLanguage" xml:space="preserve">
+    <value>對照語言</value>
+  </data>
+  <data name="ReferenceName" xml:space="preserve">
+    <value>對照名稱</value>
+  </data>
+  <data name="Refresh" xml:space="preserve">
+    <value>重新整理</value>
+  </data>
+  <data name="RefreshCatalog" xml:space="preserve">
+    <value>重新整理索引</value>
+  </data>
+  <data name="RefreshLiteInventoryHelp" xml:space="preserve">
+    <value>重新整理以讀取 lite 清單；舊版外掛需要更新後才能提供公開快照。</value>
+  </data>
+  <data name="RefreshStatus" xml:space="preserve">
+    <value>重新整理狀態</value>
+  </data>
+  <data name="RefreshTranslationStatus" xml:space="preserve">
+    <value>重新整理譯文狀態</value>
+  </data>
+  <data name="RefreshingOnlineTranslationCatalog" xml:space="preserve">
+    <value>正在重新整理雲端翻譯索引…</value>
+  </data>
+  <data name="ReleaseNotesReadFailed" xml:space="preserve">
+    <value>暫時無法讀取此版本的釋出說明，請開啟發布頁檢視。</value>
+  </data>
+  <data name="ReorderDownloadSources" xml:space="preserve">
+    <value>調整下載源順序</value>
+  </data>
+  <data name="ReplacementBinPreviewSource" xml:space="preserve">
+    <value>下表來自即將寫入的 BIN 檔案，並已透過 Binary KeyValues 位元組級 roundtrip 驗證。語言列表由該 BIN 的名稱和說明欄位自動掃描生成。</value>
+  </data>
+  <data name="ReplacementPreview" xml:space="preserve">
+    <value>替換預覽</value>
+  </data>
+  <data name="Report" xml:space="preserve">
+    <value>報告</value>
+  </data>
+  <data name="ReportAchievementFile" xml:space="preserve">
+    <value>回報成就檔案問題</value>
+  </data>
+  <data name="ReportAnIssueOrSuggestAnImprovement" xml:space="preserve">
+    <value>反饋問題或建議</value>
+  </data>
+  <data name="ReportIssueDescription" xml:space="preserve">
+    <value>錯誤說明</value>
+  </data>
+  <data name="ReportIssuePlaceholder" xml:space="preserve">
+    <value>請寫清觀察到的變化、日期、版本號或復現資訊。</value>
+  </data>
+  <data name="ReportIssueType" xml:space="preserve">
+    <value>錯誤型別</value>
+  </data>
+  <data name="ReportPossiblyIneffective" xml:space="preserve">
+    <value>檔案可能不生效</value>
+  </data>
+  <data name="ReportPossiblyOutdated" xml:space="preserve">
+    <value>檔案可能過期</value>
+  </data>
+  <data name="ReportReferenceOptional" xml:space="preserve">
+    <value>參考來源（可選）</value>
+  </data>
+  <data name="RequestACommunityTranslation" xml:space="preserve">
+    <value>請求社群翻譯</value>
+  </data>
+  <data name="RequestTranslation" xml:space="preserve">
+    <value>請求翻譯</value>
+  </data>
+  <data name="RequestedTargetLanguages" xml:space="preserve">
+    <value>希望翻譯到的語言</value>
+  </data>
+  <data name="Rescan" xml:space="preserve">
+    <value>重新掃描</value>
+  </data>
+  <data name="Restore" xml:space="preserve">
+    <value>恢復</value>
+  </data>
+  <data name="RestoreDefaults" xml:space="preserve">
+    <value>恢復預設</value>
+  </data>
+  <data name="RestoreDeletesInstalledBin" xml:space="preserve">
+    <value>安裝前不存在原始 BIN 檔案。確認恢復後，軟體將刪除 SATLI 安裝的當前檔案。</value>
+  </data>
+  <data name="RestoreDraft" xml:space="preserve">
+    <value>恢復草稿</value>
+  </data>
+  <data name="RestorePreInstallFiles" xml:space="preserve">
+    <value>恢復安裝前檔案</value>
+  </data>
+  <data name="RestoreTheDefaultFileDownloadOrder" xml:space="preserve">
+    <value>恢復預設檔案下載順序</value>
+  </data>
+  <data name="RestoreTheDefaultIndexDownloadOrder" xml:space="preserve">
+    <value>恢復預設索引下載順序</value>
+  </data>
+  <data name="RestoreWillDeleteFile" xml:space="preserve">
+    <value>{0} · App ID {1} · 將刪除當前檔案</value>
+  </data>
+  <data name="RestoringPreInstallFile" xml:space="preserve">
+    <value>正在恢復安裝前檔案…</value>
+  </data>
+  <data name="ResumeLoading" xml:space="preserve">
+    <value>恢復載入</value>
+  </data>
+  <data name="ResumeMillennium" xml:space="preserve">
+    <value>恢復 Millennium</value>
+  </data>
+  <data name="ResumeMillenniumExplanation" xml:space="preserve">
+    <value>請先完全退出 Steam。恢復後將再次載入 Millennium 和已啟用的外掛。如果啟動問題尚未解決，Steam 可能再次無法開啟。</value>
+  </data>
+  <data name="Retention" xml:space="preserve">
+    <value>保留時間</value>
+  </data>
+  <data name="RevisionArtifactMissing" xml:space="preserve">
+    <value>成品已丟失 · 原記錄 SHA-256 {0}</value>
+  </data>
+  <data name="RevisionAutosavedDraft" xml:space="preserve">
+    <value>自動儲存草稿</value>
+  </data>
+  <data name="RevisionDiffSummary" xml:space="preserve">
+    <value>完整顯示 {0} 項成就；相對{1}，刪除 {2} 行，新增 {3} 行。</value>
+  </data>
+  <data name="RevisionHistory" xml:space="preserve">
+    <value>修改歷史</value>
+  </data>
+  <data name="RevisionHistoryForGame" xml:space="preserve">
+    <value>修訂歷史 · {0}</value>
+  </data>
+  <data name="RevisionHistoryMissingGame" xml:space="preserve">
+    <value>無法開啟修訂歷史：缺少遊戲資訊。</value>
+  </data>
+  <data name="RevisionImportedHistory" xml:space="preserve">
+    <value>匯入舊歷史</value>
+  </data>
+  <data name="RevisionMadeCurrent" xml:space="preserve">
+    <value>所選修訂已設為當前版本，並建立了新的 Git 提交。</value>
+  </data>
+  <data name="RevisionNoBaseline" xml:space="preserve">
+    <value>沒有{0}可比較；完整顯示 {1} 項成就。</value>
+  </data>
+  <data name="RevisionOldUnavailable" xml:space="preserve">
+    <value>舊記錄不可用</value>
+  </data>
+  <data name="RevisionOperationFailed" xml:space="preserve">
+    <value>修訂操作失敗：{0}</value>
+  </data>
+  <data name="RevisionParentMissing" xml:space="preserve">
+    <value>找不到此修訂記錄的父內容，無法生成 Git 差異預覽。</value>
+  </data>
+  <data name="RevisionRestoreEdit" xml:space="preserve">
+    <value>恢復編輯</value>
+  </data>
+  <data name="RevisionSummary" xml:space="preserve">
+    <value>{0} · {1} · {2} 個成就</value>
+  </data>
+  <data name="RevisionTimestampFormat" xml:space="preserve">
+    <value>yyyy年M月d日 HH:mm:ss</value>
+  </data>
+  <data name="RevisionUnknownTime" xml:space="preserve">
+    <value>未知時間</value>
+  </data>
+  <data name="Revisions" xml:space="preserve">
+    <value>修訂歷史</value>
+  </data>
+  <data name="SATLIDataFolder" xml:space="preserve">
+    <value>SATLI 資料目錄</value>
+  </data>
+  <data name="SATLISteamAchievementTrophyAndTranslationBadge" xml:space="preserve">
+    <value>SATLI：Steam 成就獎盃與翻譯徽章</value>
+  </data>
+  <data name="SatliOperationFailed" xml:space="preserve">
+    <value>SATLI 操作失敗，退出碼 {0}。</value>
+  </data>
+  <data name="SatliRevisionOperationFailed" xml:space="preserve">
+    <value>SATLI 修訂操作失敗，退出碼 {0}。</value>
+  </data>
+  <data name="SatliRevisionResultMissing" xml:space="preserve">
+    <value>SATLI 未返回 {0} 結果。</value>
+  </data>
+  <data name="SatliSchemaEventMissing" xml:space="preserve">
+    <value>SATLI schema 操作未返回 {0} 事件。</value>
+  </data>
+  <data name="SatliSchemaOperationFailed" xml:space="preserve">
+    <value>SATLI schema 操作失敗，退出碼 {0}。</value>
+  </data>
+  <data name="SaveAISettings" xml:space="preserve">
+    <value>儲存 AI 設定</value>
+  </data>
+  <data name="SaveAsAndKeepEdits" xml:space="preserve">
+    <value>另存並保留編輯</value>
+  </data>
+  <data name="SaveDraft" xml:space="preserve">
+    <value>儲存草稿</value>
+  </data>
+  <data name="SaveLocally" xml:space="preserve">
+    <value>儲存到本機</value>
+  </data>
+  <data name="SavePickerFailed" xml:space="preserve">
+    <value>無法開啟儲存位置選擇器：{0}</value>
+  </data>
+  <data name="Scan" xml:space="preserve">
+    <value>掃描</value>
+  </data>
+  <data name="ScanFoundTranslations" xml:space="preserve">
+    <value>掃描完成，匹配到 {0} 個可用翻譯。</value>
+  </data>
+  <data name="ScanningLocalSteamData" xml:space="preserve">
+    <value>正在掃描本地 Steam 資料…</value>
+  </data>
+  <data name="ScanningLocalSteamGames" xml:space="preserve">
+    <value>正在掃描本地 Steam 遊戲…</value>
+  </data>
+  <data name="Search" xml:space="preserve">
+    <value>搜尋</value>
+  </data>
+  <data name="SearchByGameNameOrAppID" xml:space="preserve">
+    <value>搜尋遊戲名稱或 App ID</value>
+  </data>
+  <data name="SearchByGameOrAppID" xml:space="preserve">
+    <value>搜尋遊戲或 App ID</value>
+  </data>
+  <data name="SearchGames" xml:space="preserve">
+    <value>搜尋遊戲</value>
+  </data>
+  <data name="SelectAchievementDisplayLanguage" xml:space="preserve">
+    <value>選擇成就顯示語言</value>
+  </data>
+  <data name="SelectAll" xml:space="preserve">
+    <value>全選</value>
+  </data>
+  <data name="SelectAtLeastOneGame" xml:space="preserve">
+    <value>請先選擇至少一個遊戲。</value>
+  </data>
+  <data name="SelectThisFolder" xml:space="preserve">
+    <value>選擇此資料夾</value>
+  </data>
+  <data name="SelectedCount" xml:space="preserve">
+    <value>已選 {0} 項</value>
+  </data>
+  <data name="SelectedTranslationInstalled" xml:space="preserve">
+    <value>所選翻譯已安裝。</value>
+  </data>
+  <data name="SelectedTranslationsInstalled" xml:space="preserve">
+    <value>所選 {0} 個翻譯已安裝。</value>
+  </data>
+  <data name="SendFeedbackByEmail" xml:space="preserve">
+    <value>傳送郵件反饋</value>
+  </data>
+  <data name="SendFeedbackThroughAGitHubIssue" xml:space="preserve">
+    <value>透過 GitHub Issue 提交反饋</value>
+  </data>
+  <data name="SendFileToLite" xml:space="preserve">
+    <value>傳送檔案到 lite</value>
+  </data>
+  <data name="SendLocalTranslationToLite" xml:space="preserve">
+    <value>傳送本地譯文到 SATLI-lite</value>
+  </data>
+  <data name="SendToSATLILite" xml:space="preserve">
+    <value>傳送到 SATLI-lite</value>
+  </data>
+  <data name="SeparateAddressesWithSemicolonsIPv4IPv6And" xml:space="preserve">
+    <value>多個地址用分號分隔；支援 IPv4、IPv6 和自定義埠。</value>
+  </data>
+  <data name="Settings" xml:space="preserve">
+    <value>設定</value>
+  </data>
+  <data name="SettingsApplyFailed" xml:space="preserve">
+    <value>無法應用設定：{0}</value>
+  </data>
+  <data name="ShowNextGame" xml:space="preserve">
+    <value>顯示下一個遊戲</value>
+  </data>
+  <data name="ShowPreviousGame" xml:space="preserve">
+    <value>顯示上一個遊戲</value>
+  </data>
+  <data name="ShowsTheRunningVersionAndItsInstallation" xml:space="preserve">
+    <value>顯示當前執行的軟體版本及其安裝渠道。</value>
+  </data>
+  <data name="SoftwareUpdates" xml:space="preserve">
+    <value>軟體更新</value>
+  </data>
+  <data name="SolidColor" xml:space="preserve">
+    <value>純色</value>
+  </data>
+  <data name="SourceCommunityCatalog" xml:space="preserve">
+    <value>來源：社群翻譯庫</value>
+  </data>
+  <data name="SourceInstallationHistory" xml:space="preserve">
+    <value>來源：歷史安裝記錄</value>
+  </data>
+  <data name="SourceLanguagesInput" xml:space="preserve">
+    <value>原文語言（1–4 種，以逗號分隔）</value>
+  </data>
+  <data name="SourceLocalEdit" xml:space="preserve">
+    <value>來源：本地編輯</value>
+  </data>
+  <data name="SourceLocalImport" xml:space="preserve">
+    <value>來源：本地匯入</value>
+  </data>
+  <data name="Sponsor" xml:space="preserve">
+    <value>贊助</value>
+  </data>
+  <data name="SponsorOpenFailed" xml:space="preserve">
+    <value>無法開啟贊助頁面。</value>
+  </data>
+  <data name="SponsorTheDeveloper" xml:space="preserve">
+    <value>贊助開發者</value>
+  </data>
+  <data name="StandaloneEdition" xml:space="preserve">
+    <value>獨立安裝版</value>
+  </data>
+  <data name="StandaloneJsonExportDescription" xml:space="preserve">
+    <value>匯出當前資料中的全部語言，按成就 API name 對應。名稱和描述分別驗證：所有語言均有內容，或全部為空。JSON 僅含顯示文字，不能取代完整 Steam BIN。</value>
+  </data>
+  <data name="StandaloneSubmissionRequiresV2" xml:space="preserve">
+    <value>獨立投稿必須使用格式 2 JSON。</value>
+  </data>
+  <data name="Standard" xml:space="preserve">
+    <value>基礎</value>
+  </data>
+  <data name="StandardLogsHelp" xml:space="preserve">
+    <value>記錄各功能的關鍵開始與結果、使用者取消、警告和錯誤摘要，包括匯出和傳送前的 JSON 驗證、本地譯文傳送、Millennium 與 lite 安裝、舊方式安裝開關、舊橋遷移、連線及請求結果；不記錄譯文正文。</value>
+  </data>
+  <data name="SteamAchievementSchema" xml:space="preserve">
+    <value>Steam 成就 schema</value>
+  </data>
+  <data name="SteamActionTimedOut" xml:space="preserve">
+    <value>Steam 在等待 20 秒後仍未完成{0}，未執行後續操作。</value>
+  </data>
+  <data name="SteamApiOffline" xml:space="preserve">
+    <value>離線模式下不會訪問 Steam Web API。</value>
+  </data>
+  <data name="SteamAppIdMustBePositive" xml:space="preserve">
+    <value>Steam App ID 必須是有效的正整數。</value>
+  </data>
+  <data name="SteamCredentialsRejected" xml:space="preserve">
+    <value>Steam 拒絕了憑據，請檢查 API Key 和 SteamID64。</value>
+  </data>
+  <data name="SteamExeMissing" xml:space="preserve">
+    <value>未找到所選目錄中的 steam.exe。</value>
+  </data>
+  <data name="SteamFileContentsOrAttributesChanged" xml:space="preserve">
+    <value>內容或屬性變化</value>
+  </data>
+  <data name="SteamFileDeleted" xml:space="preserve">
+    <value>刪除</value>
+  </data>
+  <data name="SteamFileRecreated" xml:space="preserve">
+    <value>重新建立</value>
+  </data>
+  <data name="SteamFileRenamedOrReplaced" xml:space="preserve">
+    <value>重新命名或替換</value>
+  </data>
+  <data name="SteamFolder" xml:space="preserve">
+    <value>Steam 目錄</value>
+  </data>
+  <data name="SteamFolderNotDetected" xml:space="preserve">
+    <value>尚未檢測到 Steam 目錄</value>
+  </data>
+  <data name="SteamForceCloseFailed" xml:space="preserve">
+    <value>無法強制關閉 Steam：{0}</value>
+  </data>
+  <data name="SteamGameNameFallback" xml:space="preserve">
+    <value>Steam 遊戲 {0}</value>
+  </data>
+  <data name="SteamId64Invalid" xml:space="preserve">
+    <value>SteamID64 應為 17 位數字。</value>
+  </data>
+  <data name="SteamIsRunning" xml:space="preserve">
+    <value>Steam 正在執行</value>
+  </data>
+  <data name="SteamLanguageArabic" xml:space="preserve">
+    <value>阿拉伯語</value>
+  </data>
+  <data name="SteamLanguageBrazilianPortuguese" xml:space="preserve">
+    <value>巴西葡萄牙語</value>
+  </data>
+  <data name="SteamLanguageBulgarian" xml:space="preserve">
+    <value>保加利亞語</value>
+  </data>
+  <data name="SteamLanguageCzech" xml:space="preserve">
+    <value>捷克語</value>
+  </data>
+  <data name="SteamLanguageDanish" xml:space="preserve">
+    <value>丹麥語</value>
+  </data>
+  <data name="SteamLanguageDutch" xml:space="preserve">
+    <value>荷蘭語</value>
+  </data>
+  <data name="SteamLanguageEnglish" xml:space="preserve">
+    <value>英語</value>
+  </data>
+  <data name="SteamLanguageFinnish" xml:space="preserve">
+    <value>芬蘭語</value>
+  </data>
+  <data name="SteamLanguageFrench" xml:space="preserve">
+    <value>法語</value>
+  </data>
+  <data name="SteamLanguageGerman" xml:space="preserve">
+    <value>德語</value>
+  </data>
+  <data name="SteamLanguageGreek" xml:space="preserve">
+    <value>希臘語</value>
+  </data>
+  <data name="SteamLanguageHungarian" xml:space="preserve">
+    <value>匈牙利語</value>
+  </data>
+  <data name="SteamLanguageIndonesian" xml:space="preserve">
+    <value>印度尼西亞語</value>
+  </data>
+  <data name="SteamLanguageItalian" xml:space="preserve">
+    <value>義大利語</value>
+  </data>
+  <data name="SteamLanguageJapanese" xml:space="preserve">
+    <value>日語</value>
+  </data>
+  <data name="SteamLanguageKorean" xml:space="preserve">
+    <value>韓語</value>
+  </data>
+  <data name="SteamLanguageLatinAmericanSpanish" xml:space="preserve">
+    <value>拉丁美洲西班牙語</value>
+  </data>
+  <data name="SteamLanguageMalay" xml:space="preserve">
+    <value>馬來語</value>
+  </data>
+  <data name="SteamLanguageNorwegian" xml:space="preserve">
+    <value>挪威語</value>
+  </data>
+  <data name="SteamLanguagePolish" xml:space="preserve">
+    <value>波蘭語</value>
+  </data>
+  <data name="SteamLanguagePortuguese" xml:space="preserve">
+    <value>葡萄牙語</value>
+  </data>
+  <data name="SteamLanguageRomanian" xml:space="preserve">
+    <value>羅馬尼亞語</value>
+  </data>
+  <data name="SteamLanguageRussian" xml:space="preserve">
+    <value>俄語</value>
+  </data>
+  <data name="SteamLanguageSimplifiedChinese" xml:space="preserve">
+    <value>簡體中文</value>
+  </data>
+  <data name="SteamLanguageSpanish" xml:space="preserve">
+    <value>西班牙語</value>
+  </data>
+  <data name="SteamLanguageSwedish" xml:space="preserve">
+    <value>瑞典語</value>
+  </data>
+  <data name="SteamLanguageThai" xml:space="preserve">
+    <value>泰語</value>
+  </data>
+  <data name="SteamLanguageTraditionalChinese" xml:space="preserve">
+    <value>繁體中文</value>
+  </data>
+  <data name="SteamLanguageTurkish" xml:space="preserve">
+    <value>土耳其語</value>
+  </data>
+  <data name="SteamLanguageUkrainian" xml:space="preserve">
+    <value>烏克蘭語</value>
+  </data>
+  <data name="SteamLanguageVietnamese" xml:space="preserve">
+    <value>越南語</value>
+  </data>
+  <data name="SteamLibrary" xml:space="preserve">
+    <value>Steam 遊戲庫</value>
+  </data>
+  <data name="SteamLibraryCredentialsIncomplete" xml:space="preserve">
+    <value>Steam 補齊 Steam 收藏庫已開啟，但 API Key 或 SteamID64 尚未填寫完整；本次僅使用本地掃描。</value>
+  </data>
+  <data name="SteamLibraryProbeSucceeded" xml:space="preserve">
+    <value>連線成功：Steam 返回 {0} 個遊戲。若數量偏少，請檢查遊戲詳情隱私設定。</value>
+  </data>
+  <data name="SteamLibraryResponseInvalid" xml:space="preserve">
+    <value>Steam 返回了無效的遊戲庫響應。</value>
+  </data>
+  <data name="SteamLibraryTestRequiresEnabled" xml:space="preserve">
+    <value>啟用補齊 Steam 收藏庫後可測試憑據。</value>
+  </data>
+  <data name="SteamLibraryUnparseable" xml:space="preserve">
+    <value>Steam 返回了無法解析的遊戲庫資料。</value>
+  </data>
+  <data name="SteamMayOverwriteFiles" xml:space="preserve">
+    <value>Steam 可能覆蓋成就檔案。</value>
+  </data>
+  <data name="SteamNormalCloseFailed" xml:space="preserve">
+    <value>無法正常關閉 Steam：{0}</value>
+  </data>
+  <data name="SteamProcessStartFailed" xml:space="preserve">
+    <value>Windows 未能啟動 Steam 程序。</value>
+  </data>
+  <data name="SteamRestartAfterMutationFailed" xml:space="preserve">
+    <value>翻譯操作已成功，但無法重新啟動 Steam：{0}</value>
+  </data>
+  <data name="SteamRestartsAfterSuccess" xml:space="preserve">
+    <value>「關閉並重啟」僅在操作成功後於後臺重啟 Steam。</value>
+  </data>
+  <data name="SteamSchemaChanged" xml:space="preserve">
+    <value>檢測到 {0} 的 Steam 成就 schema 發生外部變化（{1}）。</value>
+  </data>
+  <data name="SteamSchemaChangedLiteSuggestion" xml:space="preserve">
+    <value> 當前 BIN 狀態：{0}。可選擇透過 SATLI-lite 管理獨立 JSON 顯示；無需繼續修改 BIN。</value>
+  </data>
+  <data name="SteamStartupMillenniumCrash" xml:space="preserve">
+    <value>啟動期間檢測到新的 Millennium 崩潰報告。若 Steam 無法開啟，請退出 Steam 後暫停 Millennium。</value>
+  </data>
+  <data name="SteamStartupNotConfirmed" xml:space="preserve">
+    <value>元件已安裝，暫未檢測到所選 Steam 持續執行。若更新結束後仍無法開啟，可暫停 Millennium 再試。</value>
+  </data>
+  <data name="SteamStopFailedNoInstall" xml:space="preserve">
+    <value>無法結束 Steam 程序，未開始元件安裝。</value>
+  </data>
+  <data name="SteamStoreGameName" xml:space="preserve">
+    <value>Steam 商店中的遊戲名</value>
+  </data>
+  <data name="SteamWebApiKeyInvalid" xml:space="preserve">
+    <value>Steam Web API Key 應為 32 位十六進位制字元。</value>
+  </data>
+  <data name="SteamWillNotStart" xml:space="preserve">
+    <value>Steam 無法啟動？</value>
+  </data>
+  <data name="SteamWritesRequireElevation" xml:space="preserve">
+    <value>該操作需要寫入 Steam 檔案，正在請求管理員許可權。</value>
+  </data>
+  <data name="StoreAlreadyCurrent" xml:space="preserve">
+    <value>當前已是 Microsoft Store 提供的最新版本 v{0}。</value>
+  </data>
+  <data name="StoreNewVersionAvailableSentence" xml:space="preserve">
+    <value>Microsoft Store 中有新版本 v{0}。</value>
+  </data>
+  <data name="StoreStartupUpdatesHelp" xml:space="preserve">
+    <value>啟動後向 Microsoft Store 檢查套件更新；發現新版時顯示釋出說明和 Store 更新入口。</value>
+  </data>
+  <data name="StoreUpdateAvailableSentence" xml:space="preserve">
+    <value>Microsoft Store 中有可用更新。</value>
+  </data>
+  <data name="StoreUpdateWithoutNotes" xml:space="preserve">
+    <value>已檢測到 Microsoft Store 套件更新。此版本的詳細更新內容暫時無法讀取，請在 Microsoft Store 產品頁檢視。</value>
+  </data>
+  <data name="StoresTheCatalogCacheInstallationStatusBackups" xml:space="preserve">
+    <value>儲存目錄快取、安裝狀態、備份與恢復歸檔。</value>
+  </data>
+  <data name="StructuredLogEntries" xml:space="preserve">
+    <value>結構化記錄記錄</value>
+  </data>
+  <data name="SubmissionAttachmentChanged" xml:space="preserve">
+    <value>投稿附件內容與匯出結果不一致。</value>
+  </data>
+  <data name="SubmissionAttachmentInstructions" xml:space="preserve">
+    <value>開啟表單後，請把資源管理器中選中的 {0} 拖入附件區域，並由你確認提交。</value>
+  </data>
+  <data name="SubmissionAttachmentMissing" xml:space="preserve">
+    <value>找不到剛匯出的投稿附件。</value>
+  </data>
+  <data name="SubmissionAttachmentValidated" xml:space="preserve">
+    <value>{0} 已完成結構、語言欄位和完整性驗證。
+
+</value>
+  </data>
+  <data name="SubmissionFormOpenFailed" xml:space="preserve">
+    <value>系統未能開啟 GitHub 投稿表單。</value>
+  </data>
+  <data name="SubmissionHasNoLanguages" xml:space="preserve">
+    <value>投稿檔案沒有任何可識別的語言欄位。</value>
+  </data>
+  <data name="SubmissionJsonTooLarge" xml:space="preserve">
+    <value>投稿 JSON 超過 32 MiB 限制。</value>
+  </data>
+  <data name="SubmissionLanguageSummary" xml:space="preserve">
+    <value>檢測到的語言：{0}
+摘要：{1}
+
+</value>
+  </data>
+  <data name="SubmissionNewType" xml:space="preserve">
+    <value>新譯本投稿</value>
+  </data>
+  <data name="SubmissionPreparationFailed" xml:space="preserve">
+    <value>檔案已匯出，但投稿準備未完成：{0}</value>
+  </data>
+  <data name="SubmissionTypeFormat" xml:space="preserve">
+    <value>型別：{0}
+</value>
+  </data>
+  <data name="SubmissionUpdateType" xml:space="preserve">
+    <value>更新已有譯本</value>
+  </data>
+  <data name="SubmissionZip" xml:space="preserve">
+    <value>投稿 ZIP</value>
+  </data>
+  <data name="SubmitLater" xml:space="preserve">
+    <value>稍後投稿</value>
+  </data>
+  <data name="SubmitToCommunity" xml:space="preserve">
+    <value>投稿到社群</value>
+  </data>
+  <data name="SuggestedFilenameTooLong" xml:space="preserve">
+    <value>建議檔名過長。</value>
+  </data>
+  <data name="SupportEmailSubject" xml:space="preserve">
+    <value>SATLI v{0} 反饋</value>
+  </data>
+  <data name="SupportedPlatform" xml:space="preserve">
+    <value>Windows 10 版本 2004（內部版本 19041）或更高 · x64</value>
+  </data>
+  <data name="SupportsApplyingJSONWithLite" xml:space="preserve">
+    <value>可使用 lite 應用 JSON</value>
+  </data>
+  <data name="SupportsLocalBINInstallation" xml:space="preserve">
+    <value>可安裝本地 BIN</value>
+  </data>
+  <data name="SwitchBetweenInstalledAndUninstalledGamesOr" xml:space="preserve">
+    <value>可切換已安裝或未安裝分類，也可修改搜尋條件。</value>
+  </data>
+  <data name="SystemAndArchitecture" xml:space="preserve">
+    <value>系統與架構</value>
+  </data>
+  <data name="TargetLanguage" xml:space="preserve">
+    <value>目標語言</value>
+  </data>
+  <data name="TargetLanguageGaps" xml:space="preserve">
+    <value>缺少名稱 {0} 項，缺少說明 {1} 項。仍要{2}嗎？</value>
+  </data>
+  <data name="TargetLanguageIncomplete" xml:space="preserve">
+    <value>目標語言內容不完整</value>
+  </data>
+  <data name="TargetRevision" xml:space="preserve">
+    <value>目標修訂 {0}</value>
+  </data>
+  <data name="TestNetworkConnection" xml:space="preserve">
+    <value>測試網路連線</value>
+  </data>
+  <data name="TestSteamConnection" xml:space="preserve">
+    <value>測試 Steam 連線</value>
+  </data>
+  <data name="TestSteamLibraryConnectionOperation" xml:space="preserve">
+    <value>測試 Steam 遊戲庫連線</value>
+  </data>
+  <data name="TestTheSteamWebAPILibraryConnection" xml:space="preserve">
+    <value>測試 Steam Web API 遊戲庫連線</value>
+  </data>
+  <data name="TestTheTranslationAndUpdateSources" xml:space="preserve">
+    <value>測試翻譯源和更新源的網路連線</value>
+  </data>
+  <data name="TestingConnection" xml:space="preserve">
+    <value>正在測試…</value>
+  </data>
+  <data name="The17DigitSteamID64OfTheAccount" xml:space="preserve">
+    <value>要查詢的 Steam 賬號的 17 位 SteamID64</value>
+  </data>
+  <data name="TheApplicationIsLicensedUnderTheMIT" xml:space="preserve">
+    <value>程式程式碼採用 MIT License；第三方元件與翻譯資料保留各自的版權和許可條款。</value>
+  </data>
+  <data name="TheKeyIsEncryptedForTheCurrent" xml:space="preserve">
+    <value>金鑰使用當前 Windows 賬戶加密儲存，只會直接傳送給 Steam。</value>
+  </data>
+  <data name="TheProxyPasswordIsEncryptedForThe" xml:space="preserve">
+    <value>代理密碼使用當前 Windows 賬戶加密儲存，不會寫入記錄。</value>
+  </data>
+  <data name="ThirdPartyNotices" xml:space="preserve">
+    <value>第三方宣告</value>
+  </data>
+  <data name="ThisReleaseIsAvailableOnlyFor64" xml:space="preserve">
+    <value>當前發行包僅面向 64 位 Windows 裝置。</value>
+  </data>
+  <data name="TipTheAchievementsAreLiningUpFor" xml:space="preserve">
+    <value>Tip：成就們正在排隊點名……</value>
+  </data>
+  <data name="ToggleOff" xml:space="preserve">
+    <value>關</value>
+  </data>
+  <data name="ToggleOn" xml:space="preserve">
+    <value>開</value>
+  </data>
+  <data name="TranslatedDescription" xml:space="preserve">
+    <value>目標說明</value>
+  </data>
+  <data name="TranslatedName" xml:space="preserve">
+    <value>目標名稱</value>
+  </data>
+  <data name="TranslationAuthorsFormat" xml:space="preserve">
+    <value>譯本作者：{0}</value>
+  </data>
+  <data name="TranslationAuthorsUnknown" xml:space="preserve">
+    <value>譯本作者：未提供</value>
+  </data>
+  <data name="TranslationFileDownloadOrder" xml:space="preserve">
+    <value>翻譯檔案下載順序</value>
+  </data>
+  <data name="TranslationInstallFailed" xml:space="preserve">
+    <value>安裝未完成：{0}</value>
+  </data>
+  <data name="TranslationJson" xml:space="preserve">
+    <value>翻譯 JSON</value>
+  </data>
+  <data name="TranslationJsonExportFailed" xml:space="preserve">
+    <value>翻譯 JSON 匯出失敗：{0}</value>
+  </data>
+  <data name="TranslationJsonExported" xml:space="preserve">
+    <value>已匯出翻譯 JSON：{0}</value>
+  </data>
+  <data name="TranslationPetitionDraftReady" xml:space="preserve">
+    <value>翻譯請願表單已自動填寫，ZIP 也已在資源管理器中選中；請將 ZIP 拖到上傳區域後提交 Issue。</value>
+  </data>
+  <data name="TranslationPetitionFlow" xml:space="preserve">
+    <value>應用會匯出並驗證原始 schema ZIP，自動填寫確定的 Issue 欄位並開啟附件位置。</value>
+  </data>
+  <data name="TranslationPetitionOffline" xml:space="preserve">
+    <value>離線模式下無法提交 GitHub 翻譯請願。</value>
+  </data>
+  <data name="TranslationPetitionPreparationFailed" xml:space="preserve">
+    <value>無法準備翻譯請願：{0}</value>
+  </data>
+  <data name="TranslationPetitionUploadInstruction" xml:space="preserve">
+    <value>最後請把選中的 ZIP 拖到上傳區域，並在瀏覽器中確認提交。</value>
+  </data>
+  <data name="TranslationPreviewIntro" xml:space="preserve">
+    <value>預覽所選譯本的成就名稱與描述。</value>
+  </data>
+  <data name="TranslationProjects" xml:space="preserve">
+    <value>翻譯製作</value>
+  </data>
+  <data name="TranslationRequestNotes" xml:space="preserve">
+    <value>翻譯請願備註</value>
+  </data>
+  <data name="TranslationUpdatesFound" xml:space="preserve">
+    <value>發現 {0} 個可更新譯本。</value>
+  </data>
+  <data name="TranslationValidationFailed" xml:space="preserve">
+    <value>譯文驗證未透過：{0}</value>
+  </data>
+  <data name="TranslationVariantId" xml:space="preserve">
+    <value>譯本版本 ID（variant_id）</value>
+  </data>
+  <data name="TranslationVariantIdRules" xml:space="preserve">
+    <value>版本 ID 必須為 1–64 個小寫字母、數字或連字元，首字元不能為連字元；版本與語言分別設定。</value>
+  </data>
+  <data name="TranslationVersion" xml:space="preserve">
+    <value>翻譯版本</value>
+  </data>
+  <data name="TranslationVersion2" xml:space="preserve">
+    <value>譯本版本</value>
+  </data>
+  <data name="TrustedLocalSnapshot" xml:space="preserve">
+    <value>可信本地快照</value>
+  </data>
+  <data name="UnknownGame" xml:space="preserve">
+    <value>未知遊戲</value>
+  </data>
+  <data name="UnlockBINInstallationLocalImportAndWrite" xml:space="preserve">
+    <value>解鎖 BIN 安裝、本地匯入與寫回。舊方式會修改 Steam 成就快取，可能不生效或被 Steam 覆蓋；建議使用 SATLI-lite。</value>
+  </data>
+  <data name="UnlockBinInSettings" xml:space="preserve">
+    <value>BIN 已鎖定，請在設定中解鎖</value>
+  </data>
+  <data name="UnreadableDraftsKept" xml:space="preserve">
+    <value>有 {0} 個草稿無法讀取，原檔案已保留。</value>
+  </data>
+  <data name="UnsupportedGuiProtocol" xml:space="preserve">
+    <value>不支援的 SATLI GUI 協議版本：{0}</value>
+  </data>
+  <data name="UpdateAvailable" xml:space="preserve">
+    <value>可更新</value>
+  </data>
+  <data name="UpdateCheckEndpointTimeout" xml:space="preserve">
+    <value>{0} 響應更新檢查超時。</value>
+  </data>
+  <data name="UpdateCleanupDeleteFailed" xml:space="preserve">
+    <value>無法刪除 {0}：{1}</value>
+  </data>
+  <data name="UpdateDiffCurrentAppIdMismatch" xml:space="preserve">
+    <value>當前內容的 App ID 與遊戲 {0} 不一致，拒絕生成更新差異。</value>
+  </data>
+  <data name="UpdateDiffDuplicateAppId" xml:space="preserve">
+    <value>待安裝預覽包含重複的 App ID：{0}。拒絕生成更新差異。</value>
+  </data>
+  <data name="UpdateDiffFailed" xml:space="preserve">
+    <value>無法生成更新差異：{0}</value>
+  </data>
+  <data name="UpdateDiffMissingAppId" xml:space="preserve">
+    <value>找不到 App ID {0} 的待更新內容，拒絕繼續安裝。</value>
+  </data>
+  <data name="UpdateDiffUnexpectedDeletion" xml:space="preserve">
+    <value>App ID {0} 的更新預覽意外要求刪除目標檔案，拒絕繼續安裝。</value>
+  </data>
+  <data name="UpdateDirectoryReadFailed" xml:space="preserve">
+    <value>無法讀取更新目錄 {0}：{1}</value>
+  </data>
+  <data name="UpdateDownloadFailed" xml:space="preserve">
+    <value>更新下載失敗：{0}</value>
+  </data>
+  <data name="UpdateFoundSentence" xml:space="preserve">
+    <value>發現新版本 v{0}。</value>
+  </data>
+  <data name="UpdateFoundTitle" xml:space="preserve">
+    <value>發現新版本 v{0}</value>
+  </data>
+  <data name="UpdateHasNoInstaller" xml:space="preserve">
+    <value>當前更新資訊不包含可下載的安裝程式。</value>
+  </data>
+  <data name="UpdateInMicrosoftStore" xml:space="preserve">
+    <value>在 Microsoft Store 中更新</value>
+  </data>
+  <data name="UpdateInstallerWindowHelp" xml:space="preserve">
+    <value>下載完成後會開啟安裝介面並關閉當前視窗。</value>
+  </data>
+  <data name="UpdateSourceFromJSON" xml:space="preserve">
+    <value>用 JSON 更新來源</value>
+  </data>
+  <data name="UpdateSourcesNoVersion" xml:space="preserve">
+    <value>所有更新來源都沒有返回有效版本資訊。</value>
+  </data>
+  <data name="UpdatesFoundInCache" xml:space="preserve">
+    <value>根據本地目錄快取發現 {0} 個可更新譯本。</value>
+  </data>
+  <data name="UseDefaultFolder" xml:space="preserve">
+    <value>使用預設目錄</value>
+  </data>
+  <data name="UseGitHubWebForm" xml:space="preserve">
+    <value>使用 GitHub 網頁表單</value>
+  </data>
+  <data name="UseLite" xml:space="preserve">
+    <value>使用 lite</value>
+  </data>
+  <data name="UseLiteForGame" xml:space="preserve">
+    <value>使用 lite · {0}</value>
+  </data>
+  <data name="UseOnlyVerifiedLocalCachesWithoutAccessing" xml:space="preserve">
+    <value>啟用後僅使用本地已驗證快取，不訪問線上目錄。</value>
+  </data>
+  <data name="UseSatliLite" xml:space="preserve">
+    <value>使用 SATLI-lite</value>
+  </data>
+  <data name="UseTheSteamWebAPIToFind" xml:space="preserve">
+    <value>使用 Steam Web API 查詢已擁有但從未安裝或啟動的遊戲。</value>
+  </data>
+  <data name="UseTheWindowsProxyConnectDirectlyOr" xml:space="preserve">
+    <value>跟隨 Windows 代理、直接連線，或使用手動代理。</value>
+  </data>
+  <data name="UseWindowsDNSByDefaultOrSpecify" xml:space="preserve">
+    <value>預設使用 Windows DNS；需要時可指定自定義 DNS 伺服器。</value>
+  </data>
+  <data name="UsedToScanInstalledGamesAndThe" xml:space="preserve">
+    <value>用於掃描已安裝遊戲和成就快取。</value>
+  </data>
+  <data name="UsernameOptional" xml:space="preserve">
+    <value>使用者名稱（可選）</value>
+  </data>
+  <data name="UsingLocalCache" xml:space="preserve">
+    <value>正在使用本地快取。</value>
+  </data>
+  <data name="ValidateYourCredentialsAndCountTheGames" xml:space="preserve">
+    <value>驗證憑據並讀取賬號擁有的遊戲數量。</value>
+  </data>
+  <data name="ValidatingExportingTranslationJson" xml:space="preserve">
+    <value>正在驗證並匯出翻譯 JSON…</value>
+  </data>
+  <data name="ValidatingLocalTranslation" xml:space="preserve">
+    <value>正在驗證本地翻譯並讀取成就內容…</value>
+  </data>
+  <data name="ValidatingSteamCredentials" xml:space="preserve">
+    <value>正在驗證 Steam Web API 憑據並讀取遊戲庫…</value>
+  </data>
+  <data name="VerifyingAndPausingMillennium" xml:space="preserve">
+    <value>正在核對啟動檔案並暫停 Millennium…</value>
+  </data>
+  <data name="VerifyingAndResumingMillennium" xml:space="preserve">
+    <value>正在核對啟動檔案並恢復 Millennium…</value>
+  </data>
+  <data name="VerifyingLocalFilesForLite" xml:space="preserve">
+    <value>正在驗證本地 BIN / ZIP 並準備傳送…</value>
+  </data>
+  <data name="VersionAndDistribution" xml:space="preserve">
+    <value>版本與安裝來源</value>
+  </data>
+  <data name="ViewAchievements" xml:space="preserve">
+    <value>檢視成就</value>
+  </data>
+  <data name="ViewCurrentTranslation" xml:space="preserve">
+    <value>檢視當前翻譯</value>
+  </data>
+  <data name="ViewCurrentTranslationForGame" xml:space="preserve">
+    <value>檢視當前翻譯 · {0}</value>
+  </data>
+  <data name="ViewCurrentVersion" xml:space="preserve">
+    <value>檢視當前</value>
+  </data>
+  <data name="ViewLocalAchievementsFor" xml:space="preserve">
+    <value>檢視本地成就 · {0}</value>
+  </data>
+  <data name="ViewLocalGameAchievements" xml:space="preserve">
+    <value>檢視本地遊戲成就</value>
+  </data>
+  <data name="ViewOnlineAchievementsFor" xml:space="preserve">
+    <value>檢視雲端成就 · {0}</value>
+  </data>
+  <data name="ViewProject" xml:space="preserve">
+    <value>檢視專案主頁</value>
+  </data>
+  <data name="ViewRecentScansInstallationsRestoresAndErrors" xml:space="preserve">
+    <value>檢視最近的掃描、安裝、恢復和異常記錄。</value>
+  </data>
+  <data name="ViewTheMITLicense" xml:space="preserve">
+    <value>檢視 MIT 許可證</value>
+  </data>
+  <data name="ViewThirdPartyCopyrightAndLicenseNotices" xml:space="preserve">
+    <value>檢視第三方版權與許可宣告</value>
+  </data>
+  <data name="ViewTranslationUpdates" xml:space="preserve">
+    <value>檢視可更新</value>
+  </data>
+  <data name="WaitingForInventoryPreload" xml:space="preserve">
+    <value>正在等待{0}遊戲清單後臺預載入…</value>
+  </data>
+  <data name="WaitingForLiteProcessing" xml:space="preserve">
+    <value>等待 lite 處理</value>
+  </data>
+  <data name="WaitingForProcessing" xml:space="preserve">
+    <value>等待處理</value>
+  </data>
+  <data name="WatchingSteamFileChanges" xml:space="preserve">
+    <value>監測 Steam 檔案變化</value>
+  </data>
+  <data name="WindowMaterial" xml:space="preserve">
+    <value>視窗材質</value>
+  </data>
+  <data name="WordWrap" xml:space="preserve">
+    <value>自動換行</value>
+  </data>
+  <data name="WrapLogEntries" xml:space="preserve">
+    <value>記錄自動換行</value>
+  </data>
+  <data name="WrapLongLogEntriesToFitThe" xml:space="preserve">
+    <value>根據視窗寬度換行顯示較長的記錄內容。</value>
+  </data>
+  <data name="WriteActivityLogs" xml:space="preserve">
+    <value>記錄執行記錄</value>
+  </data>
+  <data name="ZipArchive" xml:space="preserve">
+    <value>ZIP 壓縮檔案</value>
+  </data>
+  <data name="ZipSingleRootFile" xml:space="preserve">
+    <value>ZIP 必須只包含根目錄下的 {0}。</value>
+  </data>
+</root>

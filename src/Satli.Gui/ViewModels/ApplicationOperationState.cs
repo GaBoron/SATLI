@@ -1,11 +1,12 @@
 using CommunityToolkit.Mvvm.ComponentModel;
+using Satli_Gui.Localization;
 
 namespace Satli_Gui.ViewModels;
 
 public sealed class ApplicationOperationState : ObservableObject
 {
     private bool _isBusy;
-    private string _statusMessage = "准备就绪";
+    private string _statusMessage = UiText.Get("Ready");
 
     public GameLoadingProgress GameLoading { get; } = new();
 
@@ -35,7 +36,7 @@ public sealed class ApplicationOperationState : ObservableObject
 
     public void Complete()
     {
-        StatusMessage = "准备就绪";
+        StatusMessage = UiText.Get("Ready");
         IsBusy = false;
     }
 }

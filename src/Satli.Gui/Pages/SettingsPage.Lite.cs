@@ -1,6 +1,7 @@
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Satli_Gui.Services;
+using Satli_Gui.Localization;
 
 namespace Satli_Gui.Pages;
 
@@ -25,7 +26,7 @@ public sealed partial class SettingsPage
         }
         catch (Exception exception)
         {
-            if (inspection == _liteInspection) LiteStatusSummary.Text = "暂时无法确认状态，请打开管理入口检查。";
+            if (inspection == _liteInspection) LiteStatusSummary.Text = UiText.Get("LiteStatusUnconfirmedHelp");
             await App.Logs.WriteAsync("警告", "SATLI-lite 安装", "设置页安装检测未完成；可检查 Steam 目录后重试。");
             await App.Logs.WriteExceptionDetailsAsync("SATLI-lite 安装", exception);
         }
@@ -37,14 +38,14 @@ public sealed partial class SettingsPage
         ManageLiteButton.IsEnabled = false;
         try
         {
-            ViewModel.Operation.SetStatus("正在检查 SATLI-lite 安装…");
+            ViewModel.Operation.SetStatus(UiText.Get("CheckingLiteInstallation"));
             await App.Logs.WriteAsync("信息", "SATLI-lite 安装", "打开独立安装与管理入口。");
             await new LiteSetupService().ManageAsync(XamlRoot, ViewModel.Settings);
         }
         catch (OperationCanceledException)
         {
             await App.Logs.WriteAsync("信息", "SATLI-lite 安装", "用户取消安装或迁移；已有文件保留。");
-            ViewModel.ShowInfo("已取消安装或迁移；已有文件保留。", InfoBarSeverity.Warning);
+            ViewModel.ShowInfo(UiText.Get("LiteSetupCancelled"), InfoBarSeverity.Warning);
         }
         catch (Exception exception)
         {

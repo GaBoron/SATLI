@@ -8,6 +8,7 @@ using Satli_Gui.ViewModels;
 using Windows.System;
 using Windows.UI.Core;
 using Windows.Foundation;
+using Satli_Gui.Localization;
 
 namespace Satli_Gui.Pages;
 
@@ -42,7 +43,7 @@ public sealed partial class GamesPage : Page
         var selected = ViewModel.Games.Where(item => item.IsSelected).ToList();
         if (selected.Count == 0)
         {
-            ViewModel.ShowInfo("请先选择至少一个游戏。", InfoBarSeverity.Warning);
+            ViewModel.ShowInfo(UiText.Get("SelectAtLeastOneGame"), InfoBarSeverity.Warning);
             return;
         }
 
@@ -72,7 +73,7 @@ public sealed partial class GamesPage : Page
         }
         catch (Exception exception)
         {
-            ViewModel.ShowInfo($"无法生成更新差异：{exception.Message}", InfoBarSeverity.Error);
+            ViewModel.ShowInfo(UiText.Format("UpdateDiffFailed", exception.Message), InfoBarSeverity.Error);
             await App.Logs.WriteExceptionDetailsAsync("更新差异", exception);
             return;
         }
@@ -91,16 +92,16 @@ public sealed partial class GamesPage : Page
         {
             var update = updateDiffs[index];
             var title = updateDiffs.Count == 1
-                ? $"确认更新 · {update.Game.GameName}"
-                : $"确认更新 {index + 1}/{updateDiffs.Count} · {update.Game.GameName}";
+                ? UiText.Format("ConfirmGameUpdate", update.Game.GameName)
+                : UiText.Format("ConfirmNumberedGameUpdate", index + 1, updateDiffs.Count, update.Game.GameName);
             var confirmText = index + 1 == updateDiffs.Count && remainingPreviews.Length == 0
-                ? "确认更新"
-                : "确认并继续";
+                ? UiText.Get("ConfirmUpdate")
+                : UiText.Get("ConfirmAndContinue");
             if (!await SchemaRevisionDiffDialog.ConfirmAsync(
                     XamlRoot,
                     update.Diff,
                     title,
-                    "当前已安装版本",
+                    UiText.Get("CurrentlyInstalledVersion"),
                     confirmText))
             {
                 return;
@@ -114,13 +115,13 @@ public sealed partial class GamesPage : Page
                 .ToArray();
             var outdated = remainingGames.Count(item => !item.IsCurrent);
             var title = outdated == 0
-                ? $"确认安装 {remainingPreviews.Length} 个翻译"
-                : $"确认安装 {remainingPreviews.Length} 个翻译（{outdated} 个可能已过期）";
+                ? UiText.Format("ConfirmTranslationInstallCount", remainingPreviews.Length)
+                : UiText.Format("ConfirmTranslationInstallCountOutdated", remainingPreviews.Length, outdated);
             if (!await ReplacementConfirmationDialog.ShowAsync(
                     XamlRoot,
                     remainingPreviews,
                     title,
-                    "确认安装"))
+                    UiText.Get("ConfirmInstall")))
             {
                 return;
             }

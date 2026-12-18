@@ -1,3 +1,5 @@
+using Satli_Gui.Localization;
+
 namespace Satli_Gui.Models;
 
 public enum GameInstallFilter
@@ -18,11 +20,11 @@ public static class GameInstallFiltering
 {
     public static IReadOnlyList<GameInstallFilterOption> Options { get; } =
     [
-        new(GameInstallFilter.All, "全部"),
-        new(GameInstallFilter.Uninstalled, "未安装"),
-        new(GameInstallFilter.Installed, "已安装"),
-        new(GameInstallFilter.UpdateAvailable, "可更新"),
-        new(GameInstallFilter.Attention, "需处理"),
+        new(GameInstallFilter.All, UiText.Get("FilterAll")),
+        new(GameInstallFilter.Uninstalled, UiText.Get("FilterNotInstalled")),
+        new(GameInstallFilter.Installed, UiText.Get("FilterInstalled")),
+        new(GameInstallFilter.UpdateAvailable, UiText.Get("UpdateAvailable")),
+        new(GameInstallFilter.Attention, UiText.Get("FilterNeedsAttention")),
     ];
 
     private static IReadOnlyList<GameInstallFilterOption> LocalOptions { get; } =

@@ -1,5 +1,6 @@
 using System.ComponentModel;
 using System.Runtime.InteropServices;
+using Satli_Gui.Localization;
 
 namespace Satli_Gui.Services;
 
@@ -85,14 +86,14 @@ public static class NativeFilePickerService
         }
         throw new Win32Exception(
             unchecked((int)error),
-            $"系统文件选择器失败（0x{error:X4}）。");
+            UiText.Format("NativePickerError", error));
     }
 
     private static string BuildFilter(params (string Label, string Pattern)[] filters)
     {
         if (filters.Length == 0)
         {
-            throw new ArgumentException("至少需要一个文件类型筛选器。", nameof(filters));
+            throw new ArgumentException(UiText.Get("NativePickerMissingFileTypes"), nameof(filters));
         }
         return string.Join(
             '\0',
@@ -105,7 +106,7 @@ public static class NativeFilePickerService
         if (string.IsNullOrWhiteSpace(normalized)
             || normalized.Any(character => !char.IsAsciiLetterOrDigit(character)))
         {
-            throw new ArgumentException("文件扩展名无效。", nameof(extension));
+            throw new ArgumentException(UiText.Get("InvalidFileExtension"), nameof(extension));
         }
         return normalized;
     }
@@ -168,7 +169,7 @@ public static class NativeFilePickerService
         {
             if (value.Length >= MaximumPathLength)
             {
-                throw new ArgumentException("建议文件名过长。", nameof(value));
+                throw new ArgumentException(UiText.Get("SuggestedFilenameTooLong"), nameof(value));
             }
             var pointer = Marshal.AllocCoTaskMem(MaximumPathLength * sizeof(char));
             _allocations.Add(pointer);

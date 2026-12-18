@@ -3,6 +3,7 @@ using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Satli.Core;
 using Satli.Core.TranslationProjects;
+using Satli_Gui.Localization;
 using Windows.ApplicationModel.DataTransfer;
 
 namespace Satli_Gui.Controls;
@@ -16,15 +17,15 @@ internal static class AiChatDialog
         var content = new StackPanel { Spacing = 10 };
         content.Children.Add(new TextBlock
         {
-            Text = "将提示词发送到你选择的聊天应用，把完整 JSON 回复粘贴到下方。SATLI 不会自动联网，也不会读取剪贴板。",
+            Text = UiText.Get("AiManualHelp"),
             TextWrapping = TextWrapping.Wrap,
         });
         var prompt = new TextBox
         {
-            Text = AiTranslationClient.ChatPrompt(batch), Header = "提示词与成就原文",
+            Text = AiTranslationClient.ChatPrompt(batch), Header = UiText.Get("AiPromptAndSource"),
             Height = 100, IsReadOnly = true, AcceptsReturn = true, TextWrapping = TextWrapping.Wrap,
         };
-        var copy = new Button { Content = "复制提示词" };
+        var copy = new Button { Content = UiText.Get("AiCopyPrompt") };
         copy.Click += (_, _) =>
         {
             try
@@ -32,20 +33,20 @@ internal static class AiChatDialog
                 var data = new DataPackage();
                 data.SetText(prompt.Text);
                 Clipboard.SetContent(data);
-                copy.Content = "已复制";
+                copy.Content = UiText.Get("AiPromptCopied");
             }
             catch
             {
                 prompt.Focus(FocusState.Programmatic);
                 prompt.SelectAll();
-                copy.Content = "请按 Ctrl+C 复制";
+                copy.Content = UiText.Get("AiCopyManually");
             }
         };
         var answer = new TextBox
         {
-            Header = "模型回复", Height = Math.Clamp(root.Size.Height / 4, 90, 240),
+            Header = UiText.Get("AiModelReply"), Height = Math.Clamp(root.Size.Height / 4, 90, 240),
             TextWrapping = TextWrapping.Wrap, AcceptsReturn = true, IsSpellCheckEnabled = false,
-            IsTextPredictionEnabled = false, PlaceholderText = "粘贴此批次的完整回复",
+            IsTextPredictionEnabled = false, PlaceholderText = UiText.Get("AiPasteReply"),
         };
         var warning = new TextBlock { TextWrapping = TextWrapping.Wrap };
         content.Children.Add(prompt);
@@ -55,9 +56,9 @@ internal static class AiChatDialog
         var end = completed + batch.Rows.Count;
         var dialog = new ContentDialog
         {
-            XamlRoot = root, Content = content, Title = $"手动翻译 · {completed + 1}–{end} / {total}",
-            PrimaryButtonText = end < total ? "校验并继续" : "校验并预览",
-            CloseButtonText = "停止并保留已完成结果", IsPrimaryButtonEnabled = false,
+            XamlRoot = root, Content = content, Title = UiText.Format("AiManualBatch", completed + 1, end, total),
+            PrimaryButtonText = end < total ? UiText.Get("AiCheckContinue") : UiText.Get("AiCheckPreview"),
+            CloseButtonText = UiText.Get("AiCancelKeepCompleted"), IsPrimaryButtonEnabled = false,
         };
         answer.TextChanged += (_, _) => dialog.IsPrimaryButtonEnabled = !string.IsNullOrWhiteSpace(answer.Text);
         AiTranslationResult? result = null;
@@ -72,7 +73,7 @@ internal static class AiChatDialog
             catch (Exception ex) when (ex is JsonException or InvalidOperationException or KeyNotFoundException or SatliException) { }
             _ = App.Logs.WriteAsync("警告", "AI 翻译", "手动回复未通过校验。");
             args.Cancel = true;
-            warning.Text = "未找到有效译文。请检查 JSON、目标语言、成就 ID 和占位符，再粘贴完整回复。";
+            warning.Text = UiText.Get("AiCheckReply");
         };
         return await dialog.ShowAsync() == ContentDialogResult.Primary ? result : null;
     }

@@ -1,33 +1,34 @@
 <UserControl
     x:Class="Satli_Gui.Controls.AiSettingsControl"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:i18n="using:Satli_Gui.Localization"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
     <StackPanel Spacing="8">
         <ContentControl x:Name="Form" HorizontalContentAlignment="Stretch">
             <StackPanel Spacing="8">
                 <Border Style="{StaticResource SettingsCardStyle}">
                     <StackPanel Padding="20,16" Spacing="10">
-                        <ComboBox x:Name="ProviderBox" Header="服务商" HorizontalAlignment="Stretch"
+                        <ComboBox x:Name="ProviderBox" Header="{i18n:Loc Key=AiProvider}" HorizontalAlignment="Stretch"
                                   IsTextSearchEnabled="True" SelectionChanged="Provider_Changed"/>
                         <TextBlock x:Name="ProviderHint" Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextWrapping="Wrap"/>
-                        <ComboBox x:Name="ProtocolBox" Header="接口类型" HorizontalAlignment="Stretch" SelectionChanged="Protocol_Changed">
+                        <ComboBox x:Name="ProtocolBox" Header="{i18n:Loc Key=AIAPIType}" HorizontalAlignment="Stretch" SelectionChanged="Protocol_Changed">
                             <ComboBoxItem Content="OpenAI Responses" Tag="responses"/>
                             <ComboBoxItem Content="OpenAI Chat Completions" Tag="chat"/>
                             <ComboBoxItem Content="Anthropic Messages" Tag="anthropic"/>
                         </ComboBox>
-                        <TextBox x:Name="EndpointBox" Header="接口地址" PlaceholderText="完整 HTTPS 地址" TextChanged="Endpoint_Changed"/>
+                        <TextBox x:Name="EndpointBox" Header="{i18n:Loc Key=APIEndpoint}" PlaceholderText="{i18n:Loc Key=FullHTTPSURL}" TextChanged="Endpoint_Changed"/>
                         <StackPanel x:Name="KeyPanel" Spacing="6">
-                            <PasswordBox x:Name="KeyBox" Header="API 密钥" PlaceholderText="留空保留此接口已保存的密钥"/>
+                            <PasswordBox x:Name="KeyBox" Header="{i18n:Loc Key=APIKey}" PlaceholderText="{i18n:Loc Key=AiKeyPlaceholder}"/>
                             <TextBlock x:Name="KeyStatus" Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextWrapping="Wrap"/>
-                            <Button x:Name="ClearButton" Content="清除此服务的密钥" Click="Clear_Click"/>
+                            <Button x:Name="ClearButton" Content="{i18n:Loc Key=AiClearProviderKey}" Click="Clear_Click"/>
                         </StackPanel>
                         <StackPanel x:Name="PlanPanel" Spacing="8" Visibility="Collapsed">
-                            <ComboBox x:Name="AccountBox" Header="订阅账户" HorizontalAlignment="Stretch"
+                            <ComboBox x:Name="AccountBox" Header="{i18n:Loc Key=AiPlanAccount}" HorizontalAlignment="Stretch"
                                       SelectionChanged="Account_Changed"/>
                             <StackPanel Orientation="Horizontal" Spacing="8">
-                                <Button Content="Continue with ChatGPT" Click="SignIn_Click"/>
-                                <Button x:Name="SignOutButton" Content="退出账户" Click="SignOut_Click"/>
-                                <HyperlinkButton Content="管理用量" NavigateUri="https://chatgpt.com/settings/usage"/>
+                                <Button Content="{i18n:Loc Key=AiContinueWithPlan}" Click="SignIn_Click"/>
+                                <Button x:Name="SignOutButton" Content="{i18n:Loc Key=AiSignOut}" Click="SignOut_Click"/>
+                                <HyperlinkButton Content="{i18n:Loc Key=AiManageUsage}" NavigateUri="https://chatgpt.com/settings/usage"/>
                             </StackPanel>
                         </StackPanel>
                     </StackPanel>
@@ -39,24 +40,24 @@
                                 <ColumnDefinition Width="*"/>
                                 <ColumnDefinition Width="Auto"/>
                             </Grid.ColumnDefinitions>
-                            <TextBox x:Name="ModelBox" Header="模型 ID" PlaceholderText="输入模型 ID 或获取列表后选择"/>
-                            <Button Grid.Column="1" x:Name="ModelsButton" Content="获取模型列表" Click="Models_Click" VerticalAlignment="Bottom"/>
+                            <TextBox x:Name="ModelBox" Header="{i18n:Loc Key=AiModelId}" PlaceholderText="{i18n:Loc Key=AiChooseModel}"/>
+                            <Button Grid.Column="1" x:Name="ModelsButton" Content="{i18n:Loc Key=AiFetchModels}" Click="Models_Click" VerticalAlignment="Bottom"/>
                         </Grid>
-                        <ComboBox x:Name="ModelPicker" HorizontalAlignment="Stretch" PlaceholderText="选择可用的对话模型"
-                                  AutomationProperties.Name="可用模型" Visibility="Collapsed" SelectionChanged="Model_Changed"/>
-                        <CheckBox x:Name="StructuredBox" Content="优先使用结构化译文输出" IsChecked="True"/>
-                        <CheckBox x:Name="SearchBox" Content="允许联网查证术语（取决于服务和模型）"/>
-                        <TextBlock Text="测试使用当前填写的配置，保存后编辑器才会使用它。测试、翻译和搜索可能消耗订阅额度或产生费用。翻译会发送游戏信息及多语言成就文本，结果需人工校对。"
+                        <ComboBox x:Name="ModelPicker" HorizontalAlignment="Stretch" PlaceholderText="{i18n:Loc Key=AiSelectChatModel}"
+                                  AutomationProperties.Name="{i18n:Loc Key=AiAvailableModels}" Visibility="Collapsed" SelectionChanged="Model_Changed"/>
+                        <CheckBox x:Name="StructuredBox" Content="{i18n:Loc Key=PreferStructuredTranslationOutput}" IsChecked="True"/>
+                        <CheckBox x:Name="SearchBox" Content="{i18n:Loc Key=AiWebSearch}"/>
+                        <TextBlock Text="{i18n:Loc Key=AiSettingsNotice}"
                                    Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextWrapping="Wrap"/>
                     </StackPanel>
                 </Border>
                 <StackPanel Orientation="Horizontal" Spacing="8" Margin="0,4,0,0">
-                    <Button Content="保存 AI 设置" Style="{StaticResource AccentButtonStyle}" Click="Save_Click"/>
-                    <Button Content="测试模型（会调用服务）" Click="Test_Click"/>
+                    <Button Content="{i18n:Loc Key=SaveAISettings}" Style="{StaticResource AccentButtonStyle}" Click="Save_Click"/>
+                    <Button Content="{i18n:Loc Key=AiTestService}" Click="Test_Click"/>
                 </StackPanel>
             </StackPanel>
         </ContentControl>
-        <Button x:Name="CancelButton" Visibility="Collapsed" Content="取消" Click="Cancel_Click"/>
+        <Button x:Name="CancelButton" Visibility="Collapsed" Content="{i18n:Loc Key=Cancel}" Click="Cancel_Click"/>
         <TextBlock x:Name="StatusText" Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextWrapping="Wrap"/>
     </StackPanel>
 </UserControl>

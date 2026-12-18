@@ -2,7 +2,8 @@
 <UserControl
     x:Class="Satli_Gui.Controls.SteamLibrarySettingsControl"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:i18n="using:Satli_Gui.Localization">
     <StackPanel Spacing="8">
         <Border Style="{StaticResource SettingsCardStyle}">
             <StackPanel>
@@ -13,10 +14,10 @@
                     </Grid.ColumnDefinitions>
                     <StackPanel VerticalAlignment="Center" Spacing="3">
                         <TextBlock
-                            Text="补全账号游戏库"
+                            Text="{i18n:Loc Key=IncludeYourSteamLibrary}"
                             Style="{StaticResource BodyStrongTextBlockStyle}" />
                         <TextBlock
-                            Text="使用 Steam Web API 查找已拥有但从未安装或启动的游戏。"
+                            Text="{i18n:Loc Key=UseTheSteamWebAPIToFind}"
                             Foreground="{ThemeResource TextFillColorSecondaryBrush}"
                             TextWrapping="Wrap" />
                     </StackPanel>
@@ -32,7 +33,7 @@
                             x:Name="EnabledSwitch"
                             Style="{StaticResource SettingsToggleSwitchStyle}"
                             Toggled="EnabledSwitch_Toggled"
-                            AutomationProperties.Name="使用 Steam Web API 补全账号游戏库" />
+                            AutomationProperties.Name="{i18n:Loc Key=IncludeOwnedGamesUsingTheSteamWeb}" />
                     </StackPanel>
                 </Grid>
                 <StackPanel
@@ -50,30 +51,30 @@
                             InputScope="Number"
                             TextChanged="SteamIdBox_TextChanged"
                             LostFocus="Field_LostFocus"
-                            AutomationProperties.HelpText="要查询的 Steam 账号的 17 位 SteamID64" />
+                            AutomationProperties.HelpText="{i18n:Loc Key=The17DigitSteamID64OfTheAccount}" />
                         <TextBlock
-                            Text="获取方法：Steam 中打开“查看我的个人资料”并复制页面 URL；若地址包含 /profiles/765…，其后的 17 位数字就是 SteamID64。也可在 Steam 账户明细页面查看。"
+                            Text="{i18n:Loc Key=InSteamOpenViewMyProfileAnd}"
                             Foreground="{ThemeResource TextFillColorSecondaryBrush}"
                             FontSize="12"
                             TextWrapping="Wrap" />
                         <PasswordBox
                             x:Name="ApiKeyBox"
                             Header="Steam Web API Key"
-                            PlaceholderText="32 位十六进制字符"
+                            PlaceholderText="{i18n:Loc Key=Label32HexadecimalCharacters}"
                             MaxLength="32"
                             PasswordChanged="ApiKeyBox_PasswordChanged"
                             LostFocus="Field_LostFocus"
-                            AutomationProperties.HelpText="从 Steam 开发者 API Key 页面获取的个人密钥" />
+                            AutomationProperties.HelpText="{i18n:Loc Key=PersonalKeyFromTheSteamWebAPI}" />
                         <StackPanel
                             Orientation="Horizontal"
                             Spacing="8">
                             <Button
-                                Content="申请或管理 API Key"
+                                Content="{i18n:Loc Key=GetOrManageAPIKey}"
                                 Click="OpenApiKeyPage_Click"
-                                AutomationProperties.Name="打开 Steam Web API Key 页面" />
+                                AutomationProperties.Name="{i18n:Loc Key=OpenTheSteamWebAPIKeyPage}" />
                             <TextBlock
                                 VerticalAlignment="Center"
-                                Text="密钥使用当前 Windows 账户加密保存，只会直接发送给 Steam。"
+                                Text="{i18n:Loc Key=TheKeyIsEncryptedForTheCurrent}"
                                 Foreground="{ThemeResource TextFillColorSecondaryBrush}"
                                 FontSize="12"
                                 TextWrapping="Wrap" />
@@ -91,21 +92,21 @@
                 </Grid.ColumnDefinitions>
                 <StackPanel VerticalAlignment="Center" Spacing="3">
                     <TextBlock
-                        Text="游戏库连接测试"
+                        Text="{i18n:Loc Key=LibraryConnectionTest}"
                         Style="{StaticResource BodyStrongTextBlockStyle}" />
                     <TextBlock
                         x:Name="TestStatusText"
-                        Text="验证凭据并读取账号拥有的游戏数量。"
+                        Text="{i18n:Loc Key=ValidateYourCredentialsAndCountTheGames}"
                         Foreground="{ThemeResource TextFillColorSecondaryBrush}"
                         TextWrapping="Wrap" />
                 </StackPanel>
                 <Button
                     x:Name="TestConnectionButton"
                     Grid.Column="1"
-                    Content="测试 Steam 连接"
+                    Content="{i18n:Loc Key=TestSteamConnection}"
                     VerticalAlignment="Center"
                     Click="TestConnectionButton_Click"
-                    AutomationProperties.Name="测试 Steam Web API 游戏库连接" />
+                    AutomationProperties.Name="{i18n:Loc Key=TestTheSteamWebAPILibraryConnection}" />
             </Grid>
         </Border>
     </StackPanel>

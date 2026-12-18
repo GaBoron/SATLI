@@ -1,6 +1,7 @@
 using System.Net;
 using System.Text.Json;
 using Satli_Gui.Models;
+using Satli_Gui.Localization;
 
 namespace Satli_Gui.Services;
 
@@ -51,7 +52,7 @@ public sealed class SteamWebApiProbeService
             {
                 return new SteamWebApiProbeResult(
                     false,
-                    "Steam 拒绝了凭据，请检查 API Key 和 SteamID64。");
+                    UiText.Get("SteamCredentialsRejected"));
             }
             response.EnsureSuccessStatusCode();
             await using var stream = await response.Content.ReadAsStreamAsync(timeout.Token);
@@ -61,7 +62,7 @@ public sealed class SteamWebApiProbeService
             if (!document.RootElement.TryGetProperty("response", out var payload)
                 || payload.ValueKind != JsonValueKind.Object)
             {
-                return new SteamWebApiProbeResult(false, "Steam 返回了无效的游戏库响应。");
+                return new SteamWebApiProbeResult(false, UiText.Get("SteamLibraryResponseInvalid"));
             }
 
             var count = payload.TryGetProperty("game_count", out var gameCount)
@@ -73,7 +74,7 @@ public sealed class SteamWebApiProbeService
                             : 0;
             return new SteamWebApiProbeResult(
                 true,
-                $"连接成功：Steam 返回 {count} 个游戏。若数量偏少，请检查游戏详情隐私设置。",
+                UiText.Format("SteamLibraryProbeSucceeded", count),
                 count);
         }
         catch (Exception exception) when (
@@ -82,8 +83,8 @@ public sealed class SteamWebApiProbeService
             or JsonException)
         {
             var message = exception is JsonException
-                ? "Steam 返回了无法解析的游戏库数据。"
-                : NetworkErrorMessage.Describe(exception, "测试 Steam 游戏库连接");
+                ? UiText.Get("SteamLibraryUnparseable")
+                : NetworkErrorMessage.Describe(exception, UiText.Get("TestSteamLibraryConnectionOperation"));
             return new SteamWebApiProbeResult(false, message);
         }
     }

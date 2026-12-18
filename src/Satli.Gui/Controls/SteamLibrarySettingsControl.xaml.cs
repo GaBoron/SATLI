@@ -2,6 +2,7 @@ using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Dispatching;
 using Satli_Gui.Models;
+using Satli_Gui.Localization;
 
 namespace Satli_Gui.Controls;
 
@@ -68,7 +69,7 @@ public sealed partial class SteamLibrarySettingsControl : UserControl
         TestConnectionButton.IsEnabled = !isRunning
             && !_isOffline
             && EnabledSwitch.IsOn;
-        TestConnectionButton.Content = isRunning ? "正在测试…" : "测试 Steam 连接";
+        TestConnectionButton.Content = isRunning ? UiText.Get("TestingConnection") : UiText.Get("TestSteamConnection");
         TestStatusText.Text = message;
     }
 
@@ -116,21 +117,20 @@ public sealed partial class SteamLibrarySettingsControl : UserControl
     {
         var enabled = EnabledSwitch.IsOn;
         CredentialsPanel.Visibility = enabled ? Visibility.Visible : Visibility.Collapsed;
-        EnabledStateText.Text = enabled ? "开" : "关";
+        EnabledStateText.Text = enabled ? UiText.Get("ToggleOn") : UiText.Get("ToggleOff");
         TestConnectionButton.IsEnabled = enabled && !_isOffline;
         if (_isOffline)
         {
-            TestStatusText.Text = "离线模式下不会访问 Steam Web API。";
+            TestStatusText.Text = UiText.Get("SteamApiOffline");
         }
         else if (!enabled)
         {
-            TestStatusText.Text = "启用游戏库补全后可测试凭据。";
+            TestStatusText.Text = UiText.Get("SteamLibraryTestRequiresEnabled");
         }
-        else if (TestStatusText.Text is
-                 "离线模式下不会访问 Steam Web API。"
-                 or "启用游戏库补全后可测试凭据。")
+        else if (TestStatusText.Text == UiText.Get("SteamApiOffline")
+                 || TestStatusText.Text == UiText.Get("SteamLibraryTestRequiresEnabled"))
         {
-            TestStatusText.Text = "验证凭据并读取账号拥有的游戏数量。";
+            TestStatusText.Text = UiText.Get("ValidateYourCredentialsAndCountTheGames");
         }
     }
 

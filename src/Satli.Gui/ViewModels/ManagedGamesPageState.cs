@@ -2,6 +2,7 @@ using System.Collections.ObjectModel;
 using CommunityToolkit.Mvvm.ComponentModel;
 using Microsoft.UI.Xaml;
 using Satli_Gui.Models;
+using Satli_Gui.Localization;
 
 namespace Satli_Gui.ViewModels;
 
@@ -17,9 +18,9 @@ public sealed class ManagedGameRow : ObservableObject, IDisposable
         _json = json;
         Game.PropertyChanged += Changed;
     }
-    public string Status => _json ? (Game.LitePending ? "等待处理" : Game.LiteEnabled ? "已启用" : "已停用") : Game.StateText;
-    public string Summary => _json ? $"版本：{Game.LiteVariantId} · 语言：{Game.LiteLanguage}" : Game.ManagedSummaryText;
-    public string Hint => _json ? Game.LiteStateText : Game.IsModified ? "文件与安装时不同，可恢复原文件或改用 JSON 显示。" : "";
+    public string Status => _json ? (Game.LitePending ? UiText.Get("WaitingForProcessing") : Game.LiteEnabled ? UiText.Get("LiteStatusEnabled") : UiText.Get("ManagedDisplayDisabled")) : Game.StateText;
+    public string Summary => _json ? UiText.Format("ManagedLiteVariantAndLanguage", Game.LiteVariantId, Game.LiteLanguage) : Game.ManagedSummaryText;
+    public string Hint => _json ? Game.LiteStateText : Game.IsModified ? UiText.Get("ManagedInstallationFileChanged") : "";
     public Visibility HintVisibility => Hint.Length == 0 ? Visibility.Collapsed : Visibility.Visible;
     public Visibility BinVisibility => _json ? Visibility.Collapsed : Visibility.Visible;
     public Visibility JsonVisibility => _json ? Visibility.Visible : Visibility.Collapsed;
@@ -53,14 +54,14 @@ public sealed class ManagedGamesPageState : ObservableObject
 
     public ManagedGameFilter Filter { get; }
     public ObservableCollection<ManagedGameRow> Items { get; } = [];
-    public string Title => Filter == ManagedGameFilter.Json ? "JSON 译文" : "BIN 译文";
-    public string Description => Filter == ManagedGameFilter.Json ? "读取 SATLI-lite 已保存的译文，打开即可校对和修改。" : "管理本机 BIN 译文、备份和恢复。";
-    public string EmptyTitle => Filter == ManagedGameFilter.Json ? "暂无已读取的 JSON 译文" : "暂无 BIN 管理记录";
-    public string EmptyDescription => Filter == ManagedGameFilter.Json ? "刷新以读取 lite 清单；旧版插件需要更新后才能提供公开快照。" : "安装或导入 BIN 后会显示在这里。";
+    public string Title => Filter == ManagedGameFilter.Json ? UiText.Get("ManagedJsonTranslations") : UiText.Get("ManagedBinTranslations");
+    public string Description => Filter == ManagedGameFilter.Json ? UiText.Get("ReadLiteTranslationsPrompt") : UiText.Get("ManageBinTranslationsPrompt");
+    public string EmptyTitle => Filter == ManagedGameFilter.Json ? UiText.Get("NoLiteTranslationsRead") : UiText.Get("NoManagedBinTranslations");
+    public string EmptyDescription => Filter == ManagedGameFilter.Json ? UiText.Get("RefreshLiteInventoryHelp") : UiText.Get("ManagedBinTranslationsEmptyHelp");
     public int SelectedCount => Items.Count(item => item.IsSelected);
-    public string SelectedCountText => $"已选 {SelectedCount} 项";
+    public string SelectedCountText => UiText.Format("SelectedCount", SelectedCount);
     public string SelectionActionText =>
-        Items.Count > 0 && Items.All(item => item.IsSelected) ? "取消全选" : "全选";
+        Items.Count > 0 && Items.All(item => item.IsSelected) ? UiText.Get("DeselectAll") : UiText.Get("SelectAll");
     public Visibility LockActionVisibility => Filter == ManagedGameFilter.Bin
         ? Visibility.Visible
         : Visibility.Collapsed;
