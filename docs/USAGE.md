@@ -51,11 +51,26 @@ Steam 可能在更新后重建 BIN 缓存，因此更推荐使用 lite 显示译
 
 JSON 工程支持翻译与校对，完成后可导出独立 JSON 或发送给 lite，不要求安装游戏或写入 Steam BIN。JSON 工程不支持直接写回 BIN。
 
+要移除一份草稿，在该行选择“更多 → 删除翻译和记录”。对于“待补充来源”的草稿，选择“删除记录”。核对游戏、版本、语言和保存时间后，点击“移入回收站”。其他草稿、AI 待审结果、导入和导出的文件以及已安装的译文都会保留。
+
+如果误删，可在 Windows 回收站中按页面提示的文件名找到并还原草稿，然后重新进入“翻译制作”。
+
 ### AI 参考翻译
 
-在“设置 → AI 翻译”选择 OpenAI Responses、OpenAI Chat Completions 或 Anthropic Messages，填写服务地址、模型和 API Key。可在编辑器中生成待审译文，按字段接受后再人工校对。
+在“设置 → AI 翻译”选择服务商。切换服务时会载入该服务已保存的配置。测试使用界面上当前填写的配置，会实际调用模型。点击“保存 AI 设置”后，编辑器才会使用所选服务。
 
-模型测试及翻译可能产生服务商费用。SATLI 会向选定的服务发送游戏与成就相关文本，不上传完整 BIN 或 Steam 凭据；API Key 仅在本机加密保存。是否支持网页搜索取决于所选接口和模型，AI 输出不会自动安装或投稿。详细数据说明见 [数据与隐私](PRIVACY.md)。
+| 现有账户 | 连接方式 |
+| --- | --- |
+| ChatGPT 订阅 | 点击“Continue with ChatGPT”，在系统浏览器授权使用套餐。返回后从账户可用列表中选择模型。可切换账户、退出或[管理用量](https://chatgpt.com/settings/usage)。 |
+| GitHub Copilot | 安装并登录[独立版 Copilot CLI](https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-command-reference)，将 `copilot.exe` 加入 PATH，重启 SATLI 并核对客户端路径。模型可填 `auto`。 |
+| 提供订阅密钥或额度的服务 | 在 MiMo Token Plan、MiniMax、Poe、OpenCode Go 等预设中选对地区和协议，填写相应密钥，再获取模型列表。套餐可用范围、点数和超额费用由服务商决定。 |
+| 通用 API | 选择 DeepSeek、Gemini、Claude、百炼等预设，填写 API Key。选择支持对话的模型，列表不可用时可直接填模型 ID。自定义接口需要完整 HTTPS 地址，支持 Responses、Chat Completions 和 Messages。 |
+
+普通会员或仅限编程工具的订阅可能不包含第三方 API 权限。请核对服务商的使用范围和计费规则。SATLI 不会在请求失败时自动切换服务或改用其他密钥。
+
+在编辑器中点击“AI 翻译”。如果只想使用聊天应用的会员，可选“手动复制到聊天应用，再粘贴回复”，无需在 SATLI 登录或填写密钥。按批复制提示词，将完整 JSON 回复粘贴回编辑器。两种方式都会校验目标语言、成就 ID、空值和占位符。停止后可继续处理尚无有效待审结果的成就。
+
+译文需要人工校对，不会自动安装或投稿。模型测试、翻译和搜索可能消耗订阅额度或产生费用。详见[数据与隐私](PRIVACY.md)。
 
 ### 导入与导出
 

@@ -66,6 +66,9 @@ public sealed partial class TranslationProjectsPage : Page
         var items = _projects.Where(item => item.Name.Contains(query, StringComparison.CurrentCultureIgnoreCase)
             || item.Project.AppId.Contains(query, StringComparison.Ordinal)).ToArray();
         ProjectsList.ItemsSource = items;
+        EmptyText.Text = _projects.Count == 0
+            ? UiText.Get("NoTranslationDraftsYetImportJSONOr")
+            : UiText.Get("ProjectNoMatches");
         EmptyText.Visibility = items.Length == 0 ? Visibility.Visible : Visibility.Collapsed;
     }
 
@@ -224,6 +227,79 @@ public sealed partial class TranslationProjectsPage : Page
         });
     }
 
+    private async Task<bool> ConfirmDeleteAsync(TranslationProjectItem item)
+    {
+        var ready = item.Project.IsReady;
+        var dialog = new ContentDialog
+        {
+            XamlRoot = XamlRoot,
+            Title = UiText.Get(ready ? "ProjectConfirmDeleteDraft" : "ProjectConfirmDeleteRecord"),
+            Content = new TextBlock
+            {
+                Text = $"{item.Name}\n{item.Identity}\n{item.Saved}\n\n"
+                    + UiText.Get(ready ? "ProjectRecycleDraft" : "ProjectRecyclePending")
+                    + "\n" + UiText.Get("ProjectRecycleExclusions"),
+                TextWrapping = TextWrapping.Wrap,
+            },
+            PrimaryButtonText = UiText.Get("ProjectRecycleAction"),
+            CloseButtonText = UiText.Get("Cancel"),
+            DefaultButton = ContentDialogButton.Close,
+        };
+        return await dialog.ShowAsync() == ContentDialogResult.Primary;
+    }
+
+    private async void Delete_Click(object sender, RoutedEventArgs e)
+    {
+        if (_operation is not null || sender is not FrameworkElement { Tag: TranslationProjectItem item }) return;
+        using var cancellation = new CancellationTokenSource();
+        _operation = cancellation;
+        try
+        {
+            await App.Logs.WriteAsync("信息", "翻译制作", "请求删除草稿记录。");
+            cancellation.Token.ThrowIfCancellationRequested();
+            if (!await ConfirmDeleteAsync(item))
+            {
+                await App.Logs.WriteAsync("信息", "翻译制作", "已取消删除草稿记录。");
+                return;
+            }
+
+            Busy.Visibility = Visibility.Visible;
+            StatusText.Text = UiText.Get("ProjectRecycling");
+            var fileName = $"{item.Project.Id:N}.json";
+            await App.Logs.WriteAsync("详细", "翻译制作",
+                $"删除草稿。App ID={item.Project.AppId}；文件={fileName}。", detailed: true);
+            await TranslationProjectService.Store().DeleteAsync(item.Project, cancellation.Token);
+            _projects = _projects.Where(other => other.Project.Id != item.Project.Id).ToArray();
+            ApplySearch();
+            StatusText.Text = UiText.Format("ProjectRecycled", item.Name, fileName);
+            await App.Logs.WriteAsync("信息", "翻译制作", "草稿记录已移入回收站。");
+        }
+        catch (OperationCanceledException)
+        {
+            StatusText.Text = UiText.Get("ProjectDeleteCancelled");
+            await App.Logs.WriteAsync("信息", "翻译制作", "已取消删除草稿记录。");
+        }
+        catch (Exception exception)
+        {
+            await App.Logs.WriteAsync("警告", "翻译制作", $"删除草稿记录失败，异常类型={exception.GetType().Name}。");
+            await App.Logs.WriteAsync("调试", "翻译制作", exception.StackTrace ?? "", debug: true);
+            if (exception is FileNotFoundException or DirectoryNotFoundException or InvalidDataException)
+                await RefreshAsync();
+            StatusText.Text = exception switch
+            {
+                FileNotFoundException or DirectoryNotFoundException => UiText.Get("ProjectDraftNotFound"),
+                InvalidDataException => UiText.Get("ProjectDraftChanged"),
+                Satli.Core.PreflightException => UiText.Get("ProjectDraftLink"),
+                _ => UiText.Get("ProjectRecycleFailed"),
+            };
+        }
+        finally
+        {
+            Busy.Visibility = Visibility.Collapsed;
+            _operation = null;
+        }
+    }
+
     private static string? PickJson() => NativeFilePickerService.PickOpenFile(App.WindowHandle,
         UiText.Get("ImportTranslationJson"), (UiText.Get("TranslationJson"), "*.json"));
 
@@ -251,10 +327,10 @@ public sealed partial class TranslationProjectsPage : Page
         }
         finally
         {
-            _operation = null;
             foreach (var control in CreationForm.Children.OfType<Control>()) control.IsEnabled = true;
             Busy.Visibility = CancelButton.Visibility = Visibility.Collapsed;
             await RefreshAsync();
+            _operation = null;
         }
     }
 }

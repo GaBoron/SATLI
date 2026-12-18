@@ -81,7 +81,7 @@ public sealed partial class SettingsPage : Page
         _ = RefreshLiteDescriptionAsync();
     }
 
-    private async Task ApplySettingsAsync()
+    private async Task ApplySettingsAsync(bool savingAi = false)
     {
         await _settingsGate.WaitAsync();
         try
@@ -109,16 +109,16 @@ public sealed partial class SettingsPage : Page
                 Network = NetworkSettingsEditor.ReadSettings(),
                 DownloadSources = DownloadSourceSettingsEditor.ReadSettings(),
                 SteamLibrary = SteamLibrarySettingsEditor.ReadSettings(),
-                Ai = AiSettingsEditor.ReadSettings(),
+                Ai = savingAi ? AiSettingsEditor.ReadSettings() : ViewModel.Settings.Ai,
             });
             SteamLibrarySettingsEditor.MarkSaved(ViewModel.Settings.SteamLibrary);
-            AiSettingsEditor.ReportSaved(true);
+            if (savingAi) AiSettingsEditor.ReportSaved(true);
             RefreshDirectoryLabels();
             _ = RefreshLiteDescriptionAsync();
         }
         catch (Exception exception)
         {
-            AiSettingsEditor.ReportSaved(false);
+            if (savingAi) AiSettingsEditor.ReportSaved(false);
             _ = App.Logs.WriteExceptionDetailsAsync("设置", exception);
             ViewModel.ShowInfo(UiText.Format("SettingsApplyFailed", exception.Message), InfoBarSeverity.Error);
         }
@@ -130,7 +130,7 @@ public sealed partial class SettingsPage : Page
 
     private async void AiSettingsEditor_SettingsChanged(object? sender, EventArgs e)
     {
-        if (!_isInitializing) await ApplySettingsAsync();
+        if (!_isInitializing) await ApplySettingsAsync(savingAi: true);
     }
 
     private async void CheckForUpdates_Click(object sender, RoutedEventArgs e)

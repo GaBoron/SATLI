@@ -111,7 +111,7 @@ internal sealed class StoreUpdateService
             && releaseVersion == latestVersion
             && !string.IsNullOrWhiteSpace(release.ReleaseNotes)
                 ? release.ReleaseNotes
-                : MissingReleaseNotesMessage;
+                : UiText.Get("StoreUpdateWithoutNotes");
         return new UpdateCheckResult(
             true,
             currentText,
@@ -124,8 +124,6 @@ internal sealed class StoreUpdateService
                 : UiText.Format("StoreNewVersionAvailableSentence", latestText),
             IsMicrosoftStoreUpdate: true);
     }
-
-    private var MissingReleaseNotesMessage = UiText.Get("StoreUpdateWithoutNotes");
 
     private async Task<UpdateCheckResult?> TryGetReleaseMetadataAsync(
         CancellationToken cancellationToken)

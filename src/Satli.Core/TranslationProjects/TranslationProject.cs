@@ -21,6 +21,9 @@ public sealed class TranslationProject
     public Dictionary<string, AchievementTranslation> Edits { get; set; } = new(StringComparer.Ordinal);
     public string PreparationError { get; set; } = "";
 
+    // Identifies the exact saved file, including edits. Never read this value from the project JSON.
+    internal string? StoredFingerprint { get; set; }
+
     public bool IsReady => Original is not null;
 
     public static TranslationProject Create(JsonObject original, string gameName, string target, string source)

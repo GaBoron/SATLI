@@ -30,6 +30,7 @@ internal sealed class AiGenerationProgress : StackPanel, IDisposable
     };
     private readonly CheckBox _followLatest = new() { Content = UiText.Get("AiFollowLatest"), IsChecked = true, MinWidth = 0 };
     private readonly StringBuilder _summary = new();
+    private AiStreamStage? _streamStage;
     private string _stage = UiText.Get("AiConnecting");
     private string _counts;
     private long _lastEvent;
@@ -77,7 +78,12 @@ internal sealed class AiGenerationProgress : StackPanel, IDisposable
     {
         lock (_gate)
         {
-            _stage = activity.Stage;
+            // Text deltas often repeat the same stage many times per second.
+            if (activity.Stage == AiStreamStage.Submitting)
+                _stage = UiText.Format("AiStageSubmitting", activity.Processed, activity.Total);
+            else if (_streamStage != activity.Stage)
+                _stage = UiText.Get($"AiStage{activity.Stage}");
+            _streamStage = activity.Stage;
             _lastEvent = _elapsed.ElapsedMilliseconds;
             _characters = activity.ReceivedCharacters;
             if (activity.SummaryDelta.Length == 0) return;
@@ -92,6 +98,7 @@ internal sealed class AiGenerationProgress : StackPanel, IDisposable
         lock (_gate)
         {
             _counts = UiText.Format("AiProgressValidated", progress.Completed, progress.Total, progress.Failed);
+            _streamStage = null;
             _stage = UiText.Get("AiBatchSaved");
             _lastEvent = _elapsed.ElapsedMilliseconds;
             if (_summary.Length > 0) { _summary.AppendLine().AppendLine(); _summaryChanged = true; }

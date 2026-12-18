@@ -12,14 +12,8 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms</value>
   </resheader>
-  <data name="AIAPIKey" xml:space="preserve">
-    <value>AI API 키</value>
-  </data>
   <data name="AIAPIType" xml:space="preserve">
     <value>AI API 유형</value>
-  </data>
-  <data name="AIService" xml:space="preserve">
-    <value>AI 서비스</value>
   </data>
   <data name="AITranslation" xml:space="preserve">
     <value>AI 번역</value>
@@ -78,8 +72,20 @@
   <data name="AchievementName" xml:space="preserve">
     <value>이름</value>
   </data>
+  <data name="AiAddAccount" xml:space="preserve">
+    <value>다른 계정 추가</value>
+  </data>
   <data name="AiApplySuggestionsHelp" xml:space="preserve">
     <value>‘빈 항목 채우기’는 기존 텍스트를 유지합니다. ‘선택 항목 덮어쓰기’는 아래에서 선택한 도전 과제만 변경합니다. 취소해도 제안은 나중에 검토할 수 있도록 보관됩니다.</value>
+  </data>
+  <data name="AiAuthorized" xml:space="preserve">
+    <value>인증되었습니다. 모델 목록을 가져오세요.</value>
+  </data>
+  <data name="AiAuthorizing" xml:space="preserve">
+    <value>구독 권한 요청 중…</value>
+  </data>
+  <data name="AiAvailableModels" xml:space="preserve">
+    <value>사용 가능한 모델</value>
   </data>
   <data name="AiBatchSaved" xml:space="preserve">
     <value>일괄 작업을 완료하고 저장했습니다.</value>
@@ -87,24 +93,72 @@
   <data name="AiBinControlCharacters" xml:space="preserve">
     <value>BIN 텍스트에는 줄바꿈이나 제어 문자를 넣을 수 없습니다. 이 항목을 다시 시도하세요.</value>
   </data>
+  <data name="AiBrowserConsent" xml:space="preserve">
+    <value>브라우저에서 인증을 완료한 후 여기로 돌아오세요.</value>
+  </data>
+  <data name="AiBrowserFailed" xml:space="preserve">
+    <value>기본 브라우저를 열 수 없습니다.</value>
+  </data>
   <data name="AiCancelKeepCompleted" xml:space="preserve">
     <value>취소하고 완료된 항목 유지</value>
   </data>
   <data name="AiCharactersReceived" xml:space="preserve">
     <value> · 이번 작업에서 {0}자 수신</value>
   </data>
+  <data name="AiCheckContinue" xml:space="preserve">
+    <value>검증 후 계속</value>
+  </data>
+  <data name="AiCheckPreview" xml:space="preserve">
+    <value>검증 후 미리 보기</value>
+  </data>
+  <data name="AiCheckReply" xml:space="preserve">
+    <value>유효한 번역이 없습니다. JSON, 대상 언어, 도전 과제 ID 및 자리 표시자를 확인한 후 전체 답변을 붙여넣으세요.</value>
+  </data>
+  <data name="AiChooseModel" xml:space="preserve">
+    <value>모델 ID를 입력하거나 목록에서 선택</value>
+  </data>
+  <data name="AiClearProviderKey" xml:space="preserve">
+    <value>이 서비스의 키 삭제</value>
+  </data>
+  <data name="AiClientMissing" xml:space="preserve">
+    <value>독립 실행형 copilot.exe를 찾을 수 없음</value>
+  </data>
+  <data name="AiClientSetup" xml:space="preserve">
+    <value>독립 실행형 copilot.exe를 PATH에 추가하고 로그인한 후 SATLI를 다시 시작하세요.</value>
+  </data>
   <data name="AiConnecting" xml:space="preserve">
     <value>서비스에 연결하는 중</value>
   </data>
   <data name="AiConsentText" xml:space="preserve">
-    <value>선택한 서비스에 게임 이름, App ID, API ID 및 모든 언어의 사용 가능한 텍스트를 보냅니다. 요금이 부과될 수 있습니다. 생성한 번역은 사용하기 전에 검토하세요.</value>
+    <value>게임 이름, App ID, API ID 및 사용 가능한 모든 언어의 텍스트가 포함됩니다. 모델 사용 시 구독 한도가 차감되거나 요금이 발생할 수 있습니다. 번역을 직접 검토하세요.</value>
   </data>
   <data name="AiContextSummary" xml:space="preserve">
     <value>대상 언어: {0}; 도전 과제: {1}; 기존 제안: {2}.
 </value>
   </data>
+  <data name="AiContinueWithPlan" xml:space="preserve">
+    <value>ChatGPT로 계속</value>
+  </data>
+  <data name="AiCopyManually" xml:space="preserve">
+    <value>Ctrl+C로 복사</value>
+  </data>
+  <data name="AiCopyPrompt" xml:space="preserve">
+    <value>프롬프트 복사</value>
+  </data>
+  <data name="AiCustomHint" xml:space="preserve">
+    <value>신뢰하는 HTTPS 엔드포인트의 전체 URL을 입력하세요. 인증 정보, 쿼리 매개 변수 및 조각은 제외하세요.</value>
+  </data>
   <data name="AiElapsed" xml:space="preserve">
     <value>경과 시간: {0}</value>
+  </data>
+  <data name="AiEnterModel" xml:space="preserve">
+    <value>모델 ID 입력</value>
+  </data>
+  <data name="AiFetchModels" xml:space="preserve">
+    <value>모델 목록 가져오기</value>
+  </data>
+  <data name="AiFetchingModels" xml:space="preserve">
+    <value>모델 목록 가져오는 중…</value>
   </data>
   <data name="AiFillBlanks" xml:space="preserve">
     <value>빈 항목 채우기</value>
@@ -121,6 +175,48 @@
   <data name="AiGenerationIncomplete" xml:space="preserve">
     <value>AI 번역을 완료하지 못했습니다. AI 설정, 모델 권한 및 네트워크 연결을 확인하세요. 저장한 초안과 제안은 유지됩니다.</value>
   </data>
+  <data name="AiHintArk" xml:space="preserve">
+    <value>활성화된 모델 ID 또는 추론 엔드포인트 ID를 입력하세요.</value>
+  </data>
+  <data name="AiHintChutes" xml:space="preserve">
+    <value>구독은 개인 상호 작용과 저빈도 API 사용에 한정됩니다. 요금제 제한을 확인하세요.</value>
+  </data>
+  <data name="AiHintCopilot" xml:space="preserve">
+    <value>독립 실행형 GitHub Copilot CLI를 설치하고 로그인하세요. 아래 경로를 확인하고 신뢰하는 클라이언트만 사용하세요. CLI 자체 계정과 네트워크 설정을 사용하며 로컬 세션이 남을 수 있습니다. 모델에 auto를 입력할 수 있습니다.</value>
+  </data>
+  <data name="AiHintGo" xml:space="preserve">
+    <value>Go 요금제 키를 사용하세요. {0} 모델만 지원합니다.</value>
+  </data>
+  <data name="AiHintInference" xml:space="preserve">
+    <value>계정의 추론 한도를 사용합니다. 초과 시 요금이 부과될 수 있습니다.</value>
+  </data>
+  <data name="AiHintMiMo" xml:space="preserve">
+    <value>해당 지역의 MiMo Token Plan 키를 사용하세요. 현재 용도가 허용되는지 확인하세요.</value>
+  </data>
+  <data name="AiHintMiniMax" xml:space="preserve">
+    <value>구독 키는 요금제 한도를 사용하고 일반 API 키는 사용량에 따라 청구됩니다. 키 종류와 모델을 확인하세요.</value>
+  </data>
+  <data name="AiHintOllama" xml:space="preserve">
+    <value>Ollama Cloud 계정의 모델 한도를 사용합니다.</value>
+  </data>
+  <data name="AiHintPersonal" xml:space="preserve">
+    <value>구독 범위 내의 개인 비상업적 용도로만 사용할 수 있습니다.</value>
+  </data>
+  <data name="AiHintPlan" xml:space="preserve">
+    <value>ChatGPT 요금제 또는 크레딧을 사용합니다. 로그인 후 이 계정에서 이용할 수 있는 모델을 선택하세요.</value>
+  </data>
+  <data name="AiHintPoe" xml:space="preserve">
+    <value>Poe 구독 포인트를 사용할 수 있습니다. 텍스트 채팅을 지원하는 봇을 선택하세요.</value>
+  </data>
+  <data name="AiHintSonar" xml:space="preserve">
+    <value>Sonar 모델 ID를 입력하세요. 이 서비스는 아래 설정과 관계없이 웹 검색을 실행할 수 있습니다.</value>
+  </data>
+  <data name="AiHintSpark" xml:space="preserve">
+    <value>서비스 콘솔의 API Password와 모델 ID를 입력하세요.</value>
+  </data>
+  <data name="AiHintSynthetic" xml:space="preserve">
+    <value>선택한 모델이 구독에 포함되는지 확인하세요.</value>
+  </data>
   <data name="AiItemsToGenerate" xml:space="preserve">
     <value>생성할 항목: {0}개.</value>
   </data>
@@ -130,17 +226,125 @@
   <data name="AiKeyEncryptionFailed" xml:space="preserve">
     <value>키를 암호화하지 못해 설정을 저장하지 않았습니다. Windows 계정을 확인하세요.</value>
   </data>
+  <data name="AiKeyHint" xml:space="preserve">
+    <value>타사 앱에 허용된 API 키를 사용하세요. 일반 및 코딩 요금제에는 API 한도가 포함되지 않을 수 있습니다.</value>
+  </data>
+  <data name="AiKeyPlaceholder" xml:space="preserve">
+    <value>비워 두면 이 엔드포인트의 키 유지</value>
+  </data>
+  <data name="AiLocalClient" xml:space="preserve">
+    <value>로컬 클라이언트</value>
+  </data>
+  <data name="AiLocalSignOutOnly" xml:space="preserve">
+    <value>로컬 토큰은 지웠지만 원격 해제를 확인하지 못했습니다. 서비스 계정 설정에서 연결을 해제하세요.</value>
+  </data>
+  <data name="AiLocatingClient" xml:space="preserve">
+    <value>로컬 클라이언트 찾는 중…</value>
+  </data>
+  <data name="AiManageUsage" xml:space="preserve">
+    <value>사용량 관리</value>
+  </data>
+  <data name="AiManualBatch" xml:space="preserve">
+    <value>수동 번역 · {0}–{1} / {2}</value>
+  </data>
+  <data name="AiManualHelp" xml:space="preserve">
+    <value>원하는 채팅 앱에 프롬프트를 보내고 전체 JSON 답변을 아래에 붙여넣으세요. SATLI는 자동으로 인터넷에 연결하거나 클립보드를 읽지 않습니다.</value>
+  </data>
+  <data name="AiManualMethod" xml:space="preserve">
+    <value>채팅 앱에 복사한 후 답변 붙여넣기</value>
+  </data>
+  <data name="AiMethod" xml:space="preserve">
+    <value>번역 방법</value>
+  </data>
+  <data name="AiModelCount" xml:space="preserve">
+    <value>모델 {0}개를 가져왔습니다. 채팅을 지원하는 모델을 선택하세요.</value>
+  </data>
+  <data name="AiModelId" xml:space="preserve">
+    <value>모델 ID</value>
+  </data>
   <data name="AiModelNoValidResult" xml:space="preserve">
     <value>서비스에서 유효한 번역을 반환하지 않았습니다. 모델, API, 권한 및 사용 한도를 확인하세요.</value>
   </data>
-  <data name="AiModelTestFailed" xml:space="preserve">
-    <value>테스트에 실패했습니다. 저장된 엔드포인트, 모델, API 키 및 네트워크 설정을 확인하세요.</value>
+  <data name="AiModelReply" xml:space="preserve">
+    <value>모델 답변</value>
   </data>
   <data name="AiModelTestPassed" xml:space="preserve">
-    <value>모델 연결과 구조화된 출력이 검증을 통과했습니다.</value>
+    <value>연결 및 번역 검증을 통과했습니다. 변경 사항을 저장하세요.</value>
+  </data>
+  <data name="AiNameArkBeijing" xml:space="preserve">
+    <value>Volcengine Ark · 베이징</value>
+  </data>
+  <data name="AiNameBailianBeijing" xml:space="preserve">
+    <value>Alibaba Cloud Model Studio · 베이징</value>
+  </data>
+  <data name="AiNameBailianSingapore" xml:space="preserve">
+    <value>Alibaba Cloud Model Studio · 싱가포르</value>
+  </data>
+  <data name="AiNameCustom" xml:space="preserve">
+    <value>사용자 지정 호환 API</value>
+  </data>
+  <data name="AiNameGlm" xml:space="preserve">
+    <value>Zhipu GLM</value>
+  </data>
+  <data name="AiNameHunyuan" xml:space="preserve">
+    <value>Tencent Hunyuan</value>
+  </data>
+  <data name="AiNameKimiChina" xml:space="preserve">
+    <value>Kimi · 중국</value>
+  </data>
+  <data name="AiNameKimiGlobal" xml:space="preserve">
+    <value>Kimi · 글로벌</value>
+  </data>
+  <data name="AiNameMiMo" xml:space="preserve">
+    <value>Xiaomi MiMo</value>
+  </data>
+  <data name="AiNameMiMoAmsterdam" xml:space="preserve">
+    <value>Xiaomi MiMo Token Plan · 암스테르담</value>
+  </data>
+  <data name="AiNameMiMoChina" xml:space="preserve">
+    <value>Xiaomi MiMo Token Plan · 중국</value>
+  </data>
+  <data name="AiNameMiMoSingapore" xml:space="preserve">
+    <value>Xiaomi MiMo Token Plan · 싱가포르</value>
+  </data>
+  <data name="AiNameMiniMaxChina" xml:space="preserve">
+    <value>MiniMax · 중국</value>
+  </data>
+  <data name="AiNameMiniMaxGlobal" xml:space="preserve">
+    <value>MiniMax · 글로벌</value>
+  </data>
+  <data name="AiNameModelScope" xml:space="preserve">
+    <value>ModelScope</value>
+  </data>
+  <data name="AiNameNanoApi" xml:space="preserve">
+    <value>NanoGPT · 일반 API</value>
+  </data>
+  <data name="AiNameNanoSubscription" xml:space="preserve">
+    <value>NanoGPT · 구독 전용</value>
+  </data>
+  <data name="AiNamePlan" xml:space="preserve">
+    <value>ChatGPT 구독</value>
+  </data>
+  <data name="AiNameQianfan" xml:space="preserve">
+    <value>Baidu Qianfan</value>
+  </data>
+  <data name="AiNameSiliconFlowChina" xml:space="preserve">
+    <value>SiliconFlow · 중국</value>
+  </data>
+  <data name="AiNameSiliconFlowGlobal" xml:space="preserve">
+    <value>SiliconFlow · 글로벌</value>
+  </data>
+  <data name="AiNameSpark" xml:space="preserve">
+    <value>iFlytek Spark · v1</value>
+  </data>
+  <data name="AiNameStepFun" xml:space="preserve">
+    <value>StepFun</value>
+  </data>
+  <data name="AiNoModels" xml:space="preserve">
+    <value>사용 가능한 모델이 없습니다. 계정 권한을 확인하세요.</value>
   </data>
   <data name="AiNoSavedKey" xml:space="preserve">
-    <value>저장된 키가 없습니다.</value>
+    <value>저장된 키가 없습니다. 서비스별로 키를 암호화합니다. 주소나 프로토콜을 변경하면 다시 입력하세요.</value>
   </data>
   <data name="AiNoVerifiedSources" xml:space="preserve">
     <value>서비스에서 확인할 수 있는 출처를 반환하지 않았습니다.</value>
@@ -148,11 +352,47 @@
   <data name="AiOnlyMissingProposals" xml:space="preserve">
     <value>유효한 제안이 없는 항목만 생성</value>
   </data>
+  <data name="AiOperationCancelled" xml:space="preserve">
+    <value>작업이 취소되었거나 시간이 초과되었습니다.</value>
+  </data>
+  <data name="AiPasteReply" xml:space="preserve">
+    <value>이 배치의 전체 답변을 붙여넣으세요</value>
+  </data>
+  <data name="AiPlanAccount" xml:space="preserve">
+    <value>구독 계정</value>
+  </data>
+  <data name="AiPlanConnected" xml:space="preserve">
+    <value>구독 계정 연결됨</value>
+  </data>
+  <data name="AiPlanFailed" xml:space="preserve">
+    <value>네트워크와 구독 권한을 확인하거나 다시 로그인하세요.</value>
+  </data>
+  <data name="AiPlanNotice" xml:space="preserve">
+    <value>저장 후 이 계정의 구독 한도 또는 크레딧으로 번역을 생성합니다. 서비스 계정 설정에서 사용량을 관리하세요.</value>
+  </data>
+  <data name="AiPreparePrompt" xml:space="preserve">
+    <value>프롬프트 준비</value>
+  </data>
   <data name="AiProgressValidated" xml:space="preserve">
     <value>{0}/{1}개 검증 완료, 실패: {2}개.</value>
   </data>
+  <data name="AiPromptAndSource" xml:space="preserve">
+    <value>프롬프트 및 도전 과제 원문</value>
+  </data>
+  <data name="AiPromptCopied" xml:space="preserve">
+    <value>복사됨</value>
+  </data>
   <data name="AiProposalTooLarge" xml:space="preserve">
     <value>저장된 제안의 크기가 너무 큽니다.</value>
+  </data>
+  <data name="AiProvider" xml:space="preserve">
+    <value>서비스 제공업체</value>
+  </data>
+  <data name="AiProviderFailed" xml:space="preserve">
+    <value>키와 권한을 확인하세요. 서비스에서 모델 목록을 제공하지 않으면 모델 ID를 직접 입력하세요.</value>
+  </data>
+  <data name="AiReadingAccounts" xml:space="preserve">
+    <value>계정 불러오는 중…</value>
   </data>
   <data name="AiReasoningSummary" xml:space="preserve">
     <value>서비스에서 제공한 추론 과정 또는 요약</value>
@@ -170,17 +410,98 @@
   <data name="AiReviewTitle" xml:space="preserve">
     <value>AI 번역 제안 검토</value>
   </data>
+  <data name="AiSelectChatModel" xml:space="preserve">
+    <value>채팅 모델 선택</value>
+  </data>
+  <data name="AiSendDirect" xml:space="preserve">
+    <value>{0} · {1}에 직접 전송</value>
+  </data>
+  <data name="AiSettingsNotice" xml:space="preserve">
+    <value>테스트에는 현재 입력한 설정을 사용합니다. 저장해야 편집기에 적용됩니다. 테스트, 번역 및 검색 시 구독 한도가 차감되거나 요금이 발생할 수 있습니다. 번역 시 게임 정보와 여러 언어의 도전 과제 텍스트를 보냅니다. 결과를 검토하세요.</value>
+  </data>
   <data name="AiSettingsSaveFailed" xml:space="preserve">
     <value>AI 설정을 저장하지 못했습니다. 다시 시도하세요.</value>
   </data>
   <data name="AiSettingsSaved" xml:space="preserve">
     <value>AI 설정을 저장했습니다.</value>
   </data>
+  <data name="AiSignInAgain" xml:space="preserve">
+    <value>다시 로그인하여 구독 계정 사용을 허용하세요.</value>
+  </data>
+  <data name="AiSignInRequired" xml:space="preserve">
+    <value>먼저 구독 계정에 로그인하세요.</value>
+  </data>
+  <data name="AiSignInSelect" xml:space="preserve">
+    <value>로그인 후 모델 목록에서 선택</value>
+  </data>
+  <data name="AiSignOut" xml:space="preserve">
+    <value>로그아웃</value>
+  </data>
+  <data name="AiSignedOut" xml:space="preserve">
+    <value>로그아웃했습니다.</value>
+  </data>
+  <data name="AiSignedOutSuffix" xml:space="preserve">
+    <value> (로그아웃됨)</value>
+  </data>
+  <data name="AiSigningOut" xml:space="preserve">
+    <value>로그아웃 중…</value>
+  </data>
   <data name="AiSourceWebsites" xml:space="preserve">
     <value>참고 웹사이트</value>
   </data>
+  <data name="AiStageConnected" xml:space="preserve">
+    <value>연결됨. 결과 대기 중</value>
+  </data>
+  <data name="AiStageProcessing" xml:space="preserve">
+    <value>요청 접수 후 처리 중</value>
+  </data>
+  <data name="AiStageReasoning" xml:space="preserve">
+    <value>추론 중(서비스 제공 텍스트)</value>
+  </data>
+  <data name="AiStageReasoningReceived" xml:space="preserve">
+    <value>서비스에서 추론 텍스트 또는 요약 수신됨</value>
+  </data>
+  <data name="AiStageRetryBasic" xml:space="preserve">
+    <value>선택 기능이 지원되지 않아 기본 모드로 다시 시도 중</value>
+  </data>
+  <data name="AiStageRetryJson" xml:space="preserve">
+    <value>JSON 개체 모드 시도 중</value>
+  </data>
+  <data name="AiStageRetryWithoutSummary" xml:space="preserve">
+    <value>선택 매개 변수가 거부되어 요약 없이 다시 시도 중</value>
+  </data>
+  <data name="AiStageSearchComplete" xml:space="preserve">
+    <value>검색 완료</value>
+  </data>
+  <data name="AiStageSearchResults" xml:space="preserve">
+    <value>검색 결과 수신됨</value>
+  </data>
+  <data name="AiStageSearching" xml:space="preserve">
+    <value>자료 검색 중</value>
+  </data>
+  <data name="AiStageSubmitting" xml:space="preserve">
+    <value>배치 제출 중({0}/{1}개 처리됨)</value>
+  </data>
+  <data name="AiStageSummarizing" xml:space="preserve">
+    <value>추론 중(서비스 제공 요약)</value>
+  </data>
+  <data name="AiStageTranslating" xml:space="preserve">
+    <value>번역 생성 중</value>
+  </data>
+  <data name="AiStageValidating" xml:space="preserve">
+    <value>결과 검증 중</value>
+  </data>
+  <data name="AiStageWaitingForClient" xml:space="preserve">
+    <value>GitHub Copilot CLI 번역 대기 중</value>
+  </data>
+  <data name="AiStageWaitingForReply" xml:space="preserve">
+    <value>스트리밍 없이 전체 응답 대기 중</value>
+  </data>
+  <data name="AiStageWaitingToRetry" xml:space="preserve">
+    <value>요청 제한 또는 서비스 중단으로 재시도 대기 중</value>
+  </data>
   <data name="AiStoredEncryptedKey" xml:space="preserve">
-    <value>키는 이 기기에 암호화되어 저장됩니다. 삭제하려면 ‘키 지우기’를 사용하세요.</value>
+    <value>이 엔드포인트의 키는 현재 Windows 사용자만 사용할 수 있도록 암호화되었습니다.</value>
   </data>
   <data name="AiSuggestionEntry" xml:space="preserve">
     <value>{0}
@@ -192,7 +513,13 @@
 </value>
   </data>
   <data name="AiTestOffline" xml:space="preserve">
-    <value>오프라인 모드에서는 AI 서비스를 테스트할 수 없습니다.</value>
+    <value>오프라인에서는 AI 서비스에 연결할 수 없습니다.</value>
+  </data>
+  <data name="AiTestService" xml:space="preserve">
+    <value>모델 테스트(서비스 호출)</value>
+  </data>
+  <data name="AiTestingModel" xml:space="preserve">
+    <value>모델 테스트 중…</value>
   </data>
   <data name="AiViewSuggestions" xml:space="preserve">
     <value>제안 보기</value>
@@ -200,14 +527,11 @@
   <data name="AiWaitingForReasoning" xml:space="preserve">
     <value>추론 과정이나 요약을 기다리는 중입니다. 일부 API 또는 모델에서는 이 정보를 제공하지 않습니다.</value>
   </data>
-  <data name="AllowWebLookupForTerminologyResponsesAnthropic" xml:space="preserve">
-    <value>용어 확인을 위한 웹 검색 허용(Responses / Anthropic)</value>
+  <data name="AiWebSearch" xml:space="preserve">
+    <value>서비스와 모델이 지원하는 경우 용어 웹 검색 허용</value>
   </data>
   <data name="AlreadyUpToDate" xml:space="preserve">
     <value>이미 최신 버전(v{0})을 사용하고 있습니다.</value>
-  </data>
-  <data name="AnthropicMessagesCompatibleAPI" xml:space="preserve">
-    <value>Anthropic Messages / 호환 API</value>
   </data>
   <data name="AppLanguage" xml:space="preserve">
     <value>표시 언어</value>
@@ -413,9 +737,6 @@
   <data name="Clear" xml:space="preserve">
     <value>지우기</value>
   </data>
-  <data name="ClearKey" xml:space="preserve">
-    <value>키 지우기</value>
-  </data>
   <data name="ClearLogs" xml:space="preserve">
     <value>로그 지우기</value>
   </data>
@@ -505,9 +826,6 @@
   </data>
   <data name="ConnectToUpdateService" xml:space="preserve">
     <value>업데이트 서비스 연결</value>
-  </data>
-  <data name="ConnectToYourChosenProviderOrA" xml:space="preserve">
-    <value>선택한 제공업체나 호환 API에 연결합니다.</value>
   </data>
   <data name="Connection" xml:space="preserve">
     <value>연결</value>
@@ -600,7 +918,7 @@
     <value>상세</value>
   </data>
   <data name="DetailedLogsHelp" xml:space="preserve">
-    <value>기본 로그 외에 App ID, 게임 이름, 언어, 개수, 파일 이름, 프로젝트 및 AI 결과 요약, 리소스 로드 이벤트, 항목별 이벤트, 소요 시간 및 예외 유형을 기록합니다. AI 키와 요청 및 응답 본문은 기록하지 않습니다.</value>
+    <value>기본 로그 외에 App ID, 게임 이름, 언어, 개수, 파일 이름, 프로젝트 및 AI 결과 요약, 리소스 로드 이벤트, 항목별 이벤트, 소요 시간 및 예외 유형을 기록합니다. AI 키, 인증 정보, 요청 및 응답 본문은 기록하지 않습니다.</value>
   </data>
   <data name="DetectAutomatically" xml:space="preserve">
     <value>자동 감지</value>
@@ -1113,9 +1431,6 @@ API ID가 정확히 일치하는 항목에만 수동 번역을 유지합니다. 
   <data name="Later" xml:space="preserve">
     <value>나중에</value>
   </data>
-  <data name="LeaveBlankToKeepTheSavedKey" xml:space="preserve">
-    <value>저장된 키를 유지하려면 비워 두세요.</value>
-  </data>
   <data name="LegacyBinLocked" xml:space="preserve">
     <value>BIN 설치가 잠겨 있습니다. 사용하려면 ‘설정 → Steam에 번역 표시’에서 ‘이전 방식으로 설치’를 켜세요.</value>
   </data>
@@ -1600,7 +1915,7 @@ API ID가 정확히 일치하는 항목에만 수동 번역을 유지합니다. 
     <value>로그를 읽을 수 없습니다: {0}</value>
   </data>
   <data name="LogsStartupSettingsScansCacheInstallsRestores" xml:space="preserve">
-    <value>시작, 설정, 검색, 캐시, 설치, 복원, 로컬 편집, 초안, 리비전, 내보내기, Steam 및 Millennium 상태, 네트워크, 업데이트, GitHub 양식 및 오류를 기록합니다. 인증 정보와 도전 과제 파일 내용은 기록하지 않습니다.</value>
+    <value>시작, 설정, 검색, 캐시, 설치, 복원, 로컬 편집, 초안 저장 및 삭제, 리비전, 내보내기, Steam 및 Millennium 상태, 네트워크, 업데이트, GitHub 양식 및 오류를 기록합니다. 인증 정보와 도전 과제 파일 내용은 기록하지 않습니다.</value>
   </data>
   <data name="MITLicense" xml:space="preserve">
     <value>MIT 라이선스</value>
@@ -1711,12 +2026,6 @@ API ID가 정확히 일치하는 항목에만 수동 번역을 유지합니다. 
   </data>
   <data name="MissingSubmissionAttachmentPath" xml:space="preserve">
     <value>제출 첨부 파일 경로가 비어 있습니다.</value>
-  </data>
-  <data name="Model" xml:space="preserve">
-    <value>모델</value>
-  </data>
-  <data name="ModelIDProvidedByTheService" xml:space="preserve">
-    <value>서비스에서 제공한 모델 ID</value>
   </data>
   <data name="More" xml:space="preserve">
     <value>더 보기</value>
@@ -1889,9 +2198,6 @@ API ID가 정확히 일치하는 항목에만 수동 번역을 유지합니다. 
   <data name="OnlineTranslations" xml:space="preserve">
     <value>온라인 번역</value>
   </data>
-  <data name="OnlyTheCurrentWindowsUserCanDecrypt" xml:space="preserve">
-    <value>현재 Windows 사용자만 이 키를 복호화할 수 있습니다. 엔드포인트 또는 API 유형을 변경하는 경우 키를 다시 입력하세요.</value>
-  </data>
   <data name="Open" xml:space="preserve">
     <value>열기</value>
   </data>
@@ -1900,9 +2206,6 @@ API ID가 정확히 일치하는 항목에만 수동 번역을 유지합니다. 
   </data>
   <data name="OpenAGitHubIssueOrEmailSATLI" xml:space="preserve">
     <value>GitHub 이슈를 열거나 SATLI.support@proton.me로 메일을 보내세요.</value>
-  </data>
-  <data name="OpenAIChatCompletionsCompatibleAPI" xml:space="preserve">
-    <value>OpenAI Chat Completions / 호환 API</value>
   </data>
   <data name="OpenATranslationRequest" xml:space="preserve">
     <value>번역 요청 양식 열기</value>
@@ -2027,6 +2330,30 @@ API ID가 정확히 일치하는 항목에만 수동 번역을 유지합니다. 
   <data name="ProcessingGameAppId" xml:space="preserve">
     <value>App ID {0} 처리 중…</value>
   </data>
+  <data name="ProjectConfirmDeleteDraft" xml:space="preserve">
+    <value>번역 및 기록을 삭제할까요?</value>
+  </data>
+  <data name="ProjectConfirmDeleteRecord" xml:space="preserve">
+    <value>기록을 삭제할까요?</value>
+  </data>
+  <data name="ProjectDeleteCancelled" xml:space="preserve">
+    <value>삭제를 취소했습니다.</value>
+  </data>
+  <data name="ProjectDeleteDraft" xml:space="preserve">
+    <value>번역 및 기록 삭제</value>
+  </data>
+  <data name="ProjectDeleteRecord" xml:space="preserve">
+    <value>기록 삭제</value>
+  </data>
+  <data name="ProjectDraftChanged" xml:space="preserve">
+    <value>초안이 변경되었습니다. 최신 내용을 확인한 후 삭제하세요.</value>
+  </data>
+  <data name="ProjectDraftLink" xml:space="preserve">
+    <value>초안 경로에 링크 또는 재분석 지점이 있어 삭제를 중단했습니다.</value>
+  </data>
+  <data name="ProjectDraftNotFound" xml:space="preserve">
+    <value>초안을 찾을 수 없습니다. 데이터 폴더를 확인하세요.</value>
+  </data>
   <data name="ProjectEditable" xml:space="preserve">
     <value>편집 가능</value>
   </data>
@@ -2038,6 +2365,30 @@ API ID가 정확히 일치하는 항목에만 수동 번역을 유지합니다. 
   </data>
   <data name="ProjectMissingSource" xml:space="preserve">
     <value>소스 필요</value>
+  </data>
+  <data name="ProjectNoMatches" xml:space="preserve">
+    <value>일치하는 초안이 없습니다. 다른 검색어를 입력하거나 검색창을 비우세요.</value>
+  </data>
+  <data name="ProjectRecycleAction" xml:space="preserve">
+    <value>휴지통으로 이동</value>
+  </data>
+  <data name="ProjectRecycleDraft" xml:space="preserve">
+    <value>이 초안의 원문, 번역 및 작업 기록을 휴지통으로 이동합니다.</value>
+  </data>
+  <data name="ProjectRecycleExclusions" xml:space="preserve">
+    <value>다른 초안, 검토 대기 중인 AI 번역, 가져오거나 내보낸 파일 및 설치된 번역은 유지됩니다.</value>
+  </data>
+  <data name="ProjectRecycleFailed" xml:space="preserve">
+    <value>초안을 휴지통으로 옮기지 못했습니다. 파일 사용 여부와 폴더 권한을 확인한 후 다시 시도하세요.</value>
+  </data>
+  <data name="ProjectRecyclePending" xml:space="preserve">
+    <value>원문 추가를 기다리는 이 기록을 휴지통으로 이동합니다.</value>
+  </data>
+  <data name="ProjectRecycled" xml:space="preserve">
+    <value>‘{0}’의 초안을 휴지통으로 옮겼습니다. 복구하려면 {1} 파일을 복원하세요.</value>
+  </data>
+  <data name="ProjectRecycling" xml:space="preserve">
+    <value>휴지통으로 이동 중…</value>
   </data>
   <data name="ProjectSavedAt" xml:space="preserve">
     <value>저장 시각: {0:g}</value>
@@ -2181,9 +2532,6 @@ API ID가 정확히 일치하는 항목에만 수동 번역을 유지합니다. 
   </data>
   <data name="RequestedTargetLanguages" xml:space="preserve">
     <value>요청할 번역 언어</value>
-  </data>
-  <data name="RequestsAndSearchesMayIncurChargesOnly" xml:space="preserve">
-    <value>요청과 검색에 요금이 부과될 수 있습니다. 선택한 서비스에는 게임 정보와 여러 언어의 도전 과제 텍스트만 전송됩니다. 생성된 번역은 사용 전에 검토하세요.</value>
   </data>
   <data name="Rescan" xml:space="preserve">
     <value>다시 검색</value>
@@ -2742,9 +3090,6 @@ API ID가 정확히 일치하는 항목에만 수동 번역을 유지합니다. 
   </data>
   <data name="TargetRevision" xml:space="preserve">
     <value>대상 리비전 {0}</value>
-  </data>
-  <data name="TestModelCallsTheAPI" xml:space="preserve">
-    <value>모델 테스트(API 호출)</value>
   </data>
   <data name="TestNetworkConnection" xml:space="preserve">
     <value>네트워크 연결 테스트</value>

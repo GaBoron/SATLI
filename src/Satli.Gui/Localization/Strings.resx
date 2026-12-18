@@ -12,14 +12,8 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms</value>
   </resheader>
-  <data name="AIAPIKey" xml:space="preserve">
-    <value>AI API 密钥</value>
-  </data>
   <data name="AIAPIType" xml:space="preserve">
     <value>AI 接口类型</value>
-  </data>
-  <data name="AIService" xml:space="preserve">
-    <value>AI 服务</value>
   </data>
   <data name="AITranslation" xml:space="preserve">
     <value>AI 翻译</value>
@@ -78,8 +72,20 @@
   <data name="AchievementName" xml:space="preserve">
     <value>名称</value>
   </data>
+  <data name="AiAddAccount" xml:space="preserve">
+    <value>添加其他账户</value>
+  </data>
   <data name="AiApplySuggestionsHelp" xml:space="preserve">
     <value>“填充空白”逐字段保留已有文本；“覆盖选中项”只替换下方选中的成就。取消会保留待审结果。</value>
+  </data>
+  <data name="AiAuthorized" xml:space="preserve">
+    <value>授权成功，请获取模型列表。</value>
+  </data>
+  <data name="AiAuthorizing" xml:space="preserve">
+    <value>正在请求订阅授权…</value>
+  </data>
+  <data name="AiAvailableModels" xml:space="preserve">
+    <value>可用模型</value>
   </data>
   <data name="AiBatchSaved" xml:space="preserve">
     <value>批次已完成并保存</value>
@@ -87,24 +93,72 @@
   <data name="AiBinControlCharacters" xml:space="preserve">
     <value>BIN 文本不能包含换行或控制字符，请重试此项。</value>
   </data>
+  <data name="AiBrowserConsent" xml:space="preserve">
+    <value>请在系统浏览器中完成授权，然后返回此处。</value>
+  </data>
+  <data name="AiBrowserFailed" xml:space="preserve">
+    <value>无法打开系统浏览器。</value>
+  </data>
   <data name="AiCancelKeepCompleted" xml:space="preserve">
     <value>取消并保留已完成结果</value>
   </data>
   <data name="AiCharactersReceived" xml:space="preserve">
     <value> · 本批已接收 {0} 字符</value>
   </data>
+  <data name="AiCheckContinue" xml:space="preserve">
+    <value>校验并继续</value>
+  </data>
+  <data name="AiCheckPreview" xml:space="preserve">
+    <value>校验并预览</value>
+  </data>
+  <data name="AiCheckReply" xml:space="preserve">
+    <value>未找到有效译文。请检查 JSON、目标语言、成就 ID 和占位符，再粘贴完整回复。</value>
+  </data>
+  <data name="AiChooseModel" xml:space="preserve">
+    <value>输入模型 ID 或从列表选择</value>
+  </data>
+  <data name="AiClearProviderKey" xml:space="preserve">
+    <value>清除此服务的密钥</value>
+  </data>
+  <data name="AiClientMissing" xml:space="preserve">
+    <value>未找到独立版 copilot.exe</value>
+  </data>
+  <data name="AiClientSetup" xml:space="preserve">
+    <value>请将独立版 copilot.exe 加入 PATH，登录后重启 SATLI。</value>
+  </data>
   <data name="AiConnecting" xml:space="preserve">
     <value>正在连接服务</value>
   </data>
   <data name="AiConsentText" xml:space="preserve">
-    <value>将向设置中的服务发送游戏名、App ID、API ID 和所有实际可用语言文本，可能产生费用。生成结果仅供人工校对。</value>
+    <value>翻译内容包含游戏名、App ID、API ID 和所有可用语言文本。模型可能消耗订阅额度或产生费用，译文需人工校对。</value>
   </data>
   <data name="AiContextSummary" xml:space="preserve">
     <value>目标语言：{0}；成就：{1}；已有待审结果：{2}。
 </value>
   </data>
+  <data name="AiContinueWithPlan" xml:space="preserve">
+    <value>使用 ChatGPT 继续</value>
+  </data>
+  <data name="AiCopyManually" xml:space="preserve">
+    <value>请按 Ctrl+C 复制</value>
+  </data>
+  <data name="AiCopyPrompt" xml:space="preserve">
+    <value>复制提示词</value>
+  </data>
+  <data name="AiCustomHint" xml:space="preserve">
+    <value>仅填写你信任的完整 HTTPS 接口地址，不要包含凭据、查询参数或片段。</value>
+  </data>
   <data name="AiElapsed" xml:space="preserve">
     <value>已用时 {0}</value>
+  </data>
+  <data name="AiEnterModel" xml:space="preserve">
+    <value>输入模型 ID</value>
+  </data>
+  <data name="AiFetchModels" xml:space="preserve">
+    <value>获取模型列表</value>
+  </data>
+  <data name="AiFetchingModels" xml:space="preserve">
+    <value>正在获取模型列表…</value>
   </data>
   <data name="AiFillBlanks" xml:space="preserve">
     <value>填充空白</value>
@@ -121,6 +175,48 @@
   <data name="AiGenerationIncomplete" xml:space="preserve">
     <value>AI 翻译未完成。请检查 AI 设置、模型权限及网络；已保存的人工草稿和待审结果保留。</value>
   </data>
+  <data name="AiHintArk" xml:space="preserve">
+    <value>可填写已开通的模型 ID 或推理接入点 ID。</value>
+  </data>
+  <data name="AiHintChutes" xml:space="preserve">
+    <value>订阅仅限个人交互及低频 API 使用，请留意套餐限制。</value>
+  </data>
+  <data name="AiHintCopilot" xml:space="preserve">
+    <value>请先安装独立版 GitHub Copilot CLI 并登录。核对下方程序路径，仅使用可信的本机客户端。使用 CLI 自身的账户和网络设置，可能保留本地会话。模型可填 auto。</value>
+  </data>
+  <data name="AiHintGo" xml:space="preserve">
+    <value>使用 Go 套餐密钥，限 {0} 模型。</value>
+  </data>
+  <data name="AiHintInference" xml:space="preserve">
+    <value>可使用账户的推理额度，超出后可能另行收费。</value>
+  </data>
+  <data name="AiHintMiMo" xml:space="preserve">
+    <value>使用对应区域的 MiMo Token Plan 密钥，请先确认套餐支持当前用途。</value>
+  </data>
+  <data name="AiHintMiniMax" xml:space="preserve">
+    <value>订阅密钥使用套餐额度，普通 API 密钥按量付费。请核对密钥类型和可用模型。</value>
+  </data>
+  <data name="AiHintOllama" xml:space="preserve">
+    <value>使用 Ollama 云端账户的模型额度。</value>
+  </data>
+  <data name="AiHintPersonal" xml:space="preserve">
+    <value>仅限订阅内的个人非商业使用。</value>
+  </data>
+  <data name="AiHintPlan" xml:space="preserve">
+    <value>使用已授权的 ChatGPT 套餐或点数。请登录后选择此账户可用的模型。</value>
+  </data>
+  <data name="AiHintPoe" xml:space="preserve">
+    <value>可使用 Poe 订阅点数。请选用支持文本对话的机器人。</value>
+  </data>
+  <data name="AiHintSonar" xml:space="preserve">
+    <value>请填写 Sonar 模型 ID。此服务可能自行联网检索，不受下方联网选项控制。</value>
+  </data>
+  <data name="AiHintSpark" xml:space="preserve">
+    <value>填写服务控制台的 API Password 和模型 ID。</value>
+  </data>
+  <data name="AiHintSynthetic" xml:space="preserve">
+    <value>请核对所选模型是否包含在订阅内。</value>
+  </data>
   <data name="AiItemsToGenerate" xml:space="preserve">
     <value>待生成 {0} 项。</value>
   </data>
@@ -130,17 +226,125 @@
   <data name="AiKeyEncryptionFailed" xml:space="preserve">
     <value>无法加密密钥，设置未保存。请检查当前 Windows 用户环境。</value>
   </data>
+  <data name="AiKeyHint" xml:space="preserve">
+    <value>请使用允许第三方应用调用的 API 密钥。普通会员和编程套餐可能不包含 API 额度。</value>
+  </data>
+  <data name="AiKeyPlaceholder" xml:space="preserve">
+    <value>留空保留此接口已保存的密钥</value>
+  </data>
+  <data name="AiLocalClient" xml:space="preserve">
+    <value>本机客户端</value>
+  </data>
+  <data name="AiLocalSignOutOnly" xml:space="preserve">
+    <value>已清除本机令牌，未确认远端撤销。请在服务商的账户设置中断开连接。</value>
+  </data>
+  <data name="AiLocatingClient" xml:space="preserve">
+    <value>正在查找本机客户端…</value>
+  </data>
+  <data name="AiManageUsage" xml:space="preserve">
+    <value>管理用量</value>
+  </data>
+  <data name="AiManualBatch" xml:space="preserve">
+    <value>手动翻译 · {0}–{1} / {2}</value>
+  </data>
+  <data name="AiManualHelp" xml:space="preserve">
+    <value>将提示词发送到你选择的聊天应用，把完整 JSON 回复粘贴到下方。SATLI 不会自动联网，也不会读取剪贴板。</value>
+  </data>
+  <data name="AiManualMethod" xml:space="preserve">
+    <value>手动复制到聊天应用，再粘贴回复</value>
+  </data>
+  <data name="AiMethod" xml:space="preserve">
+    <value>翻译方式</value>
+  </data>
+  <data name="AiModelCount" xml:space="preserve">
+    <value>已获取 {0} 个模型，请选择支持对话的模型。</value>
+  </data>
+  <data name="AiModelId" xml:space="preserve">
+    <value>模型 ID</value>
+  </data>
   <data name="AiModelNoValidResult" xml:space="preserve">
     <value>服务未返回有效译文。请检查模型、接口、权限或额度。</value>
   </data>
-  <data name="AiModelTestFailed" xml:space="preserve">
-    <value>测试失败，请检查已保存的接口、模型、密钥和网络设置。</value>
+  <data name="AiModelReply" xml:space="preserve">
+    <value>模型回复</value>
   </data>
   <data name="AiModelTestPassed" xml:space="preserve">
-    <value>模型连接和结构化结果校验通过。</value>
+    <value>模型连接与译文校验通过。更改配置后请保存。</value>
+  </data>
+  <data name="AiNameArkBeijing" xml:space="preserve">
+    <value>火山方舟 · 北京</value>
+  </data>
+  <data name="AiNameBailianBeijing" xml:space="preserve">
+    <value>阿里云百炼 · 北京</value>
+  </data>
+  <data name="AiNameBailianSingapore" xml:space="preserve">
+    <value>阿里云百炼 · 新加坡</value>
+  </data>
+  <data name="AiNameCustom" xml:space="preserve">
+    <value>自定义兼容接口</value>
+  </data>
+  <data name="AiNameGlm" xml:space="preserve">
+    <value>智谱 GLM</value>
+  </data>
+  <data name="AiNameHunyuan" xml:space="preserve">
+    <value>腾讯混元</value>
+  </data>
+  <data name="AiNameKimiChina" xml:space="preserve">
+    <value>Kimi · 国内</value>
+  </data>
+  <data name="AiNameKimiGlobal" xml:space="preserve">
+    <value>Kimi · 国际</value>
+  </data>
+  <data name="AiNameMiMo" xml:space="preserve">
+    <value>小米 MiMo</value>
+  </data>
+  <data name="AiNameMiMoAmsterdam" xml:space="preserve">
+    <value>小米 MiMo Token Plan · 阿姆斯特丹</value>
+  </data>
+  <data name="AiNameMiMoChina" xml:space="preserve">
+    <value>小米 MiMo Token Plan · 中国</value>
+  </data>
+  <data name="AiNameMiMoSingapore" xml:space="preserve">
+    <value>小米 MiMo Token Plan · 新加坡</value>
+  </data>
+  <data name="AiNameMiniMaxChina" xml:space="preserve">
+    <value>MiniMax · 国内</value>
+  </data>
+  <data name="AiNameMiniMaxGlobal" xml:space="preserve">
+    <value>MiniMax · 国际</value>
+  </data>
+  <data name="AiNameModelScope" xml:space="preserve">
+    <value>魔搭 ModelScope</value>
+  </data>
+  <data name="AiNameNanoApi" xml:space="preserve">
+    <value>NanoGPT · 通用 API</value>
+  </data>
+  <data name="AiNameNanoSubscription" xml:space="preserve">
+    <value>NanoGPT · 订阅专用</value>
+  </data>
+  <data name="AiNamePlan" xml:space="preserve">
+    <value>ChatGPT 订阅</value>
+  </data>
+  <data name="AiNameQianfan" xml:space="preserve">
+    <value>百度千帆</value>
+  </data>
+  <data name="AiNameSiliconFlowChina" xml:space="preserve">
+    <value>硅基流动</value>
+  </data>
+  <data name="AiNameSiliconFlowGlobal" xml:space="preserve">
+    <value>SiliconFlow · 国际</value>
+  </data>
+  <data name="AiNameSpark" xml:space="preserve">
+    <value>讯飞星火 · v1</value>
+  </data>
+  <data name="AiNameStepFun" xml:space="preserve">
+    <value>阶跃星辰</value>
+  </data>
+  <data name="AiNoModels" xml:space="preserve">
+    <value>未找到可用模型，请检查账户权限。</value>
   </data>
   <data name="AiNoSavedKey" xml:space="preserve">
-    <value>尚未保存密钥。</value>
+    <value>此接口尚未保存密钥。密钥按服务分开加密保存，更换地址或协议后需重新填写。</value>
   </data>
   <data name="AiNoVerifiedSources" xml:space="preserve">
     <value>服务未返回可核验的网站来源。</value>
@@ -148,11 +352,47 @@
   <data name="AiOnlyMissingProposals" xml:space="preserve">
     <value>仅生成尚无有效待审结果的项目</value>
   </data>
+  <data name="AiOperationCancelled" xml:space="preserve">
+    <value>操作已取消或超时。</value>
+  </data>
+  <data name="AiPasteReply" xml:space="preserve">
+    <value>粘贴此批次的完整回复</value>
+  </data>
+  <data name="AiPlanAccount" xml:space="preserve">
+    <value>订阅账户</value>
+  </data>
+  <data name="AiPlanConnected" xml:space="preserve">
+    <value>已连接订阅账户</value>
+  </data>
+  <data name="AiPlanFailed" xml:space="preserve">
+    <value>操作失败，请检查网络和套餐权限，或重新登录。</value>
+  </data>
+  <data name="AiPlanNotice" xml:space="preserve">
+    <value>保存配置后，参考翻译将使用该账户的套餐额度或点数。可在服务商的账户设置中管理用量。</value>
+  </data>
+  <data name="AiPreparePrompt" xml:space="preserve">
+    <value>准备提示词</value>
+  </data>
   <data name="AiProgressValidated" xml:space="preserve">
     <value>已校验 {0}/{1} 项；失败 {2} 项。</value>
   </data>
+  <data name="AiPromptAndSource" xml:space="preserve">
+    <value>提示词与成就原文</value>
+  </data>
+  <data name="AiPromptCopied" xml:space="preserve">
+    <value>已复制</value>
+  </data>
   <data name="AiProposalTooLarge" xml:space="preserve">
     <value>待审结果过大。</value>
+  </data>
+  <data name="AiProvider" xml:space="preserve">
+    <value>服务商</value>
+  </data>
+  <data name="AiProviderFailed" xml:space="preserve">
+    <value>操作失败，请检查密钥和权限。若接口不提供模型列表，可手动输入模型 ID。</value>
+  </data>
+  <data name="AiReadingAccounts" xml:space="preserve">
+    <value>正在读取订阅账户…</value>
   </data>
   <data name="AiReasoningSummary" xml:space="preserve">
     <value>服务提供的思考过程 / 摘要</value>
@@ -170,17 +410,98 @@
   <data name="AiReviewTitle" xml:space="preserve">
     <value>审阅 AI 参考译文</value>
   </data>
+  <data name="AiSelectChatModel" xml:space="preserve">
+    <value>选择可用的对话模型</value>
+  </data>
+  <data name="AiSendDirect" xml:space="preserve">
+    <value>直接发送至 {0} · {1}</value>
+  </data>
+  <data name="AiSettingsNotice" xml:space="preserve">
+    <value>测试使用当前填写的配置，保存后编辑器才会使用它。测试、翻译和搜索可能消耗订阅额度或产生费用。翻译会发送游戏信息及多语言成就文本，结果需人工校对。</value>
+  </data>
   <data name="AiSettingsSaveFailed" xml:space="preserve">
     <value>AI 设置保存失败，请重试。</value>
   </data>
   <data name="AiSettingsSaved" xml:space="preserve">
     <value>AI 设置已保存。</value>
   </data>
+  <data name="AiSignInAgain" xml:space="preserve">
+    <value>请重新登录并授权订阅账户。</value>
+  </data>
+  <data name="AiSignInRequired" xml:space="preserve">
+    <value>请先登录订阅账户。</value>
+  </data>
+  <data name="AiSignInSelect" xml:space="preserve">
+    <value>登录并获取模型列表后选择</value>
+  </data>
+  <data name="AiSignOut" xml:space="preserve">
+    <value>退出账户</value>
+  </data>
+  <data name="AiSignedOut" xml:space="preserve">
+    <value>已退出账户。</value>
+  </data>
+  <data name="AiSignedOutSuffix" xml:space="preserve">
+    <value>（已退出）</value>
+  </data>
+  <data name="AiSigningOut" xml:space="preserve">
+    <value>正在退出订阅账户…</value>
+  </data>
   <data name="AiSourceWebsites" xml:space="preserve">
     <value>参考网站</value>
   </data>
+  <data name="AiStageConnected" xml:space="preserve">
+    <value>服务连接正常，等待生成结果</value>
+  </data>
+  <data name="AiStageProcessing" xml:space="preserve">
+    <value>服务已接收，正在处理</value>
+  </data>
+  <data name="AiStageReasoning" xml:space="preserve">
+    <value>正在思考（服务提供的文本）</value>
+  </data>
+  <data name="AiStageReasoningReceived" xml:space="preserve">
+    <value>收到服务提供的思考文本或摘要</value>
+  </data>
+  <data name="AiStageRetryBasic" xml:space="preserve">
+    <value>接口不支持可选能力，使用基础模式重试</value>
+  </data>
+  <data name="AiStageRetryJson" xml:space="preserve">
+    <value>正在尝试 JSON 对象模式</value>
+  </data>
+  <data name="AiStageRetryWithoutSummary" xml:space="preserve">
+    <value>接口拒绝可选参数，正在尝试不请求摘要的兼容模式</value>
+  </data>
+  <data name="AiStageSearchComplete" xml:space="preserve">
+    <value>资料查询完成</value>
+  </data>
+  <data name="AiStageSearchResults" xml:space="preserve">
+    <value>收到资料查询结果</value>
+  </data>
+  <data name="AiStageSearching" xml:space="preserve">
+    <value>正在查询资料</value>
+  </data>
+  <data name="AiStageSubmitting" xml:space="preserve">
+    <value>正在提交批次（{0}/{1} 项已处理）</value>
+  </data>
+  <data name="AiStageSummarizing" xml:space="preserve">
+    <value>正在思考（服务提供的摘要）</value>
+  </data>
+  <data name="AiStageTranslating" xml:space="preserve">
+    <value>正在生成译文</value>
+  </data>
+  <data name="AiStageValidating" xml:space="preserve">
+    <value>正在校验生成结果</value>
+  </data>
+  <data name="AiStageWaitingForClient" xml:space="preserve">
+    <value>正在等待 GitHub Copilot CLI 返回译文</value>
+  </data>
+  <data name="AiStageWaitingForReply" xml:space="preserve">
+    <value>接口未使用流式响应，正在等待完整结果</value>
+  </data>
+  <data name="AiStageWaitingToRetry" xml:space="preserve">
+    <value>服务限流或暂不可用，正在等待重试</value>
+  </data>
   <data name="AiStoredEncryptedKey" xml:space="preserve">
-    <value>密钥已在本机加密保存；可使用“清除密钥”移除。</value>
+    <value>已为此接口加密保存密钥，仅当前 Windows 用户可用。</value>
   </data>
   <data name="AiSuggestionEntry" xml:space="preserve">
     <value>{0}
@@ -192,7 +513,13 @@
 </value>
   </data>
   <data name="AiTestOffline" xml:space="preserve">
-    <value>离线模式下不能测试 AI 服务。</value>
+    <value>离线模式下无法连接 AI 服务。</value>
+  </data>
+  <data name="AiTestService" xml:space="preserve">
+    <value>测试模型（会调用服务）</value>
+  </data>
+  <data name="AiTestingModel" xml:space="preserve">
+    <value>正在测试模型…</value>
   </data>
   <data name="AiViewSuggestions" xml:space="preserve">
     <value>查看待审结果</value>
@@ -200,14 +527,11 @@
   <data name="AiWaitingForReasoning" xml:space="preserve">
     <value>等待服务返回思考文本或摘要；部分接口或模型不提供。</value>
   </data>
-  <data name="AllowWebLookupForTerminologyResponsesAnthropic" xml:space="preserve">
-    <value>允许联网查证术语（Responses / Anthropic）</value>
+  <data name="AiWebSearch" xml:space="preserve">
+    <value>允许联网查证术语（取决于服务和模型）</value>
   </data>
   <data name="AlreadyUpToDate" xml:space="preserve">
     <value>当前已是最新版本 v{0}。</value>
-  </data>
-  <data name="AnthropicMessagesCompatibleAPI" xml:space="preserve">
-    <value>Anthropic Messages / 兼容接口</value>
   </data>
   <data name="AppLanguage" xml:space="preserve">
     <value>界面语言</value>
@@ -413,9 +737,6 @@
   <data name="Clear" xml:space="preserve">
     <value>清理</value>
   </data>
-  <data name="ClearKey" xml:space="preserve">
-    <value>清除密钥</value>
-  </data>
   <data name="ClearLogs" xml:space="preserve">
     <value>清理日志</value>
   </data>
@@ -505,9 +826,6 @@
   </data>
   <data name="ConnectToUpdateService" xml:space="preserve">
     <value>连接软件更新服务</value>
-  </data>
-  <data name="ConnectToYourChosenProviderOrA" xml:space="preserve">
-    <value>连接你选择的服务商或兼容接口。</value>
   </data>
   <data name="Connection" xml:space="preserve">
     <value>运行连接</value>
@@ -600,7 +918,7 @@
     <value>详细</value>
   </data>
   <data name="DetailedLogsHelp" xml:space="preserve">
-    <value>包含基础日志，并增加 App ID、游戏名、语言、数量、文件名、工程与 AI 生成结果摘要、界面资源加载结果、逐项事件、后台预加载与并行准备耗时和异常类型；不记录 AI 密钥、请求或回复正文。</value>
+    <value>包含基础日志，并增加 App ID、游戏名、语言、数量、文件名、工程与 AI 生成结果摘要、界面资源加载结果、逐项事件、后台预加载与并行准备耗时和异常类型；不记录 AI 密钥、授权凭据、请求或回复正文。</value>
   </data>
   <data name="DetectAutomatically" xml:space="preserve">
     <value>自动检测</value>
@@ -1113,9 +1431,6 @@
   <data name="Later" xml:space="preserve">
     <value>稍后</value>
   </data>
-  <data name="LeaveBlankToKeepTheSavedKey" xml:space="preserve">
-    <value>留空保留已保存密钥</value>
-  </data>
   <data name="LegacyBinLocked" xml:space="preserve">
     <value>BIN 安装已锁定。如需使用，请在“设置 → Steam 译文显示”开启“使用旧方式安装”。</value>
   </data>
@@ -1600,7 +1915,7 @@
     <value>无法读取日志：{0}</value>
   </data>
   <data name="LogsStartupSettingsScansCacheInstallsRestores" xml:space="preserve">
-    <value>记录启动与设置、扫描与缓存、安装与恢复、本地编辑、草稿、修订、BIN/ZIP/JSON 导出、Steam 进程保护与启动检查、Millennium 暂停与恢复、网络与更新、GitHub 表单和异常；不记录凭据或成就文件正文。</value>
+    <value>记录启动与设置、扫描与缓存、安装与恢复、本地编辑、草稿保存与删除、修订、BIN/ZIP/JSON 导出、Steam 进程保护与启动检查、Millennium 暂停与恢复、网络与更新、GitHub 表单和异常；不记录凭据或成就文件正文。</value>
   </data>
   <data name="MITLicense" xml:space="preserve">
     <value>MIT 许可证</value>
@@ -1711,12 +2026,6 @@
   </data>
   <data name="MissingSubmissionAttachmentPath" xml:space="preserve">
     <value>投稿附件路径为空。</value>
-  </data>
-  <data name="Model" xml:space="preserve">
-    <value>模型</value>
-  </data>
-  <data name="ModelIDProvidedByTheService" xml:space="preserve">
-    <value>服务商提供的模型 ID</value>
   </data>
   <data name="More" xml:space="preserve">
     <value>更多</value>
@@ -1889,9 +2198,6 @@
   <data name="OnlineTranslations" xml:space="preserve">
     <value>在线译本</value>
   </data>
-  <data name="OnlyTheCurrentWindowsUserCanDecrypt" xml:space="preserve">
-    <value>仅当前 Windows 用户可解密。更换服务地址或接口类型时需重新填写。</value>
-  </data>
   <data name="Open" xml:space="preserve">
     <value>打开</value>
   </data>
@@ -1900,9 +2206,6 @@
   </data>
   <data name="OpenAGitHubIssueOrEmailSATLI" xml:space="preserve">
     <value>可通过 GitHub Issue 提交结构化反馈，或发送邮件至 SATLI.support@proton.me。</value>
-  </data>
-  <data name="OpenAIChatCompletionsCompatibleAPI" xml:space="preserve">
-    <value>OpenAI Chat Completions / 兼容接口</value>
   </data>
   <data name="OpenATranslationRequest" xml:space="preserve">
     <value>打开翻译请愿</value>
@@ -2027,6 +2330,30 @@
   <data name="ProcessingGameAppId" xml:space="preserve">
     <value>正在处理 App ID {0}…</value>
   </data>
+  <data name="ProjectConfirmDeleteDraft" xml:space="preserve">
+    <value>删除翻译和记录？</value>
+  </data>
+  <data name="ProjectConfirmDeleteRecord" xml:space="preserve">
+    <value>删除记录？</value>
+  </data>
+  <data name="ProjectDeleteCancelled" xml:space="preserve">
+    <value>已取消删除。</value>
+  </data>
+  <data name="ProjectDeleteDraft" xml:space="preserve">
+    <value>删除翻译和记录</value>
+  </data>
+  <data name="ProjectDeleteRecord" xml:space="preserve">
+    <value>删除记录</value>
+  </data>
+  <data name="ProjectDraftChanged" xml:space="preserve">
+    <value>草稿已更改，请核对最新内容后再删除。</value>
+  </data>
+  <data name="ProjectDraftLink" xml:space="preserve">
+    <value>草稿路径包含链接或重解析点，已停止删除。</value>
+  </data>
+  <data name="ProjectDraftNotFound" xml:space="preserve">
+    <value>找不到这份草稿，请检查数据目录。</value>
+  </data>
   <data name="ProjectEditable" xml:space="preserve">
     <value>可编辑</value>
   </data>
@@ -2038,6 +2365,30 @@
   </data>
   <data name="ProjectMissingSource" xml:space="preserve">
     <value>待补充来源</value>
+  </data>
+  <data name="ProjectNoMatches" xml:space="preserve">
+    <value>没有匹配的草稿。请更换搜索词或清空搜索框。</value>
+  </data>
+  <data name="ProjectRecycleAction" xml:space="preserve">
+    <value>移入回收站</value>
+  </data>
+  <data name="ProjectRecycleDraft" xml:space="preserve">
+    <value>将把这份草稿的原文、译文和制作记录移入回收站。</value>
+  </data>
+  <data name="ProjectRecycleExclusions" xml:space="preserve">
+    <value>其他草稿、AI 待审结果、导入和导出的文件以及已安装的译文都会保留。</value>
+  </data>
+  <data name="ProjectRecycleFailed" xml:space="preserve">
+    <value>无法将草稿移入回收站。请检查文件占用和目录权限后重试。</value>
+  </data>
+  <data name="ProjectRecyclePending" xml:space="preserve">
+    <value>将把这条待补充来源的记录移入回收站。</value>
+  </data>
+  <data name="ProjectRecycled" xml:space="preserve">
+    <value>已将「{0}」的草稿移入回收站。如需恢复，请还原 {1}。</value>
+  </data>
+  <data name="ProjectRecycling" xml:space="preserve">
+    <value>正在移入回收站…</value>
   </data>
   <data name="ProjectSavedAt" xml:space="preserve">
     <value>保存于 {0:g}</value>
@@ -2181,9 +2532,6 @@
   </data>
   <data name="RequestedTargetLanguages" xml:space="preserve">
     <value>希望翻译到的语言</value>
-  </data>
-  <data name="RequestsAndSearchesMayIncurChargesOnly" xml:space="preserve">
-    <value>调用和搜索可能产生费用，仅向所选服务发送游戏信息及多语言成就文本。生成结果需人工校对。</value>
   </data>
   <data name="Rescan" xml:space="preserve">
     <value>重新扫描</value>
@@ -2742,9 +3090,6 @@
   </data>
   <data name="TargetRevision" xml:space="preserve">
     <value>目标修订 {0}</value>
-  </data>
-  <data name="TestModelCallsTheAPI" xml:space="preserve">
-    <value>测试模型（会调用 API）</value>
   </data>
   <data name="TestNetworkConnection" xml:space="preserve">
     <value>测试网络连接</value>

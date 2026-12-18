@@ -28,7 +28,7 @@ internal static class UiText
 
     public static string LanguageTag => _culture.Name;
 
-    public static IReadOnlyList<UiLanguageOption> GetLanguageOptions() =>
+    public static UiLanguageOption[] GetLanguageOptions() =>
         [new(SystemLanguage, Get("FollowWindows")), .. Languages];
 
     public static string Normalize(string? value) => Languages.FirstOrDefault(language =>

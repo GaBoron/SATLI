@@ -12,14 +12,8 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms</value>
   </resheader>
-  <data name="AIAPIKey" xml:space="preserve">
-    <value>Clave de API de IA</value>
-  </data>
   <data name="AIAPIType" xml:space="preserve">
     <value>Tipo de API de IA</value>
-  </data>
-  <data name="AIService" xml:space="preserve">
-    <value>Servicio de IA</value>
   </data>
   <data name="AITranslation" xml:space="preserve">
     <value>Traducción con IA</value>
@@ -78,8 +72,20 @@
   <data name="AchievementName" xml:space="preserve">
     <value>Nombre</value>
   </data>
+  <data name="AiAddAccount" xml:space="preserve">
+    <value>Añadir otra cuenta</value>
+  </data>
   <data name="AiApplySuggestionsHelp" xml:space="preserve">
     <value>Rellenar campos vacíos conserva los campos existentes. Reemplazar selección solo actualiza los logros seleccionados a continuación. Si cancelas, se guardarán las sugerencias para más adelante.</value>
+  </data>
+  <data name="AiAuthorized" xml:space="preserve">
+    <value>Acceso concedido. Obtén la lista de modelos.</value>
+  </data>
+  <data name="AiAuthorizing" xml:space="preserve">
+    <value>Solicitando acceso a la suscripción…</value>
+  </data>
+  <data name="AiAvailableModels" xml:space="preserve">
+    <value>Modelos disponibles</value>
   </data>
   <data name="AiBatchSaved" xml:space="preserve">
     <value>Lote completado y guardado</value>
@@ -87,24 +93,72 @@
   <data name="AiBinControlCharacters" xml:space="preserve">
     <value>El texto de un BIN no admite saltos de línea ni caracteres de control. Vuelve a intentarlo con este elemento.</value>
   </data>
+  <data name="AiBrowserConsent" xml:space="preserve">
+    <value>Completa la autorización en el navegador y vuelve aquí.</value>
+  </data>
+  <data name="AiBrowserFailed" xml:space="preserve">
+    <value>No se pudo abrir el navegador predeterminado.</value>
+  </data>
   <data name="AiCancelKeepCompleted" xml:space="preserve">
     <value>Cancelar y conservar los elementos completados</value>
   </data>
   <data name="AiCharactersReceived" xml:space="preserve">
     <value> · Se han recibido {0} caracteres en este lote</value>
   </data>
+  <data name="AiCheckContinue" xml:space="preserve">
+    <value>Validar y continuar</value>
+  </data>
+  <data name="AiCheckPreview" xml:space="preserve">
+    <value>Validar y previsualizar</value>
+  </data>
+  <data name="AiCheckReply" xml:space="preserve">
+    <value>No hay traducciones válidas. Comprueba el JSON, el idioma de destino, los ID de logros y los marcadores. Pega la respuesta completa.</value>
+  </data>
+  <data name="AiChooseModel" xml:space="preserve">
+    <value>Escribe el ID del modelo o elígelo en la lista</value>
+  </data>
+  <data name="AiClearProviderKey" xml:space="preserve">
+    <value>Borrar la clave de este proveedor</value>
+  </data>
+  <data name="AiClientMissing" xml:space="preserve">
+    <value>No se encontró copilot.exe independiente</value>
+  </data>
+  <data name="AiClientSetup" xml:space="preserve">
+    <value>Añade copilot.exe independiente a PATH, inicia sesión y reinicia SATLI.</value>
+  </data>
   <data name="AiConnecting" xml:space="preserve">
     <value>Conectando con el servicio</value>
   </data>
   <data name="AiConsentText" xml:space="preserve">
-    <value>El servicio seleccionado recibirá el nombre del juego, el App ID, los ID de API y los textos disponibles en todos los idiomas. Pueden aplicarse cargos. Revisa las traducciones generadas antes de usarlas.</value>
+    <value>Se incluyen el nombre del juego, el App ID, los ID de API y el texto en todos los idiomas disponibles. El modelo puede consumir créditos de la suscripción o generar cargos. Revisa las traducciones.</value>
   </data>
   <data name="AiContextSummary" xml:space="preserve">
     <value>Idioma de destino: {0}; logros: {1}; sugerencias existentes: {2}.
 </value>
   </data>
+  <data name="AiContinueWithPlan" xml:space="preserve">
+    <value>Continuar con ChatGPT</value>
+  </data>
+  <data name="AiCopyManually" xml:space="preserve">
+    <value>Pulsa Ctrl+C para copiar</value>
+  </data>
+  <data name="AiCopyPrompt" xml:space="preserve">
+    <value>Copiar instrucciones</value>
+  </data>
+  <data name="AiCustomHint" xml:space="preserve">
+    <value>Usa una URL HTTPS completa de confianza sin credenciales, parámetros de consulta ni fragmentos.</value>
+  </data>
   <data name="AiElapsed" xml:space="preserve">
     <value>Tiempo transcurrido: {0}</value>
+  </data>
+  <data name="AiEnterModel" xml:space="preserve">
+    <value>Escribe el ID del modelo</value>
+  </data>
+  <data name="AiFetchModels" xml:space="preserve">
+    <value>Obtener modelos</value>
+  </data>
+  <data name="AiFetchingModels" xml:space="preserve">
+    <value>Obteniendo modelos…</value>
   </data>
   <data name="AiFillBlanks" xml:space="preserve">
     <value>Rellenar campos vacíos</value>
@@ -121,6 +175,48 @@
   <data name="AiGenerationIncomplete" xml:space="preserve">
     <value>La traducción con IA no se completó. Revisa los ajustes de IA, los permisos del modelo y la conexión. Se han conservado los borradores y las sugerencias guardados.</value>
   </data>
+  <data name="AiHintArk" xml:space="preserve">
+    <value>Introduce un ID de modelo habilitado o un ID de punto de inferencia.</value>
+  </data>
+  <data name="AiHintChutes" xml:space="preserve">
+    <value>Solo se permiten interacciones personales y uso ocasional de la API. Revisa los límites del plan.</value>
+  </data>
+  <data name="AiHintCopilot" xml:space="preserve">
+    <value>Instala GitHub Copilot CLI independiente e inicia sesión. Comprueba la ruta y usa solo un cliente de confianza. La CLI usa su propia cuenta y configuración de red y puede guardar sesiones locales. Puedes indicar auto como modelo.</value>
+  </data>
+  <data name="AiHintGo" xml:space="preserve">
+    <value>Usa una clave del plan Go. Solo admite modelos de {0}.</value>
+  </data>
+  <data name="AiHintInference" xml:space="preserve">
+    <value>Usa tus créditos de inferencia. El exceso puede generar cargos.</value>
+  </data>
+  <data name="AiHintMiMo" xml:space="preserve">
+    <value>Usa la clave de MiMo Token Plan de esta región y comprueba que el plan permite este uso.</value>
+  </data>
+  <data name="AiHintMiniMax" xml:space="preserve">
+    <value>Las claves de suscripción consumen la cuota del plan. Las de API normales se cobran por uso. Comprueba la clave y los modelos.</value>
+  </data>
+  <data name="AiHintOllama" xml:space="preserve">
+    <value>Usa la cuota de modelos de Ollama Cloud.</value>
+  </data>
+  <data name="AiHintPersonal" xml:space="preserve">
+    <value>Solo para uso personal no comercial dentro de la suscripción.</value>
+  </data>
+  <data name="AiHintPlan" xml:space="preserve">
+    <value>Usa tu plan o créditos de ChatGPT. Inicia sesión y elige un modelo disponible para esta cuenta.</value>
+  </data>
+  <data name="AiHintPoe" xml:space="preserve">
+    <value>Puedes usar puntos de Poe. Elige un bot compatible con chat de texto.</value>
+  </data>
+  <data name="AiHintSonar" xml:space="preserve">
+    <value>Indica un ID de modelo Sonar. Este servicio puede buscar en Internet independientemente del ajuste siguiente.</value>
+  </data>
+  <data name="AiHintSpark" xml:space="preserve">
+    <value>Introduce la API Password y el ID de modelo de la consola del proveedor.</value>
+  </data>
+  <data name="AiHintSynthetic" xml:space="preserve">
+    <value>Comprueba si tu suscripción incluye el modelo elegido.</value>
+  </data>
   <data name="AiItemsToGenerate" xml:space="preserve">
     <value>Elementos por generar: {0}.</value>
   </data>
@@ -130,17 +226,125 @@
   <data name="AiKeyEncryptionFailed" xml:space="preserve">
     <value>No se pudo cifrar la clave. No se guardaron los ajustes. Comprueba tu cuenta de Windows.</value>
   </data>
+  <data name="AiKeyHint" xml:space="preserve">
+    <value>Usa una clave de API que permita aplicaciones externas. Los planes básicos o de programación pueden no incluir créditos de API.</value>
+  </data>
+  <data name="AiKeyPlaceholder" xml:space="preserve">
+    <value>Deja en blanco para conservar la clave de este punto de conexión</value>
+  </data>
+  <data name="AiLocalClient" xml:space="preserve">
+    <value>Cliente local</value>
+  </data>
+  <data name="AiLocalSignOutOnly" xml:space="preserve">
+    <value>Se borraron los tokens locales. No se confirmó la revocación remota. Desconecta la cuenta en los ajustes del proveedor.</value>
+  </data>
+  <data name="AiLocatingClient" xml:space="preserve">
+    <value>Buscando el cliente local…</value>
+  </data>
+  <data name="AiManageUsage" xml:space="preserve">
+    <value>Gestionar uso</value>
+  </data>
+  <data name="AiManualBatch" xml:space="preserve">
+    <value>Traducción manual · {0}–{1} / {2}</value>
+  </data>
+  <data name="AiManualHelp" xml:space="preserve">
+    <value>Envía las instrucciones al chat que prefieras y pega aquí la respuesta JSON completa. SATLI no se conectará automáticamente a Internet ni leerá el portapapeles.</value>
+  </data>
+  <data name="AiManualMethod" xml:space="preserve">
+    <value>Copiar al chat y pegar la respuesta</value>
+  </data>
+  <data name="AiMethod" xml:space="preserve">
+    <value>Método de traducción</value>
+  </data>
+  <data name="AiModelCount" xml:space="preserve">
+    <value>Modelos encontrados: {0}. Elige uno compatible con chat.</value>
+  </data>
+  <data name="AiModelId" xml:space="preserve">
+    <value>ID del modelo</value>
+  </data>
   <data name="AiModelNoValidResult" xml:space="preserve">
     <value>El servicio no devolvió una traducción válida. Comprueba el modelo, la API, los permisos y la cuota.</value>
   </data>
-  <data name="AiModelTestFailed" xml:space="preserve">
-    <value>No se superó la prueba. Revisa la URL guardada, el modelo, la clave de API y la configuración de red.</value>
+  <data name="AiModelReply" xml:space="preserve">
+    <value>Respuesta del modelo</value>
   </data>
   <data name="AiModelTestPassed" xml:space="preserve">
-    <value>Se han validado la conexión con el modelo y la respuesta estructurada.</value>
+    <value>Conexión y traducción validadas. Guarda los cambios.</value>
+  </data>
+  <data name="AiNameArkBeijing" xml:space="preserve">
+    <value>Volcengine Ark · Pekín</value>
+  </data>
+  <data name="AiNameBailianBeijing" xml:space="preserve">
+    <value>Alibaba Cloud Model Studio · Pekín</value>
+  </data>
+  <data name="AiNameBailianSingapore" xml:space="preserve">
+    <value>Alibaba Cloud Model Studio · Singapur</value>
+  </data>
+  <data name="AiNameCustom" xml:space="preserve">
+    <value>API compatible personalizada</value>
+  </data>
+  <data name="AiNameGlm" xml:space="preserve">
+    <value>Zhipu GLM</value>
+  </data>
+  <data name="AiNameHunyuan" xml:space="preserve">
+    <value>Tencent Hunyuan</value>
+  </data>
+  <data name="AiNameKimiChina" xml:space="preserve">
+    <value>Kimi · China</value>
+  </data>
+  <data name="AiNameKimiGlobal" xml:space="preserve">
+    <value>Kimi · Internacional</value>
+  </data>
+  <data name="AiNameMiMo" xml:space="preserve">
+    <value>Xiaomi MiMo</value>
+  </data>
+  <data name="AiNameMiMoAmsterdam" xml:space="preserve">
+    <value>Xiaomi MiMo Token Plan · Ámsterdam</value>
+  </data>
+  <data name="AiNameMiMoChina" xml:space="preserve">
+    <value>Xiaomi MiMo Token Plan · China</value>
+  </data>
+  <data name="AiNameMiMoSingapore" xml:space="preserve">
+    <value>Xiaomi MiMo Token Plan · Singapur</value>
+  </data>
+  <data name="AiNameMiniMaxChina" xml:space="preserve">
+    <value>MiniMax · China</value>
+  </data>
+  <data name="AiNameMiniMaxGlobal" xml:space="preserve">
+    <value>MiniMax · Internacional</value>
+  </data>
+  <data name="AiNameModelScope" xml:space="preserve">
+    <value>ModelScope</value>
+  </data>
+  <data name="AiNameNanoApi" xml:space="preserve">
+    <value>NanoGPT · API general</value>
+  </data>
+  <data name="AiNameNanoSubscription" xml:space="preserve">
+    <value>NanoGPT · Solo suscripción</value>
+  </data>
+  <data name="AiNamePlan" xml:space="preserve">
+    <value>Suscripción a ChatGPT</value>
+  </data>
+  <data name="AiNameQianfan" xml:space="preserve">
+    <value>Baidu Qianfan</value>
+  </data>
+  <data name="AiNameSiliconFlowChina" xml:space="preserve">
+    <value>SiliconFlow · China</value>
+  </data>
+  <data name="AiNameSiliconFlowGlobal" xml:space="preserve">
+    <value>SiliconFlow · Internacional</value>
+  </data>
+  <data name="AiNameSpark" xml:space="preserve">
+    <value>iFlytek Spark · v1</value>
+  </data>
+  <data name="AiNameStepFun" xml:space="preserve">
+    <value>StepFun</value>
+  </data>
+  <data name="AiNoModels" xml:space="preserve">
+    <value>No hay modelos disponibles. Comprueba los permisos de la cuenta.</value>
   </data>
   <data name="AiNoSavedKey" xml:space="preserve">
-    <value>No hay ninguna clave guardada.</value>
+    <value>No hay clave guardada. Las claves se cifran por servicio. Vuelve a escribirla si cambias la dirección o el protocolo.</value>
   </data>
   <data name="AiNoVerifiedSources" xml:space="preserve">
     <value>El servicio no devolvió ninguna fuente verificable.</value>
@@ -148,11 +352,47 @@
   <data name="AiOnlyMissingProposals" xml:space="preserve">
     <value>Generar solo para los elementos sin sugerencias válidas</value>
   </data>
+  <data name="AiOperationCancelled" xml:space="preserve">
+    <value>Operación cancelada o tiempo agotado.</value>
+  </data>
+  <data name="AiPasteReply" xml:space="preserve">
+    <value>Pega la respuesta completa de este lote</value>
+  </data>
+  <data name="AiPlanAccount" xml:space="preserve">
+    <value>Cuenta de suscripción</value>
+  </data>
+  <data name="AiPlanConnected" xml:space="preserve">
+    <value>Suscripción conectada</value>
+  </data>
+  <data name="AiPlanFailed" xml:space="preserve">
+    <value>Comprueba la conexión y los permisos del plan o vuelve a iniciar sesión.</value>
+  </data>
+  <data name="AiPlanNotice" xml:space="preserve">
+    <value>Al guardar, las sugerencias usarán la cuota o los créditos de esta cuenta. Gestiona el uso en los ajustes de tu proveedor.</value>
+  </data>
+  <data name="AiPreparePrompt" xml:space="preserve">
+    <value>Preparar instrucciones</value>
+  </data>
   <data name="AiProgressValidated" xml:space="preserve">
     <value>Validados: {0}/{1}; con errores: {2}.</value>
   </data>
+  <data name="AiPromptAndSource" xml:space="preserve">
+    <value>Instrucciones y logros originales</value>
+  </data>
+  <data name="AiPromptCopied" xml:space="preserve">
+    <value>Copiado</value>
+  </data>
   <data name="AiProposalTooLarge" xml:space="preserve">
     <value>Las sugerencias guardadas son demasiado grandes.</value>
+  </data>
+  <data name="AiProvider" xml:space="preserve">
+    <value>Proveedor</value>
+  </data>
+  <data name="AiProviderFailed" xml:space="preserve">
+    <value>Comprueba la clave y los permisos. Si no hay una lista de modelos, escribe el ID manualmente.</value>
+  </data>
+  <data name="AiReadingAccounts" xml:space="preserve">
+    <value>Cargando cuentas…</value>
   </data>
   <data name="AiReasoningSummary" xml:space="preserve">
     <value>Razonamiento o resumen proporcionado por el servicio</value>
@@ -170,17 +410,98 @@ Vuelve a seleccionar Traducción con IA para reintentar los elementos pendientes
   <data name="AiReviewTitle" xml:space="preserve">
     <value>Revisar sugerencias de IA</value>
   </data>
+  <data name="AiSelectChatModel" xml:space="preserve">
+    <value>Elegir un modelo de chat</value>
+  </data>
+  <data name="AiSendDirect" xml:space="preserve">
+    <value>Enviar directamente a {0} · {1}</value>
+  </data>
+  <data name="AiSettingsNotice" xml:space="preserve">
+    <value>La prueba usa los valores actuales. Guárdalos para aplicarlos al editor. Las pruebas, traducciones y búsquedas pueden consumir créditos o generar cargos. Al traducir se envían datos del juego y logros en varios idiomas. Revisa el resultado.</value>
+  </data>
   <data name="AiSettingsSaveFailed" xml:space="preserve">
     <value>No se pudieron guardar los ajustes de IA. Vuelve a intentarlo.</value>
   </data>
   <data name="AiSettingsSaved" xml:space="preserve">
     <value>Ajustes de IA guardados.</value>
   </data>
+  <data name="AiSignInAgain" xml:space="preserve">
+    <value>Vuelve a iniciar sesión y autoriza el acceso a la suscripción.</value>
+  </data>
+  <data name="AiSignInRequired" xml:space="preserve">
+    <value>Inicia sesión en la cuenta de suscripción.</value>
+  </data>
+  <data name="AiSignInSelect" xml:space="preserve">
+    <value>Inicia sesión y elige un modelo de la lista</value>
+  </data>
+  <data name="AiSignOut" xml:space="preserve">
+    <value>Cerrar sesión</value>
+  </data>
+  <data name="AiSignedOut" xml:space="preserve">
+    <value>Sesión cerrada.</value>
+  </data>
+  <data name="AiSignedOutSuffix" xml:space="preserve">
+    <value> (sesión cerrada)</value>
+  </data>
+  <data name="AiSigningOut" xml:space="preserve">
+    <value>Cerrando sesión…</value>
+  </data>
   <data name="AiSourceWebsites" xml:space="preserve">
     <value>Sitios web de referencia</value>
   </data>
+  <data name="AiStageConnected" xml:space="preserve">
+    <value>Conexión activa. Esperando resultados</value>
+  </data>
+  <data name="AiStageProcessing" xml:space="preserve">
+    <value>Solicitud recibida y en proceso</value>
+  </data>
+  <data name="AiStageReasoning" xml:space="preserve">
+    <value>Razonando (texto del servicio)</value>
+  </data>
+  <data name="AiStageReasoningReceived" xml:space="preserve">
+    <value>Se recibió el razonamiento o resumen del servicio</value>
+  </data>
+  <data name="AiStageRetryBasic" xml:space="preserve">
+    <value>Funciones opcionales no disponibles. Reintentando en modo básico</value>
+  </data>
+  <data name="AiStageRetryJson" xml:space="preserve">
+    <value>Probando el modo de objeto JSON</value>
+  </data>
+  <data name="AiStageRetryWithoutSummary" xml:space="preserve">
+    <value>Parámetros opcionales rechazados. Reintentando sin resumen</value>
+  </data>
+  <data name="AiStageSearchComplete" xml:space="preserve">
+    <value>Búsqueda completada</value>
+  </data>
+  <data name="AiStageSearchResults" xml:space="preserve">
+    <value>Resultados recibidos</value>
+  </data>
+  <data name="AiStageSearching" xml:space="preserve">
+    <value>Buscando fuentes</value>
+  </data>
+  <data name="AiStageSubmitting" xml:space="preserve">
+    <value>Enviando lote ({0}/{1} procesados)</value>
+  </data>
+  <data name="AiStageSummarizing" xml:space="preserve">
+    <value>Razonando (resumen del servicio)</value>
+  </data>
+  <data name="AiStageTranslating" xml:space="preserve">
+    <value>Generando traducciones</value>
+  </data>
+  <data name="AiStageValidating" xml:space="preserve">
+    <value>Validando resultados</value>
+  </data>
+  <data name="AiStageWaitingForClient" xml:space="preserve">
+    <value>Esperando la traducción de GitHub Copilot CLI</value>
+  </data>
+  <data name="AiStageWaitingForReply" xml:space="preserve">
+    <value>Esperando la respuesta completa sin transmisión en tiempo real</value>
+  </data>
+  <data name="AiStageWaitingToRetry" xml:space="preserve">
+    <value>Servicio limitado o no disponible. Esperando para reintentar</value>
+  </data>
   <data name="AiStoredEncryptedKey" xml:space="preserve">
-    <value>La clave se cifra en este dispositivo. Usa Borrar clave para eliminarla.</value>
+    <value>La clave de este punto de conexión está cifrada para el usuario actual de Windows.</value>
   </data>
   <data name="AiSuggestionEntry" xml:space="preserve">
     <value>{0}
@@ -192,7 +513,13 @@ Descripción: {3} → {4}</value>
 </value>
   </data>
   <data name="AiTestOffline" xml:space="preserve">
-    <value>No se pueden probar los servicios de IA sin conexión.</value>
+    <value>Los servicios de IA no están disponibles sin conexión.</value>
+  </data>
+  <data name="AiTestService" xml:space="preserve">
+    <value>Probar modelo (usa el servicio)</value>
+  </data>
+  <data name="AiTestingModel" xml:space="preserve">
+    <value>Probando el modelo…</value>
   </data>
   <data name="AiViewSuggestions" xml:space="preserve">
     <value>Ver sugerencias</value>
@@ -200,14 +527,11 @@ Descripción: {3} → {4}</value>
   <data name="AiWaitingForReasoning" xml:space="preserve">
     <value>Esperando un razonamiento o un resumen. No todos los modelos ni las API lo proporcionan.</value>
   </data>
-  <data name="AllowWebLookupForTerminologyResponsesAnthropic" xml:space="preserve">
-    <value>Permitir búsquedas web para consultar terminología (Responses / Anthropic)</value>
+  <data name="AiWebSearch" xml:space="preserve">
+    <value>Permitir búsquedas de términos en Internet si el servicio y el modelo lo admiten</value>
   </data>
   <data name="AlreadyUpToDate" xml:space="preserve">
     <value>Ya tienes la última versión, v{0}.</value>
-  </data>
-  <data name="AnthropicMessagesCompatibleAPI" xml:space="preserve">
-    <value>Anthropic Messages / API compatible</value>
   </data>
   <data name="AppLanguage" xml:space="preserve">
     <value>Idioma de la interfaz</value>
@@ -413,9 +737,6 @@ Descripción: {3} → {4}</value>
   <data name="Clear" xml:space="preserve">
     <value>Borrar</value>
   </data>
-  <data name="ClearKey" xml:space="preserve">
-    <value>Borrar clave</value>
-  </data>
   <data name="ClearLogs" xml:space="preserve">
     <value>Borrar registros</value>
   </data>
@@ -505,9 +826,6 @@ Descripción: {3} → {4}</value>
   </data>
   <data name="ConnectToUpdateService" xml:space="preserve">
     <value>Conexión con el servicio de actualizaciones</value>
-  </data>
-  <data name="ConnectToYourChosenProviderOrA" xml:space="preserve">
-    <value>Conéctate al proveedor que elijas o a una API compatible.</value>
   </data>
   <data name="Connection" xml:space="preserve">
     <value>Conexión</value>
@@ -600,7 +918,7 @@ Descripción: {3} → {4}</value>
     <value>Detallado</value>
   </data>
   <data name="DetailedLogsHelp" xml:space="preserve">
-    <value>Añade a los registros estándar los App ID, nombres de juegos, idiomas, recuentos, nombres de archivo, resúmenes de proyectos y resultados de IA, eventos de recursos e individuales, tiempos y tipos de error. No registra claves de IA ni el contenido de las solicitudes o respuestas.</value>
+    <value>Añade a los registros estándar los App ID, nombres de juegos, idiomas, recuentos, nombres de archivo, resúmenes de proyectos y resultados de IA, eventos de recursos e individuales, tiempos y tipos de error. No registra claves de IA, credenciales ni el contenido de las solicitudes o respuestas.</value>
   </data>
   <data name="DetectAutomatically" xml:space="preserve">
     <value>Detectar automáticamente</value>
@@ -1113,9 +1431,6 @@ Las traducciones manuales se conservan solo para los ID de API idénticos. Revis
   <data name="Later" xml:space="preserve">
     <value>Más tarde</value>
   </data>
-  <data name="LeaveBlankToKeepTheSavedKey" xml:space="preserve">
-    <value>Déjalo en blanco para conservar la clave guardada</value>
-  </data>
   <data name="LegacyBinLocked" xml:space="preserve">
     <value>La instalación de BIN está bloqueada. Para usarla, activa Instalación clásica en Ajustes → Mostrar traducciones en Steam.</value>
   </data>
@@ -1600,7 +1915,7 @@ Las traducciones manuales se conservan solo para los ID de API idénticos. Revis
     <value>No se han podido leer los registros: {0}</value>
   </data>
   <data name="LogsStartupSettingsScansCacheInstallsRestores" xml:space="preserve">
-    <value>Registra el inicio, la configuración, los análisis, la caché, las instalaciones, las restauraciones, las ediciones locales, los borradores, las revisiones, las exportaciones, el estado de Steam y Millennium, la red, las actualizaciones, los formularios de GitHub y los errores. No registra las credenciales ni el contenido de los archivos de logros.</value>
+    <value>Registra el inicio, la configuración, los análisis, la caché, las instalaciones, las restauraciones, las ediciones locales, el guardado y la eliminación de borradores, las revisiones, las exportaciones, el estado de Steam y Millennium, la red, las actualizaciones, los formularios de GitHub y los errores. No registra las credenciales ni el contenido de los archivos de logros.</value>
   </data>
   <data name="MITLicense" xml:space="preserve">
     <value>Licencia MIT</value>
@@ -1711,12 +2026,6 @@ El puente anterior tiene registros de {0} juegos. Al quitar el paquete se conser
   </data>
   <data name="MissingSubmissionAttachmentPath" xml:space="preserve">
     <value>La ruta del archivo adjunto de la aportación está vacía.</value>
-  </data>
-  <data name="Model" xml:space="preserve">
-    <value>Modelo</value>
-  </data>
-  <data name="ModelIDProvidedByTheService" xml:space="preserve">
-    <value>ID del modelo indicado por el servicio</value>
   </data>
   <data name="More" xml:space="preserve">
     <value>Más</value>
@@ -1889,9 +2198,6 @@ El puente anterior tiene registros de {0} juegos. Al quitar el paquete se conser
   <data name="OnlineTranslations" xml:space="preserve">
     <value>Traducciones en línea</value>
   </data>
-  <data name="OnlyTheCurrentWindowsUserCanDecrypt" xml:space="preserve">
-    <value>Solo el usuario actual de Windows puede descifrar esta clave. Vuelve a introducirla si cambias la URL del servicio o el tipo de API.</value>
-  </data>
   <data name="Open" xml:space="preserve">
     <value>Abrir</value>
   </data>
@@ -1900,9 +2206,6 @@ El puente anterior tiene registros de {0} juegos. Al quitar el paquete se conser
   </data>
   <data name="OpenAGitHubIssueOrEmailSATLI" xml:space="preserve">
     <value>Abre una incidencia en GitHub o escribe a SATLI.support@proton.me.</value>
-  </data>
-  <data name="OpenAIChatCompletionsCompatibleAPI" xml:space="preserve">
-    <value>OpenAI Chat Completions / API compatible</value>
   </data>
   <data name="OpenATranslationRequest" xml:space="preserve">
     <value>Abrir una solicitud de traducción</value>
@@ -2027,6 +2330,30 @@ El puente anterior tiene registros de {0} juegos. Al quitar el paquete se conser
   <data name="ProcessingGameAppId" xml:space="preserve">
     <value>Procesando el App ID {0}…</value>
   </data>
+  <data name="ProjectConfirmDeleteDraft" xml:space="preserve">
+    <value>¿Eliminar la traducción y el registro?</value>
+  </data>
+  <data name="ProjectConfirmDeleteRecord" xml:space="preserve">
+    <value>¿Eliminar el registro?</value>
+  </data>
+  <data name="ProjectDeleteCancelled" xml:space="preserve">
+    <value>Eliminación cancelada.</value>
+  </data>
+  <data name="ProjectDeleteDraft" xml:space="preserve">
+    <value>Eliminar traducción y registro</value>
+  </data>
+  <data name="ProjectDeleteRecord" xml:space="preserve">
+    <value>Eliminar registro</value>
+  </data>
+  <data name="ProjectDraftChanged" xml:space="preserve">
+    <value>El borrador ha cambiado. Revisa el contenido actual antes de eliminarlo.</value>
+  </data>
+  <data name="ProjectDraftLink" xml:space="preserve">
+    <value>Se detuvo la eliminación porque la ruta del borrador contiene un vínculo o un punto de reanálisis.</value>
+  </data>
+  <data name="ProjectDraftNotFound" xml:space="preserve">
+    <value>No se encontró el borrador. Comprueba la carpeta de datos.</value>
+  </data>
   <data name="ProjectEditable" xml:space="preserve">
     <value>Editable</value>
   </data>
@@ -2038,6 +2365,30 @@ El puente anterior tiene registros de {0} juegos. Al quitar el paquete se conser
   </data>
   <data name="ProjectMissingSource" xml:space="preserve">
     <value>Falta una fuente</value>
+  </data>
+  <data name="ProjectNoMatches" xml:space="preserve">
+    <value>No hay borradores que coincidan. Cambia la búsqueda o borra el texto.</value>
+  </data>
+  <data name="ProjectRecycleAction" xml:space="preserve">
+    <value>Mover a la papelera</value>
+  </data>
+  <data name="ProjectRecycleDraft" xml:space="preserve">
+    <value>El texto original, la traducción y el historial de este borrador se moverán a la papelera de reciclaje.</value>
+  </data>
+  <data name="ProjectRecycleExclusions" xml:space="preserve">
+    <value>Se conservarán los demás borradores, las sugerencias de IA pendientes, los archivos importados y exportados y las traducciones instaladas.</value>
+  </data>
+  <data name="ProjectRecycleFailed" xml:space="preserve">
+    <value>No se pudo mover el borrador a la papelera. Comprueba los permisos de la carpeta y si el archivo está en uso.</value>
+  </data>
+  <data name="ProjectRecyclePending" xml:space="preserve">
+    <value>Este registro pendiente de texto original se moverá a la papelera de reciclaje.</value>
+  </data>
+  <data name="ProjectRecycled" xml:space="preserve">
+    <value>El borrador de «{0}» se movió a la papelera. Restaura {1} para recuperarlo.</value>
+  </data>
+  <data name="ProjectRecycling" xml:space="preserve">
+    <value>Moviendo a la papelera…</value>
   </data>
   <data name="ProjectSavedAt" xml:space="preserve">
     <value>Guardado: {0:g}</value>
@@ -2181,9 +2532,6 @@ Revisa las traducciones antes de usarlas. Puede que la lista pública no incluya
   </data>
   <data name="RequestedTargetLanguages" xml:space="preserve">
     <value>Idiomas solicitados para la traducción</value>
-  </data>
-  <data name="RequestsAndSearchesMayIncurChargesOnly" xml:space="preserve">
-    <value>Las solicitudes y las búsquedas pueden generar costes. Solo se envía al servicio seleccionado información del juego y texto de los logros en varios idiomas. Revisa las traducciones generadas antes de usarlas.</value>
   </data>
   <data name="Rescan" xml:space="preserve">
     <value>Volver a analizar</value>
@@ -2742,9 +3090,6 @@ Resumen: {1}
   </data>
   <data name="TargetRevision" xml:space="preserve">
     <value>Revisión de destino {0}</value>
-  </data>
-  <data name="TestModelCallsTheAPI" xml:space="preserve">
-    <value>Probar el modelo (llama a la API)</value>
   </data>
   <data name="TestNetworkConnection" xml:space="preserve">
     <value>Probar la conexión de red</value>

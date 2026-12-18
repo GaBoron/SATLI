@@ -7,23 +7,55 @@ namespace Satli.Core.TranslationProjects;
 
 public sealed class TranslationProjectStore(string directory)
 {
-    private readonly SemaphoreSlim _gate = new(1, 1);
+    private const int MaximumFileBytes = 128 * 1024 * 1024;
+
+    // The editor and the project list open separate stores for the same directory.
+    private static readonly SemaphoreSlim WriteGate = new(1, 1);
+
+    private string ProjectPath(Guid id) => Path.Combine(directory, $"{id:N}.json");
 
     public async Task SaveAsync(TranslationProject project)
     {
-        await _gate.WaitAsync();
+        await WriteGate.WaitAsync();
         try
         {
             await Task.Run(() =>
             {
                 Validate(project);
+                var path = ProjectPath(project.Id);
+                if (project.StoredFingerprint is not null && !File.Exists(path))
+                    throw new InvalidDataException("草稿已移除或无法访问，不能覆盖保存。");
                 project.SavedAt = DateTimeOffset.UtcNow;
                 var bytes = JsonSerializer.SerializeToUtf8Bytes(project, new JsonSerializerOptions
                     { Encoder = System.Text.Encodings.Web.JavaScriptEncoder.UnsafeRelaxedJsonEscaping });
-                FileOperations.WriteDurable(Path.Combine(directory, $"{project.Id:N}.json"), bytes);
+                FileOperations.WriteDurable(path, bytes);
+                project.StoredFingerprint = FileOperations.Sha256(bytes);
             });
         }
-        finally { _gate.Release(); }
+        finally { WriteGate.Release(); }
+    }
+
+    public async Task DeleteAsync(TranslationProject project, CancellationToken cancellationToken = default)
+    {
+        var fingerprint = project.StoredFingerprint;
+        if (project.Id == Guid.Empty || fingerprint is null)
+            throw new InvalidDataException("请选择已保存的草稿。");
+        var path = ProjectPath(project.Id);
+        await WriteGate.WaitAsync(cancellationToken);
+        try
+        {
+            await Task.Run(() =>
+            {
+                FileOperations.EnsureNoReparsePoints(path);
+                if (new FileInfo(path).Length > MaximumFileBytes || FileOperations.Sha256(path) != fingerprint)
+                    throw new InvalidDataException("草稿已更改，请核对最新内容后再删除。");
+                cancellationToken.ThrowIfCancellationRequested();
+                RecycleBin.FileIfExists(path);
+                if (File.Exists(path))
+                    throw new IOException("无法将草稿移入回收站。");
+            }, cancellationToken);
+        }
+        finally { WriteGate.Release(); }
     }
 
     public async Task<(IReadOnlyList<TranslationProject> Projects, int Failed)> LoadAllAsync()
@@ -35,11 +67,12 @@ public sealed class TranslationProjectStore(string directory)
         {
             try
             {
-                if (new FileInfo(path).Length > 128 * 1024 * 1024) throw new InvalidDataException();
-                var project = JsonSerializer.Deserialize<TranslationProject>(await File.ReadAllTextAsync(path, Encoding.UTF8))
-                    ?? throw new InvalidDataException();
+                if (new FileInfo(path).Length > MaximumFileBytes) throw new InvalidDataException();
+                var bytes = await File.ReadAllBytesAsync(path).ConfigureAwait(false);
+                var project = Deserialize(bytes) ?? throw new InvalidDataException();
                 Validate(project);
                 if (Path.GetFileNameWithoutExtension(path) != project.Id.ToString("N")) throw new InvalidDataException();
+                project.StoredFingerprint = FileOperations.Sha256(bytes);
                 projects.Add(project);
             }
             catch (Exception exception) when (exception is IOException or InvalidDataException or UnauthorizedAccessException
@@ -47,6 +80,15 @@ public sealed class TranslationProjectStore(string directory)
             { failed++; }
         }
         return (projects.OrderByDescending(project => project.SavedAt).ToArray(), failed);
+    }
+
+    private static TranslationProject? Deserialize(byte[] bytes)
+    {
+        // Our writer emits UTF-8 JSON without a BOM. Keep encoding detection for other files.
+        if (bytes is [(byte)'{', ..])
+            return JsonSerializer.Deserialize<TranslationProject>(bytes);
+        using var reader = new StreamReader(new MemoryStream(bytes), Encoding.UTF8);
+        return JsonSerializer.Deserialize<TranslationProject>(reader.ReadToEnd());
     }
 
     private static void Validate(TranslationProject project)

@@ -12,14 +12,8 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms</value>
   </resheader>
-  <data name="AIAPIKey" xml:space="preserve">
-    <value>AI API key</value>
-  </data>
   <data name="AIAPIType" xml:space="preserve">
     <value>AI API type</value>
-  </data>
-  <data name="AIService" xml:space="preserve">
-    <value>AI service</value>
   </data>
   <data name="AITranslation" xml:space="preserve">
     <value>AI translation</value>
@@ -78,8 +72,20 @@
   <data name="AchievementName" xml:space="preserve">
     <value>Name</value>
   </data>
+  <data name="AiAddAccount" xml:space="preserve">
+    <value>Add another account</value>
+  </data>
   <data name="AiApplySuggestionsHelp" xml:space="preserve">
     <value>Fill blanks keeps existing fields. Replace selected updates only the achievements selected below. Cancel keeps the suggestions for later.</value>
+  </data>
+  <data name="AiAuthorized" xml:space="preserve">
+    <value>Access granted. Get the list of models.</value>
+  </data>
+  <data name="AiAuthorizing" xml:space="preserve">
+    <value>Requesting subscription access…</value>
+  </data>
+  <data name="AiAvailableModels" xml:space="preserve">
+    <value>Available models</value>
   </data>
   <data name="AiBatchSaved" xml:space="preserve">
     <value>Batch complete and saved</value>
@@ -87,24 +93,72 @@
   <data name="AiBinControlCharacters" xml:space="preserve">
     <value>BIN text cannot contain line breaks or control characters. Retry this item.</value>
   </data>
+  <data name="AiBrowserConsent" xml:space="preserve">
+    <value>Finish authorization in your browser, then return here.</value>
+  </data>
+  <data name="AiBrowserFailed" xml:space="preserve">
+    <value>Could not open the default browser.</value>
+  </data>
   <data name="AiCancelKeepCompleted" xml:space="preserve">
     <value>Cancel and keep completed items</value>
   </data>
   <data name="AiCharactersReceived" xml:space="preserve">
     <value> · {0} characters received this batch</value>
   </data>
+  <data name="AiCheckContinue" xml:space="preserve">
+    <value>Validate and continue</value>
+  </data>
+  <data name="AiCheckPreview" xml:space="preserve">
+    <value>Validate and preview</value>
+  </data>
+  <data name="AiCheckReply" xml:space="preserve">
+    <value>No valid translations found. Check the JSON, target language, achievement IDs and placeholders, then paste the full reply.</value>
+  </data>
+  <data name="AiChooseModel" xml:space="preserve">
+    <value>Enter a model ID or choose from the list</value>
+  </data>
+  <data name="AiClearProviderKey" xml:space="preserve">
+    <value>Clear this provider’s key</value>
+  </data>
+  <data name="AiClientMissing" xml:space="preserve">
+    <value>Standalone copilot.exe not found</value>
+  </data>
+  <data name="AiClientSetup" xml:space="preserve">
+    <value>Add standalone copilot.exe to PATH, sign in, then restart SATLI.</value>
+  </data>
   <data name="AiConnecting" xml:space="preserve">
     <value>Connecting to service</value>
   </data>
   <data name="AiConsentText" xml:space="preserve">
-    <value>The selected service will receive the game name, App ID, API IDs, and available texts in all languages. Charges may apply. Review generated translations before use.</value>
+    <value>Translation includes the game name, App ID, API IDs and text in all available languages. Model use may consume subscription credits or incur charges. Review translations before use.</value>
   </data>
   <data name="AiContextSummary" xml:space="preserve">
     <value>Target language: {0}; achievements: {1}; existing suggestions: {2}.
 </value>
   </data>
+  <data name="AiContinueWithPlan" xml:space="preserve">
+    <value>Continue with ChatGPT</value>
+  </data>
+  <data name="AiCopyManually" xml:space="preserve">
+    <value>Press Ctrl+C to copy</value>
+  </data>
+  <data name="AiCopyPrompt" xml:space="preserve">
+    <value>Copy prompt</value>
+  </data>
+  <data name="AiCustomHint" xml:space="preserve">
+    <value>Use a trusted HTTPS endpoint URL without credentials, query parameters or fragments.</value>
+  </data>
   <data name="AiElapsed" xml:space="preserve">
     <value>Elapsed: {0}</value>
+  </data>
+  <data name="AiEnterModel" xml:space="preserve">
+    <value>Enter a model ID</value>
+  </data>
+  <data name="AiFetchModels" xml:space="preserve">
+    <value>Get models</value>
+  </data>
+  <data name="AiFetchingModels" xml:space="preserve">
+    <value>Getting models…</value>
   </data>
   <data name="AiFillBlanks" xml:space="preserve">
     <value>Fill blanks</value>
@@ -121,6 +175,48 @@
   <data name="AiGenerationIncomplete" xml:space="preserve">
     <value>AI translation did not finish. Check AI settings, model permissions, and your connection. Saved drafts and suggestions were kept.</value>
   </data>
+  <data name="AiHintArk" xml:space="preserve">
+    <value>Enter an enabled model ID or inference endpoint ID.</value>
+  </data>
+  <data name="AiHintChutes" xml:space="preserve">
+    <value>Subscriptions cover personal interactions and occasional API use only. Check your plan limits.</value>
+  </data>
+  <data name="AiHintCopilot" xml:space="preserve">
+    <value>Install the standalone GitHub Copilot CLI and sign in. Verify the path below and use only a trusted client. The CLI uses its own account and network settings and may retain local sessions. The model can be auto.</value>
+  </data>
+  <data name="AiHintGo" xml:space="preserve">
+    <value>Use a Go plan key. Only {0} models are supported.</value>
+  </data>
+  <data name="AiHintInference" xml:space="preserve">
+    <value>Uses your inference credits. Additional usage may incur charges.</value>
+  </data>
+  <data name="AiHintMiMo" xml:space="preserve">
+    <value>Use the MiMo Token Plan key for this region. Check that your plan permits this use.</value>
+  </data>
+  <data name="AiHintMiniMax" xml:space="preserve">
+    <value>Subscription keys use your plan allowance. Regular API keys are billed by usage. Check your key type and models.</value>
+  </data>
+  <data name="AiHintOllama" xml:space="preserve">
+    <value>Uses your Ollama Cloud model allowance.</value>
+  </data>
+  <data name="AiHintPersonal" xml:space="preserve">
+    <value>For personal, noncommercial use within your subscription only.</value>
+  </data>
+  <data name="AiHintPlan" xml:space="preserve">
+    <value>Use your ChatGPT plan or credits. Sign in and choose a model available to this account.</value>
+  </data>
+  <data name="AiHintPoe" xml:space="preserve">
+    <value>Use Poe subscription points with a bot that supports text chat.</value>
+  </data>
+  <data name="AiHintSonar" xml:space="preserve">
+    <value>Enter a Sonar model ID. This service may search the web independently of the setting below.</value>
+  </data>
+  <data name="AiHintSpark" xml:space="preserve">
+    <value>Enter the API Password and model ID from the provider console.</value>
+  </data>
+  <data name="AiHintSynthetic" xml:space="preserve">
+    <value>Check whether the selected model is included in your plan.</value>
+  </data>
   <data name="AiItemsToGenerate" xml:space="preserve">
     <value>Items to generate: {0}.</value>
   </data>
@@ -130,17 +226,125 @@
   <data name="AiKeyEncryptionFailed" xml:space="preserve">
     <value>Could not encrypt the key. Settings were not saved. Check your Windows account.</value>
   </data>
+  <data name="AiKeyHint" xml:space="preserve">
+    <value>Use an API key that allows third-party apps. Standard and coding plans may exclude API credits.</value>
+  </data>
+  <data name="AiKeyPlaceholder" xml:space="preserve">
+    <value>Leave blank to keep the key for this endpoint</value>
+  </data>
+  <data name="AiLocalClient" xml:space="preserve">
+    <value>Local client</value>
+  </data>
+  <data name="AiLocalSignOutOnly" xml:space="preserve">
+    <value>Local tokens cleared. Remote revocation was not confirmed. Disconnect in your provider’s account settings.</value>
+  </data>
+  <data name="AiLocatingClient" xml:space="preserve">
+    <value>Looking for the local client…</value>
+  </data>
+  <data name="AiManageUsage" xml:space="preserve">
+    <value>Manage usage</value>
+  </data>
+  <data name="AiManualBatch" xml:space="preserve">
+    <value>Manual translation · {0}–{1} / {2}</value>
+  </data>
+  <data name="AiManualHelp" xml:space="preserve">
+    <value>Send the prompt to a chat app of your choice and paste the entire JSON reply below. SATLI won’t go online automatically or read your clipboard.</value>
+  </data>
+  <data name="AiManualMethod" xml:space="preserve">
+    <value>Copy to a chat app and paste the reply</value>
+  </data>
+  <data name="AiMethod" xml:space="preserve">
+    <value>Translation method</value>
+  </data>
+  <data name="AiModelCount" xml:space="preserve">
+    <value>Models found: {0}. Choose one that supports chat.</value>
+  </data>
+  <data name="AiModelId" xml:space="preserve">
+    <value>Model ID</value>
+  </data>
   <data name="AiModelNoValidResult" xml:space="preserve">
     <value>The service did not return a valid translation. Check the model, API, permissions, and quota.</value>
   </data>
-  <data name="AiModelTestFailed" xml:space="preserve">
-    <value>Test failed. Check the saved endpoint, model, API key, and network settings.</value>
+  <data name="AiModelReply" xml:space="preserve">
+    <value>Model reply</value>
   </data>
   <data name="AiModelTestPassed" xml:space="preserve">
-    <value>Model connection and structured output passed validation.</value>
+    <value>Connection and translation validated. Save any changes.</value>
+  </data>
+  <data name="AiNameArkBeijing" xml:space="preserve">
+    <value>Volcengine Ark · Beijing</value>
+  </data>
+  <data name="AiNameBailianBeijing" xml:space="preserve">
+    <value>Alibaba Cloud Model Studio · Beijing</value>
+  </data>
+  <data name="AiNameBailianSingapore" xml:space="preserve">
+    <value>Alibaba Cloud Model Studio · Singapore</value>
+  </data>
+  <data name="AiNameCustom" xml:space="preserve">
+    <value>Custom compatible API</value>
+  </data>
+  <data name="AiNameGlm" xml:space="preserve">
+    <value>Zhipu GLM</value>
+  </data>
+  <data name="AiNameHunyuan" xml:space="preserve">
+    <value>Tencent Hunyuan</value>
+  </data>
+  <data name="AiNameKimiChina" xml:space="preserve">
+    <value>Kimi · China</value>
+  </data>
+  <data name="AiNameKimiGlobal" xml:space="preserve">
+    <value>Kimi · Global</value>
+  </data>
+  <data name="AiNameMiMo" xml:space="preserve">
+    <value>Xiaomi MiMo</value>
+  </data>
+  <data name="AiNameMiMoAmsterdam" xml:space="preserve">
+    <value>Xiaomi MiMo Token Plan · Amsterdam</value>
+  </data>
+  <data name="AiNameMiMoChina" xml:space="preserve">
+    <value>Xiaomi MiMo Token Plan · China</value>
+  </data>
+  <data name="AiNameMiMoSingapore" xml:space="preserve">
+    <value>Xiaomi MiMo Token Plan · Singapore</value>
+  </data>
+  <data name="AiNameMiniMaxChina" xml:space="preserve">
+    <value>MiniMax · China</value>
+  </data>
+  <data name="AiNameMiniMaxGlobal" xml:space="preserve">
+    <value>MiniMax · Global</value>
+  </data>
+  <data name="AiNameModelScope" xml:space="preserve">
+    <value>ModelScope</value>
+  </data>
+  <data name="AiNameNanoApi" xml:space="preserve">
+    <value>NanoGPT · General API</value>
+  </data>
+  <data name="AiNameNanoSubscription" xml:space="preserve">
+    <value>NanoGPT · Subscription only</value>
+  </data>
+  <data name="AiNamePlan" xml:space="preserve">
+    <value>ChatGPT subscription</value>
+  </data>
+  <data name="AiNameQianfan" xml:space="preserve">
+    <value>Baidu Qianfan</value>
+  </data>
+  <data name="AiNameSiliconFlowChina" xml:space="preserve">
+    <value>SiliconFlow · China</value>
+  </data>
+  <data name="AiNameSiliconFlowGlobal" xml:space="preserve">
+    <value>SiliconFlow · Global</value>
+  </data>
+  <data name="AiNameSpark" xml:space="preserve">
+    <value>iFlytek Spark · v1</value>
+  </data>
+  <data name="AiNameStepFun" xml:space="preserve">
+    <value>StepFun</value>
+  </data>
+  <data name="AiNoModels" xml:space="preserve">
+    <value>No models available. Check account permissions.</value>
   </data>
   <data name="AiNoSavedKey" xml:space="preserve">
-    <value>No key is saved.</value>
+    <value>No key saved here. Keys are encrypted separately per service. Re-enter the key if you change the endpoint or protocol.</value>
   </data>
   <data name="AiNoVerifiedSources" xml:space="preserve">
     <value>The service did not return any verifiable sources.</value>
@@ -148,11 +352,47 @@
   <data name="AiOnlyMissingProposals" xml:space="preserve">
     <value>Generate only for items without valid suggestions</value>
   </data>
+  <data name="AiOperationCancelled" xml:space="preserve">
+    <value>Operation cancelled or timed out.</value>
+  </data>
+  <data name="AiPasteReply" xml:space="preserve">
+    <value>Paste the full reply for this batch</value>
+  </data>
+  <data name="AiPlanAccount" xml:space="preserve">
+    <value>Subscription account</value>
+  </data>
+  <data name="AiPlanConnected" xml:space="preserve">
+    <value>Subscription connected</value>
+  </data>
+  <data name="AiPlanFailed" xml:space="preserve">
+    <value>Check your connection and plan permissions, or sign in again.</value>
+  </data>
+  <data name="AiPlanNotice" xml:space="preserve">
+    <value>After you save, suggestions will use this account’s plan allowance or credits. Manage usage in your provider’s account settings.</value>
+  </data>
+  <data name="AiPreparePrompt" xml:space="preserve">
+    <value>Prepare prompt</value>
+  </data>
   <data name="AiProgressValidated" xml:space="preserve">
     <value>Validated {0}/{1}; failed: {2}.</value>
   </data>
+  <data name="AiPromptAndSource" xml:space="preserve">
+    <value>Prompt and original achievements</value>
+  </data>
+  <data name="AiPromptCopied" xml:space="preserve">
+    <value>Copied</value>
+  </data>
   <data name="AiProposalTooLarge" xml:space="preserve">
     <value>The saved suggestions are too large.</value>
+  </data>
+  <data name="AiProvider" xml:space="preserve">
+    <value>Provider</value>
+  </data>
+  <data name="AiProviderFailed" xml:space="preserve">
+    <value>Check your key and permissions. If the service has no model list, enter a model ID manually.</value>
+  </data>
+  <data name="AiReadingAccounts" xml:space="preserve">
+    <value>Loading accounts…</value>
   </data>
   <data name="AiReasoningSummary" xml:space="preserve">
     <value>Reasoning or summary provided by the service</value>
@@ -170,17 +410,98 @@ Select AI translation again to retry missing items.</value>
   <data name="AiReviewTitle" xml:space="preserve">
     <value>Review AI suggestions</value>
   </data>
+  <data name="AiSelectChatModel" xml:space="preserve">
+    <value>Choose a chat model</value>
+  </data>
+  <data name="AiSendDirect" xml:space="preserve">
+    <value>Send directly to {0} · {1}</value>
+  </data>
+  <data name="AiSettingsNotice" xml:space="preserve">
+    <value>Testing uses the values shown here. Save them to use them in the editor. Tests, translations and searches may use subscription credits or incur charges. Translation sends game details and multilingual achievement text. Review the results before use.</value>
+  </data>
   <data name="AiSettingsSaveFailed" xml:space="preserve">
     <value>Could not save AI settings. Try again.</value>
   </data>
   <data name="AiSettingsSaved" xml:space="preserve">
     <value>AI settings saved.</value>
   </data>
+  <data name="AiSignInAgain" xml:space="preserve">
+    <value>Sign in again and grant access to your subscription.</value>
+  </data>
+  <data name="AiSignInRequired" xml:space="preserve">
+    <value>Sign in to your subscription account first.</value>
+  </data>
+  <data name="AiSignInSelect" xml:space="preserve">
+    <value>Sign in and get models to choose one</value>
+  </data>
+  <data name="AiSignOut" xml:space="preserve">
+    <value>Sign out</value>
+  </data>
+  <data name="AiSignedOut" xml:space="preserve">
+    <value>Signed out.</value>
+  </data>
+  <data name="AiSignedOutSuffix" xml:space="preserve">
+    <value> (signed out)</value>
+  </data>
+  <data name="AiSigningOut" xml:space="preserve">
+    <value>Signing out…</value>
+  </data>
   <data name="AiSourceWebsites" xml:space="preserve">
     <value>Reference websites</value>
   </data>
+  <data name="AiStageConnected" xml:space="preserve">
+    <value>Connected. Waiting for results</value>
+  </data>
+  <data name="AiStageProcessing" xml:space="preserve">
+    <value>Request received and processing</value>
+  </data>
+  <data name="AiStageReasoning" xml:space="preserve">
+    <value>Reasoning (text from service)</value>
+  </data>
+  <data name="AiStageReasoningReceived" xml:space="preserve">
+    <value>Reasoning text or summary received from service</value>
+  </data>
+  <data name="AiStageRetryBasic" xml:space="preserve">
+    <value>Optional features unavailable. Retrying in basic mode</value>
+  </data>
+  <data name="AiStageRetryJson" xml:space="preserve">
+    <value>Trying JSON object mode</value>
+  </data>
+  <data name="AiStageRetryWithoutSummary" xml:space="preserve">
+    <value>Optional parameters rejected. Retrying without a summary</value>
+  </data>
+  <data name="AiStageSearchComplete" xml:space="preserve">
+    <value>Search complete</value>
+  </data>
+  <data name="AiStageSearchResults" xml:space="preserve">
+    <value>Search results received</value>
+  </data>
+  <data name="AiStageSearching" xml:space="preserve">
+    <value>Searching for sources</value>
+  </data>
+  <data name="AiStageSubmitting" xml:space="preserve">
+    <value>Submitting batch ({0}/{1} processed)</value>
+  </data>
+  <data name="AiStageSummarizing" xml:space="preserve">
+    <value>Reasoning (summary from service)</value>
+  </data>
+  <data name="AiStageTranslating" xml:space="preserve">
+    <value>Generating translations</value>
+  </data>
+  <data name="AiStageValidating" xml:space="preserve">
+    <value>Validating results</value>
+  </data>
+  <data name="AiStageWaitingForClient" xml:space="preserve">
+    <value>Waiting for translations from GitHub Copilot CLI</value>
+  </data>
+  <data name="AiStageWaitingForReply" xml:space="preserve">
+    <value>Waiting for a complete reply without streaming</value>
+  </data>
+  <data name="AiStageWaitingToRetry" xml:space="preserve">
+    <value>Service busy or rate limited. Waiting to retry</value>
+  </data>
   <data name="AiStoredEncryptedKey" xml:space="preserve">
-    <value>The key is encrypted on this device. Use Clear key to remove it.</value>
+    <value>The saved key for this endpoint is encrypted for the current Windows user.</value>
   </data>
   <data name="AiSuggestionEntry" xml:space="preserve">
     <value>{0}
@@ -192,7 +513,13 @@ Description: {3} → {4}</value>
 </value>
   </data>
   <data name="AiTestOffline" xml:space="preserve">
-    <value>AI services cannot be tested in offline mode.</value>
+    <value>AI services are unavailable offline.</value>
+  </data>
+  <data name="AiTestService" xml:space="preserve">
+    <value>Test model (calls service)</value>
+  </data>
+  <data name="AiTestingModel" xml:space="preserve">
+    <value>Testing model…</value>
   </data>
   <data name="AiViewSuggestions" xml:space="preserve">
     <value>View suggestions</value>
@@ -200,14 +527,11 @@ Description: {3} → {4}</value>
   <data name="AiWaitingForReasoning" xml:space="preserve">
     <value>Waiting for reasoning text or a summary. Not all APIs or models provide one.</value>
   </data>
-  <data name="AllowWebLookupForTerminologyResponsesAnthropic" xml:space="preserve">
-    <value>Allow web lookup for terminology (Responses / Anthropic)</value>
+  <data name="AiWebSearch" xml:space="preserve">
+    <value>Allow web searches for terminology when supported by the service and model</value>
   </data>
   <data name="AlreadyUpToDate" xml:space="preserve">
     <value>You are already on the latest version, v{0}.</value>
-  </data>
-  <data name="AnthropicMessagesCompatibleAPI" xml:space="preserve">
-    <value>Anthropic Messages / Compatible API</value>
   </data>
   <data name="AppLanguage" xml:space="preserve">
     <value>Display language</value>
@@ -413,9 +737,6 @@ Description: {3} → {4}</value>
   <data name="Clear" xml:space="preserve">
     <value>Clear</value>
   </data>
-  <data name="ClearKey" xml:space="preserve">
-    <value>Clear key</value>
-  </data>
   <data name="ClearLogs" xml:space="preserve">
     <value>Clear logs</value>
   </data>
@@ -505,9 +826,6 @@ Description: {3} → {4}</value>
   </data>
   <data name="ConnectToUpdateService" xml:space="preserve">
     <value>Update service connection</value>
-  </data>
-  <data name="ConnectToYourChosenProviderOrA" xml:space="preserve">
-    <value>Connect to your chosen provider or a compatible API.</value>
   </data>
   <data name="Connection" xml:space="preserve">
     <value>Connection</value>
@@ -600,7 +918,7 @@ Description: {3} → {4}</value>
     <value>Detailed</value>
   </data>
   <data name="DetailedLogsHelp" xml:space="preserve">
-    <value>Adds app IDs, game names, languages, counts, filenames, project and AI result summaries, resource events, per-item events, timings, and exception types to standard logs. AI keys and request or response bodies are not logged.</value>
+    <value>Adds app IDs, game names, languages, counts, filenames, project and AI result summaries, resource events, per-item events, timings, and exception types to standard logs. AI keys, credentials and request or response bodies are not logged.</value>
   </data>
   <data name="DetectAutomatically" xml:space="preserve">
     <value>Detect automatically</value>
@@ -1113,9 +1431,6 @@ Manual translations are kept only for identical API IDs. Review any entries whos
   <data name="Later" xml:space="preserve">
     <value>Later</value>
   </data>
-  <data name="LeaveBlankToKeepTheSavedKey" xml:space="preserve">
-    <value>Leave blank to keep the saved key</value>
-  </data>
   <data name="LegacyBinLocked" xml:space="preserve">
     <value>BIN installation is locked. To use it, enable Legacy installation under Settings → Display translations in Steam.</value>
   </data>
@@ -1600,7 +1915,7 @@ Manual translations are kept only for identical API IDs. Review any entries whos
     <value>Could not read logs: {0}</value>
   </data>
   <data name="LogsStartupSettingsScansCacheInstallsRestores" xml:space="preserve">
-    <value>Logs startup, settings, scans, cache, installs, restores, local edits, drafts, revisions, exports, Steam and Millennium status, network, updates, GitHub forms, and errors. Credentials and achievement-file contents are not logged.</value>
+    <value>Logs startup, settings, scans, cache, installs, restores, local edits, draft saves and deletions, revisions, exports, Steam and Millennium status, network, updates, GitHub forms, and errors. Credentials and achievement-file contents are not logged.</value>
   </data>
   <data name="MITLicense" xml:space="preserve">
     <value>MIT License</value>
@@ -1711,12 +2026,6 @@ The legacy bridge has records for {0} game(s). Removing the package keeps those 
   </data>
   <data name="MissingSubmissionAttachmentPath" xml:space="preserve">
     <value>The submission attachment path is empty.</value>
-  </data>
-  <data name="Model" xml:space="preserve">
-    <value>Model</value>
-  </data>
-  <data name="ModelIDProvidedByTheService" xml:space="preserve">
-    <value>Model ID provided by the service</value>
   </data>
   <data name="More" xml:space="preserve">
     <value>More</value>
@@ -1889,9 +2198,6 @@ The legacy bridge has records for {0} game(s). Removing the package keeps those 
   <data name="OnlineTranslations" xml:space="preserve">
     <value>Online translations</value>
   </data>
-  <data name="OnlyTheCurrentWindowsUserCanDecrypt" xml:space="preserve">
-    <value>Only the current Windows user can decrypt this key. Enter it again if you change the endpoint or API type.</value>
-  </data>
   <data name="Open" xml:space="preserve">
     <value>Open</value>
   </data>
@@ -1900,9 +2206,6 @@ The legacy bridge has records for {0} game(s). Removing the package keeps those 
   </data>
   <data name="OpenAGitHubIssueOrEmailSATLI" xml:space="preserve">
     <value>Open a GitHub issue or email SATLI.support@proton.me.</value>
-  </data>
-  <data name="OpenAIChatCompletionsCompatibleAPI" xml:space="preserve">
-    <value>OpenAI Chat Completions / Compatible API</value>
   </data>
   <data name="OpenATranslationRequest" xml:space="preserve">
     <value>Open a translation request</value>
@@ -2027,6 +2330,30 @@ The legacy bridge has records for {0} game(s). Removing the package keeps those 
   <data name="ProcessingGameAppId" xml:space="preserve">
     <value>Processing App ID {0}…</value>
   </data>
+  <data name="ProjectConfirmDeleteDraft" xml:space="preserve">
+    <value>Delete translation and record?</value>
+  </data>
+  <data name="ProjectConfirmDeleteRecord" xml:space="preserve">
+    <value>Delete record?</value>
+  </data>
+  <data name="ProjectDeleteCancelled" xml:space="preserve">
+    <value>Deletion cancelled.</value>
+  </data>
+  <data name="ProjectDeleteDraft" xml:space="preserve">
+    <value>Delete translation and record</value>
+  </data>
+  <data name="ProjectDeleteRecord" xml:space="preserve">
+    <value>Delete record</value>
+  </data>
+  <data name="ProjectDraftChanged" xml:space="preserve">
+    <value>The draft has changed. Review it before deleting it.</value>
+  </data>
+  <data name="ProjectDraftLink" xml:space="preserve">
+    <value>Deletion stopped because the draft path contains a link or reparse point.</value>
+  </data>
+  <data name="ProjectDraftNotFound" xml:space="preserve">
+    <value>Draft not found. Check the data folder.</value>
+  </data>
   <data name="ProjectEditable" xml:space="preserve">
     <value>Editable</value>
   </data>
@@ -2038,6 +2365,30 @@ The legacy bridge has records for {0} game(s). Removing the package keeps those 
   </data>
   <data name="ProjectMissingSource" xml:space="preserve">
     <value>Source needed</value>
+  </data>
+  <data name="ProjectNoMatches" xml:space="preserve">
+    <value>No matching drafts. Try another search or clear the search box.</value>
+  </data>
+  <data name="ProjectRecycleAction" xml:space="preserve">
+    <value>Move to Recycle Bin</value>
+  </data>
+  <data name="ProjectRecycleDraft" xml:space="preserve">
+    <value>The original text, translation, and history of this draft will move to the Recycle Bin.</value>
+  </data>
+  <data name="ProjectRecycleExclusions" xml:space="preserve">
+    <value>Other drafts, pending AI suggestions, imported and exported files, and installed translations will be kept.</value>
+  </data>
+  <data name="ProjectRecycleFailed" xml:space="preserve">
+    <value>Could not move the draft to the Recycle Bin. Check folder permissions and whether the file is in use, then try again.</value>
+  </data>
+  <data name="ProjectRecyclePending" xml:space="preserve">
+    <value>This record awaiting source text will move to the Recycle Bin.</value>
+  </data>
+  <data name="ProjectRecycled" xml:space="preserve">
+    <value>Moved the draft for “{0}” to the Recycle Bin. Restore {1} to recover it.</value>
+  </data>
+  <data name="ProjectRecycling" xml:space="preserve">
+    <value>Moving to the Recycle Bin…</value>
   </data>
   <data name="ProjectSavedAt" xml:space="preserve">
     <value>Saved {0:g}</value>
@@ -2181,9 +2532,6 @@ Review translations before use. The public list may omit hidden or unpublished a
   </data>
   <data name="RequestedTargetLanguages" xml:space="preserve">
     <value>Requested translation languages</value>
-  </data>
-  <data name="RequestsAndSearchesMayIncurChargesOnly" xml:space="preserve">
-    <value>Requests and searches may incur charges. Only game information and multilingual achievement text are sent to the selected service. Review generated translations before use.</value>
   </data>
   <data name="Rescan" xml:space="preserve">
     <value>Rescan</value>
@@ -2742,9 +3090,6 @@ Summary: {1}
   </data>
   <data name="TargetRevision" xml:space="preserve">
     <value>Target revision {0}</value>
-  </data>
-  <data name="TestModelCallsTheAPI" xml:space="preserve">
-    <value>Test model (calls the API)</value>
   </data>
   <data name="TestNetworkConnection" xml:space="preserve">
     <value>Test network connection</value>
