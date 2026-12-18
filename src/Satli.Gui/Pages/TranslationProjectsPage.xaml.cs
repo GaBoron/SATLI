@@ -65,6 +65,9 @@ public sealed partial class TranslationProjectsPage : Page
         var items = _projects.Where(item => item.Name.Contains(query, StringComparison.CurrentCultureIgnoreCase)
             || item.Project.AppId.Contains(query, StringComparison.Ordinal)).ToArray();
         ProjectsList.ItemsSource = items;
+        EmptyText.Text = _projects.Count == 0
+            ? "还没有译文草稿。可导入 JSON，或从公开数据新建。"
+            : "没有匹配的草稿。请更换搜索词或清空搜索框。";
         EmptyText.Visibility = items.Length == 0 ? Visibility.Visible : Visibility.Collapsed;
     }
 
@@ -223,6 +226,78 @@ public sealed partial class TranslationProjectsPage : Page
         });
     }
 
+    private async Task<bool> ConfirmDeleteAsync(TranslationProjectItem item)
+    {
+        var scope = item.Project.IsReady ? "这份草稿的原文、译文和制作记录" : "这条待补充来源的记录";
+        var dialog = new ContentDialog
+        {
+            XamlRoot = XamlRoot,
+            Title = $"{item.DeleteLabel}？",
+            Content = new TextBlock
+            {
+                Text = $"{item.Name}\n{item.Identity}\n{item.Saved}\n\n"
+                    + $"将把{scope}移入回收站。其他草稿、AI 待审结果、导入和导出的文件以及已安装的译文都会保留。",
+                TextWrapping = TextWrapping.Wrap,
+            },
+            PrimaryButtonText = "移入回收站",
+            CloseButtonText = "取消",
+            DefaultButton = ContentDialogButton.Close,
+        };
+        return await dialog.ShowAsync() == ContentDialogResult.Primary;
+    }
+
+    private async void Delete_Click(object sender, RoutedEventArgs e)
+    {
+        if (_operation is not null || sender is not FrameworkElement { Tag: TranslationProjectItem item }) return;
+        using var cancellation = new CancellationTokenSource();
+        _operation = cancellation;
+        try
+        {
+            await App.Logs.WriteAsync("信息", "翻译制作", "请求删除草稿记录。");
+            cancellation.Token.ThrowIfCancellationRequested();
+            if (!await ConfirmDeleteAsync(item))
+            {
+                await App.Logs.WriteAsync("信息", "翻译制作", "已取消删除草稿记录。");
+                return;
+            }
+
+            Busy.Visibility = Visibility.Visible;
+            StatusText.Text = "正在移入回收站…";
+            var fileName = $"{item.Project.Id:N}.json";
+            await App.Logs.WriteAsync("详细", "翻译制作",
+                $"删除草稿。App ID={item.Project.AppId}；文件={fileName}。", detailed: true);
+            await TranslationProjectService.Store().DeleteAsync(item.Project, cancellation.Token);
+            _projects = _projects.Where(other => other.Project.Id != item.Project.Id).ToArray();
+            ApplySearch();
+            StatusText.Text = $"已将「{item.Name}」的草稿移入回收站。如需恢复，请还原 {fileName}。";
+            await App.Logs.WriteAsync("信息", "翻译制作", "草稿记录已移入回收站。");
+        }
+        catch (OperationCanceledException)
+        {
+            StatusText.Text = "已取消删除。";
+            await App.Logs.WriteAsync("信息", "翻译制作", "已取消删除草稿记录。");
+        }
+        catch (Exception exception)
+        {
+            await App.Logs.WriteAsync("警告", "翻译制作", $"删除草稿记录失败，异常类型={exception.GetType().Name}。");
+            await App.Logs.WriteAsync("调试", "翻译制作", exception.StackTrace ?? "", debug: true);
+            if (exception is FileNotFoundException or DirectoryNotFoundException or InvalidDataException)
+                await RefreshAsync();
+            StatusText.Text = exception switch
+            {
+                FileNotFoundException or DirectoryNotFoundException => "找不到这份草稿，请检查数据目录。",
+                InvalidDataException => exception.Message,
+                Satli.Core.PreflightException => "草稿路径包含链接或重解析点，已停止删除。",
+                _ => "无法将草稿移入回收站。请检查文件占用和目录权限后重试。",
+            };
+        }
+        finally
+        {
+            Busy.Visibility = Visibility.Collapsed;
+            _operation = null;
+        }
+    }
+
     private static string? PickJson() => NativeFilePickerService.PickOpenFile(App.WindowHandle,
         "导入翻译 JSON", ("翻译 JSON", "*.json"));
 
@@ -250,10 +325,10 @@ public sealed partial class TranslationProjectsPage : Page
         }
         finally
         {
-            _operation = null;
             foreach (var control in CreationForm.Children.OfType<Control>()) control.IsEnabled = true;
             Busy.Visibility = CancelButton.Visibility = Visibility.Collapsed;
             await RefreshAsync();
+            _operation = null;
         }
     }
 }

@@ -21,7 +21,7 @@
         <StackPanel Grid.Row="2" Spacing="8">
             <ProgressBar x:Name="Busy" IsIndeterminate="True" Visibility="Collapsed"/>
             <Button x:Name="CancelButton" Content="取消获取" Click="Cancel_Click" Visibility="Collapsed"/>
-            <TextBlock x:Name="StatusText" TextWrapping="Wrap"/>
+            <TextBlock x:Name="StatusText" TextWrapping="Wrap" IsTextSelectionEnabled="True"/>
         </StackPanel>
         <Grid Grid.Row="3">
             <ListView x:Name="ProjectsList" SelectionMode="Single" IsDoubleTapEnabled="True" DoubleTapped="Projects_DoubleTapped">
@@ -53,6 +53,10 @@
                                         <Button.Flyout>
                                             <MenuFlyout>
                                                 <MenuFlyoutItem Text="用 JSON 更新来源" Tag="{x:Bind}" Click="UpdateSource_Click"/>
+                                                <MenuFlyoutSeparator/>
+                                                <MenuFlyoutItem Text="{x:Bind DeleteLabel}" Tag="{x:Bind}" Click="Delete_Click">
+                                                    <MenuFlyoutItem.Icon><SymbolIcon Symbol="Delete"/></MenuFlyoutItem.Icon>
+                                                </MenuFlyoutItem>
                                             </MenuFlyout>
                                         </Button.Flyout>
                                     </Button>
@@ -62,7 +66,7 @@
                     </DataTemplate>
                 </ListView.ItemTemplate>
             </ListView>
-            <TextBlock x:Name="EmptyText" Text="还没有译文草稿。可导入 JSON，或从公开数据新建。" TextWrapping="Wrap" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Visibility="Collapsed"/>
+            <TextBlock x:Name="EmptyText" TextWrapping="Wrap" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Visibility="Collapsed"/>
         </Grid>
     </Grid>
 </Page>
