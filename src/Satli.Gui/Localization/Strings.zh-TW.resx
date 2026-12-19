@@ -900,13 +900,13 @@
     <value>深色</value>
   </data>
   <data name="DebugLogsHelp" xml:space="preserve">
-    <value>包含詳細記錄，並記錄引數、CLI 事件摘要、標準錯誤、耗時、完整路徑、異常堆疊和執行環境；不記錄譯文正文，重啟後自動恢復為「詳細」。</value>
+    <value>包含完整路徑、執行環境和例外堆疊。重新啟動後恢復為「詳細」。</value>
   </data>
   <data name="DebugThisSession" xml:space="preserve">
     <value>除錯（本次）</value>
   </data>
   <data name="DeleteExpiredLogsAtStartupAndWhen" xml:space="preserve">
-    <value>啟動和設定變更時自動清理超過期限的記錄。</value>
+    <value>啟動或變更設定時清理過期記錄。</value>
   </data>
   <data name="DeselectAll" xml:space="preserve">
     <value>取消全選</value>
@@ -918,7 +918,7 @@
     <value>詳細</value>
   </data>
   <data name="DetailedLogsHelp" xml:space="preserve">
-    <value>包含基礎記錄，並增加 App ID、遊戲名、語言、數量、檔名、工程與 AI 生成結果摘要、介面資源載入結果、逐項事件、後臺預載入與並行準備耗時和異常型別；不記錄 AI 金鑰、授權憑證、請求或回覆正文。</value>
+    <value>另記錄遊戲名稱、檔名和各步驟的處理結果。</value>
   </data>
   <data name="DetectAutomatically" xml:space="preserve">
     <value>自動檢測</value>
@@ -1899,9 +1899,6 @@
   <data name="LocallyImportedTranslation" xml:space="preserve">
     <value>本地匯入譯本</value>
   </data>
-  <data name="LogKeyActionsAndResultsCancellationsWarnings" xml:space="preserve">
-    <value>記錄各功能的關鍵開始與結果、使用者取消、警告和錯誤摘要，適合日常使用。</value>
-  </data>
   <data name="Logs" xml:space="preserve">
     <value>記錄</value>
   </data>
@@ -1914,8 +1911,8 @@
   <data name="LogsReadFailed" xml:space="preserve">
     <value>無法讀取記錄：{0}</value>
   </data>
-  <data name="LogsStartupSettingsScansCacheInstallsRestores" xml:space="preserve">
-    <value>記錄啟動與設定、掃描與快取、安裝與恢復、本地編輯、草稿儲存與刪除、修訂、BIN/ZIP/JSON 匯出、Steam 程序保護與啟動檢查、Millennium 暫停與恢復、網路與更新、GitHub 表單和異常；不記錄憑據或成就檔案正文。</value>
+  <data name="LoggingPrivacyHelp" xml:space="preserve">
+    <value>用於排查問題，不記錄憑證、成就原文和譯文。</value>
   </data>
   <data name="MITLicense" xml:space="preserve">
     <value>MIT 許可證</value>
@@ -2783,7 +2780,7 @@
     <value>基礎</value>
   </data>
   <data name="StandardLogsHelp" xml:space="preserve">
-    <value>記錄各功能的關鍵開始與結果、使用者取消、警告和錯誤摘要，包括匯出和傳送前的 JSON 驗證、本地譯文傳送、Millennium 與 lite 安裝、舊方式安裝開關、舊橋遷移、連線及請求結果；不記錄譯文正文。</value>
+    <value>記錄操作結果、取消、警告和錯誤。</value>
   </data>
   <data name="SteamAchievementSchema" xml:space="preserve">
     <value>Steam 成就 schema</value>
@@ -3395,7 +3392,7 @@
     <value>記錄自動換行</value>
   </data>
   <data name="WrapLongLogEntriesToFitThe" xml:space="preserve">
-    <value>根據視窗寬度換行顯示較長的記錄內容。</value>
+    <value>依視窗寬度換行。</value>
   </data>
   <data name="WriteActivityLogs" xml:space="preserve">
     <value>記錄執行記錄</value>

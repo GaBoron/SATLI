@@ -202,7 +202,7 @@
                         </Grid.ColumnDefinitions>
                         <StackPanel VerticalAlignment="Center" Spacing="3">
                             <TextBlock Text="{i18n:Loc Key=WriteActivityLogs}" Style="{StaticResource BodyStrongTextBlockStyle}" />
-                            <TextBlock Text="{i18n:Loc Key=LogsStartupSettingsScansCacheInstallsRestores}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextWrapping="Wrap" />
+                            <TextBlock Text="{i18n:Loc Key=LoggingPrivacyHelp}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextWrapping="Wrap" />
                         </StackPanel>
                         <StackPanel Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Right" Spacing="8">
                             <TextBlock x:Name="LoggingStateText" Style="{StaticResource SettingsToggleStateTextStyle}" />
@@ -224,7 +224,7 @@
                             <TextBlock Text="{i18n:Loc Key=DetailLevel}" Style="{StaticResource BodyStrongTextBlockStyle}" />
                             <TextBlock
                                 x:Name="LogLevelDescriptionText"
-                                Text="{i18n:Loc Key=LogKeyActionsAndResultsCancellationsWarnings}"
+                                Text="{i18n:Loc Key=StandardLogsHelp}"
                                 Foreground="{ThemeResource TextFillColorSecondaryBrush}"
                                 TextWrapping="Wrap" />
                         </StackPanel>

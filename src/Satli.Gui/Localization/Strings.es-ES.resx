@@ -900,13 +900,13 @@ Descripción: {3} → {4}</value>
     <value>Oscuro</value>
   </data>
   <data name="DebugLogsHelp" xml:space="preserve">
-    <value>Añade argumentos, resúmenes de eventos de la CLI, errores estándar, tiempos, rutas completas, trazas de pila y datos del entorno. No registra el texto de las traducciones. Vuelve al nivel Detallado al reiniciar.</value>
+    <value>Incluye rutas completas, datos del sistema y trazas de pila. Vuelve a Detallado al reiniciar.</value>
   </data>
   <data name="DebugThisSession" xml:space="preserve">
     <value>Depuración (esta sesión)</value>
   </data>
   <data name="DeleteExpiredLogsAtStartupAndWhen" xml:space="preserve">
-    <value>Elimina los registros caducados al iniciar la aplicación y al cambiar los ajustes.</value>
+    <value>Borra registros caducados al iniciar o cambiar ajustes.</value>
   </data>
   <data name="DeselectAll" xml:space="preserve">
     <value>Deseleccionar todo</value>
@@ -918,7 +918,7 @@ Descripción: {3} → {4}</value>
     <value>Detallado</value>
   </data>
   <data name="DetailedLogsHelp" xml:space="preserve">
-    <value>Añade a los registros estándar los App ID, nombres de juegos, idiomas, recuentos, nombres de archivo, resúmenes de proyectos y resultados de IA, eventos de recursos e individuales, tiempos y tipos de error. No registra claves de IA, credenciales ni el contenido de las solicitudes o respuestas.</value>
+    <value>Añade nombres de juegos y archivos y el resultado de cada paso.</value>
   </data>
   <data name="DetectAutomatically" xml:space="preserve">
     <value>Detectar automáticamente</value>
@@ -1899,9 +1899,6 @@ Las traducciones manuales se conservan solo para los ID de API idénticos. Revis
   <data name="LocallyImportedTranslation" xml:space="preserve">
     <value>Traducción importada localmente</value>
   </data>
-  <data name="LogKeyActionsAndResultsCancellationsWarnings" xml:space="preserve">
-    <value>Registra las acciones principales, sus resultados, las cancelaciones, los avisos y los resúmenes de errores. Recomendado para el uso diario.</value>
-  </data>
   <data name="Logs" xml:space="preserve">
     <value>Registros</value>
   </data>
@@ -1914,8 +1911,8 @@ Las traducciones manuales se conservan solo para los ID de API idénticos. Revis
   <data name="LogsReadFailed" xml:space="preserve">
     <value>No se han podido leer los registros: {0}</value>
   </data>
-  <data name="LogsStartupSettingsScansCacheInstallsRestores" xml:space="preserve">
-    <value>Registra el inicio, la configuración, los análisis, la caché, las instalaciones, las restauraciones, las ediciones locales, el guardado y la eliminación de borradores, las revisiones, las exportaciones, el estado de Steam y Millennium, la red, las actualizaciones, los formularios de GitHub y los errores. No registra las credenciales ni el contenido de los archivos de logros.</value>
+  <data name="LoggingPrivacyHelp" xml:space="preserve">
+    <value>Ayuda a diagnosticar problemas. Excluye credenciales, textos de logros y traducciones.</value>
   </data>
   <data name="MITLicense" xml:space="preserve">
     <value>Licencia MIT</value>
@@ -2783,7 +2780,7 @@ Revisa las traducciones antes de usarlas. Puede que la lista pública no incluya
     <value>Estándar</value>
   </data>
   <data name="StandardLogsHelp" xml:space="preserve">
-    <value>Registra las acciones importantes, sus resultados, las cancelaciones, los avisos y los errores, incluida la validación de JSON, las transferencias de traducciones locales, la configuración de lite, la instalación mediante el método antiguo y los resultados de conexión. No registra el texto de las traducciones.</value>
+    <value>Registra acciones clave, resultados, cancelaciones, avisos y errores.</value>
   </data>
   <data name="SteamAchievementSchema" xml:space="preserve">
     <value>Esquema de logros de Steam</value>
@@ -3395,7 +3392,7 @@ Resumen: {1}
     <value>Ajustar las líneas del registro</value>
   </data>
   <data name="WrapLongLogEntriesToFitThe" xml:space="preserve">
-    <value>Ajusta las entradas largas del registro al ancho de la ventana.</value>
+    <value>Ajusta las líneas al ancho de la ventana.</value>
   </data>
   <data name="WriteActivityLogs" xml:space="preserve">
     <value>Guardar registros de actividad</value>

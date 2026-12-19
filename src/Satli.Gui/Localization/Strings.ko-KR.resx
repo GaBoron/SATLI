@@ -900,13 +900,13 @@
     <value>어둡게</value>
   </data>
   <data name="DebugLogsHelp" xml:space="preserve">
-    <value>인수, CLI 이벤트 요약, 표준 오류, 소요 시간, 전체 경로, 스택 추적 및 환경 정보를 추가로 기록합니다. 번역 본문은 기록하지 않습니다. 다시 시작하면 ‘상세’로 돌아갑니다.</value>
+    <value>전체 경로, 실행 환경, 스택 추적이 포함됩니다. 재시작하면 ‘상세’로 돌아갑니다.</value>
   </data>
   <data name="DebugThisSession" xml:space="preserve">
     <value>디버그(이번 세션)</value>
   </data>
   <data name="DeleteExpiredLogsAtStartupAndWhen" xml:space="preserve">
-    <value>앱을 시작하거나 설정을 변경할 때 보관 기간이 지난 로그를 삭제합니다.</value>
+    <value>시작하거나 설정을 변경할 때 오래된 로그를 삭제합니다.</value>
   </data>
   <data name="DeselectAll" xml:space="preserve">
     <value>모두 선택 해제</value>
@@ -918,7 +918,7 @@
     <value>상세</value>
   </data>
   <data name="DetailedLogsHelp" xml:space="preserve">
-    <value>기본 로그 외에 App ID, 게임 이름, 언어, 개수, 파일 이름, 프로젝트 및 AI 결과 요약, 리소스 로드 이벤트, 항목별 이벤트, 소요 시간 및 예외 유형을 기록합니다. AI 키, 인증 정보, 요청 및 응답 본문은 기록하지 않습니다.</value>
+    <value>게임 이름, 파일 이름, 단계별 결과도 기록합니다.</value>
   </data>
   <data name="DetectAutomatically" xml:space="preserve">
     <value>자동 감지</value>
@@ -1899,9 +1899,6 @@ API ID가 정확히 일치하는 항목에만 수동 번역을 유지합니다. 
   <data name="LocallyImportedTranslation" xml:space="preserve">
     <value>로컬에서 가져온 번역</value>
   </data>
-  <data name="LogKeyActionsAndResultsCancellationsWarnings" xml:space="preserve">
-    <value>주요 작업과 결과, 취소, 경고, 오류 요약을 기록합니다. 일반적인 사용에 권장됩니다.</value>
-  </data>
   <data name="Logs" xml:space="preserve">
     <value>로그</value>
   </data>
@@ -1914,8 +1911,8 @@ API ID가 정확히 일치하는 항목에만 수동 번역을 유지합니다. 
   <data name="LogsReadFailed" xml:space="preserve">
     <value>로그를 읽을 수 없습니다: {0}</value>
   </data>
-  <data name="LogsStartupSettingsScansCacheInstallsRestores" xml:space="preserve">
-    <value>시작, 설정, 검색, 캐시, 설치, 복원, 로컬 편집, 초안 저장 및 삭제, 리비전, 내보내기, Steam 및 Millennium 상태, 네트워크, 업데이트, GitHub 양식 및 오류를 기록합니다. 인증 정보와 도전 과제 파일 내용은 기록하지 않습니다.</value>
+  <data name="LoggingPrivacyHelp" xml:space="preserve">
+    <value>문제 진단에 사용합니다. 인증 정보, 도전 과제 본문, 번역문은 기록하지 않습니다.</value>
   </data>
   <data name="MITLicense" xml:space="preserve">
     <value>MIT 라이선스</value>
@@ -2783,7 +2780,7 @@ API ID가 정확히 일치하는 항목에만 수동 번역을 유지합니다. 
     <value>표준</value>
   </data>
   <data name="StandardLogsHelp" xml:space="preserve">
-    <value>JSON 검증, 로컬 번역 전송, lite 설정, 기존 방식 설치, 연결 결과 등 주요 작업과 결과, 취소, 경고 및 오류를 기록합니다. 번역 텍스트는 기록하지 않습니다.</value>
+    <value>주요 작업과 결과, 취소, 경고, 오류를 기록합니다.</value>
   </data>
   <data name="SteamAchievementSchema" xml:space="preserve">
     <value>Steam 도전 과제 스키마</value>
@@ -3395,7 +3392,7 @@ API ID가 정확히 일치하는 항목에만 수동 번역을 유지합니다. 
     <value>로그 항목 줄 바꿈</value>
   </data>
   <data name="WrapLongLogEntriesToFitThe" xml:space="preserve">
-    <value>창 너비에 맞게 긴 로그 항목의 줄을 바꿉니다.</value>
+    <value>창 너비에 맞춰 긴 줄을 바꿉니다.</value>
   </data>
   <data name="WriteActivityLogs" xml:space="preserve">
     <value>작업 로그 기록</value>

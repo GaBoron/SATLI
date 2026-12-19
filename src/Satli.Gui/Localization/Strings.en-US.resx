@@ -900,13 +900,13 @@ Description: {3} → {4}</value>
     <value>Dark</value>
   </data>
   <data name="DebugLogsHelp" xml:space="preserve">
-    <value>Adds arguments, CLI event summaries, standard error, timings, full paths, stack traces, and environment details. Translation text is not logged. Resets to Detailed after restart.</value>
+    <value>Includes full paths, system details and stack traces. Resets to Detailed on restart.</value>
   </data>
   <data name="DebugThisSession" xml:space="preserve">
     <value>Debug (this session)</value>
   </data>
   <data name="DeleteExpiredLogsAtStartupAndWhen" xml:space="preserve">
-    <value>Delete expired logs at startup and when settings change.</value>
+    <value>Clear expired logs on startup and when settings change.</value>
   </data>
   <data name="DeselectAll" xml:space="preserve">
     <value>Deselect all</value>
@@ -918,7 +918,7 @@ Description: {3} → {4}</value>
     <value>Detailed</value>
   </data>
   <data name="DetailedLogsHelp" xml:space="preserve">
-    <value>Adds app IDs, game names, languages, counts, filenames, project and AI result summaries, resource events, per-item events, timings, and exception types to standard logs. AI keys, credentials and request or response bodies are not logged.</value>
+    <value>Adds game names, file names and results for each step.</value>
   </data>
   <data name="DetectAutomatically" xml:space="preserve">
     <value>Detect automatically</value>
@@ -1899,9 +1899,6 @@ Manual translations are kept only for identical API IDs. Review any entries whos
   <data name="LocallyImportedTranslation" xml:space="preserve">
     <value>Locally imported translation</value>
   </data>
-  <data name="LogKeyActionsAndResultsCancellationsWarnings" xml:space="preserve">
-    <value>Log key actions and results, cancellations, warnings, and error summaries. Recommended for everyday use.</value>
-  </data>
   <data name="Logs" xml:space="preserve">
     <value>Logs</value>
   </data>
@@ -1914,8 +1911,8 @@ Manual translations are kept only for identical API IDs. Review any entries whos
   <data name="LogsReadFailed" xml:space="preserve">
     <value>Could not read logs: {0}</value>
   </data>
-  <data name="LogsStartupSettingsScansCacheInstallsRestores" xml:space="preserve">
-    <value>Logs startup, settings, scans, cache, installs, restores, local edits, draft saves and deletions, revisions, exports, Steam and Millennium status, network, updates, GitHub forms, and errors. Credentials and achievement-file contents are not logged.</value>
+  <data name="LoggingPrivacyHelp" xml:space="preserve">
+    <value>Helps diagnose problems. Excludes credentials, achievement text and translations.</value>
   </data>
   <data name="MITLicense" xml:space="preserve">
     <value>MIT License</value>
@@ -2783,7 +2780,7 @@ Review translations before use. The public list may omit hidden or unpublished a
     <value>Standard</value>
   </data>
   <data name="StandardLogsHelp" xml:space="preserve">
-    <value>Records important actions, results, cancellations, warnings, and errors, including JSON validation, local translation transfers, lite setup, legacy installation, and connection results. Translation text is not logged.</value>
+    <value>Records key actions, results, cancellations, warnings and errors.</value>
   </data>
   <data name="SteamAchievementSchema" xml:space="preserve">
     <value>Steam achievement schema</value>
@@ -3395,7 +3392,7 @@ Summary: {1}
     <value>Wrap log entries</value>
   </data>
   <data name="WrapLongLogEntriesToFitThe" xml:space="preserve">
-    <value>Wrap long log entries to fit the window.</value>
+    <value>Wrap long lines to fit the window.</value>
   </data>
   <data name="WriteActivityLogs" xml:space="preserve">
     <value>Write activity logs</value>

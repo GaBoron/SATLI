@@ -900,13 +900,13 @@
     <value>ダーク</value>
   </data>
   <data name="DebugLogsHelp" xml:space="preserve">
-    <value>引数、CLI イベントの概要、標準エラー、処理時間、フルパス、スタックトレース、実行環境の情報も記録します。翻訳本文は記録しません。再起動すると「詳細」に戻ります。</value>
+    <value>フルパス、実行環境、スタックトレースを含みます。再起動後は「詳細」に戻ります。</value>
   </data>
   <data name="DebugThisSession" xml:space="preserve">
     <value>デバッグ（今回の起動のみ）</value>
   </data>
   <data name="DeleteExpiredLogsAtStartupAndWhen" xml:space="preserve">
-    <value>アプリの起動時および設定変更時に、保存期間を過ぎたログを削除します。</value>
+    <value>起動時と設定変更時に期限切れのログを削除します。</value>
   </data>
   <data name="DeselectAll" xml:space="preserve">
     <value>選択をすべて解除</value>
@@ -918,7 +918,7 @@
     <value>詳細</value>
   </data>
   <data name="DetailedLogsHelp" xml:space="preserve">
-    <value>標準ログに加えて、App ID、ゲーム名、言語、件数、ファイル名、プロジェクトと AI の結果の概要、リソースのイベント、項目ごとのイベント、処理時間、例外の種類を記録します。AI のキー、認証情報、リクエスト・応答の本文は記録しません。</value>
+    <value>ゲーム名、ファイル名、各処理の結果も記録します。</value>
   </data>
   <data name="DetectAutomatically" xml:space="preserve">
     <value>自動検出</value>
@@ -1899,9 +1899,6 @@
   <data name="LocallyImportedTranslation" xml:space="preserve">
     <value>ローカルからインポートした翻訳データ</value>
   </data>
-  <data name="LogKeyActionsAndResultsCancellationsWarnings" xml:space="preserve">
-    <value>主な操作と結果、キャンセル、警告、エラーの概要を記録します。普段使いにおすすめです。</value>
-  </data>
   <data name="Logs" xml:space="preserve">
     <value>ログ</value>
   </data>
@@ -1914,8 +1911,8 @@
   <data name="LogsReadFailed" xml:space="preserve">
     <value>ログを読み込めませんでした：{0}</value>
   </data>
-  <data name="LogsStartupSettingsScansCacheInstallsRestores" xml:space="preserve">
-    <value>起動、設定、スキャン、キャッシュ、インストール、復元、ローカル編集、下書きの保存と削除、リビジョン、エクスポート、Steam と Millennium の状態、ネットワーク、更新、GitHub のフォーム、エラーを記録します。認証情報と実績ファイルの内容は記録しません。</value>
+  <data name="LoggingPrivacyHelp" xml:space="preserve">
+    <value>問題の調査に使います。認証情報、実績の本文、訳文は記録しません。</value>
   </data>
   <data name="MITLicense" xml:space="preserve">
     <value>MIT ライセンス</value>
@@ -2783,7 +2780,7 @@
     <value>標準</value>
   </data>
   <data name="StandardLogsHelp" xml:space="preserve">
-    <value>主な操作と結果、キャンセル、警告、エラーを記録します。JSON の検証、ローカル翻訳データの転送、SATLI-lite のセットアップ、旧方式でのインストール、接続結果も対象です。翻訳文は記録しません。</value>
+    <value>主な操作と結果、キャンセル、警告、エラーを記録します。</value>
   </data>
   <data name="SteamAchievementSchema" xml:space="preserve">
     <value>Steam 実績スキーマ</value>
@@ -3395,7 +3392,7 @@
     <value>ログを折り返して表示</value>
   </data>
   <data name="WrapLongLogEntriesToFitThe" xml:space="preserve">
-    <value>長いログをウィンドウの幅に合わせて折り返します。</value>
+    <value>長い行をウィンドウ幅で折り返します。</value>
   </data>
   <data name="WriteActivityLogs" xml:space="preserve">
     <value>操作ログを記録</value>
