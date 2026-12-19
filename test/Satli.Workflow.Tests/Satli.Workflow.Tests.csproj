@@ -16,6 +16,12 @@
     <PackageReference Include="xunit.runner.visualstudio" Version="3.1.5" PrivateAssets="all" />
     <ProjectReference Include="../../src/Satli.Core/Satli.Core.csproj" />
     <!-- These workflows are source-linked so the tests can run without launching WinUI. -->
+    <Compile Include="../../src/Satli.Gui/Services/PrivacyPolicy.cs" Link="PrivacyPolicy.cs" />
+    <Compile Include="../../src/Satli.Gui/Services/StartupPreferences.cs" Link="StartupPreferences.cs" />
+    <EmbeddedResource Include="../../docs/PRIVACY.md" LogicalName="Satli.Privacy.zh-CN.md" />
+    <EmbeddedResource Include="../../docs/privacy/*.md" WithCulture="false" LogicalName="Satli.Privacy.%(Filename).md" />
+    <EmbeddedResource Include="../../src/Satli.Gui/Localization/Privacy*.resx"
+                      ManifestResourceName="Satli_Gui.Localization.%(Filename)" />
     <Compile Include="../../src/Satli.Gui/Localization/AiProviderText.cs" Link="AiProviderText.cs" />
     <Compile Include="../../src/Satli.Gui/Localization/UiText.cs" Link="UiText.cs" />
     <EmbeddedResource Include="../../src/Satli.Gui/Localization/Strings.resx"

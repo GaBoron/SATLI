@@ -133,6 +133,10 @@ public sealed partial class SettingsPage : Page
         if (!_isInitializing) await ApplySettingsAsync(savingAi: true);
     }
 
+    private string PrivacyLabel(string key) => PrivacyPolicy.Label(key);
+
+    private void ReviewPrivacy_Click(object sender, RoutedEventArgs e) => Frame.Navigate(typeof(PrivacyPage), true);
+
     private async void CheckForUpdates_Click(object sender, RoutedEventArgs e)
     {
         var result = await ViewModel.CheckForUpdatesAsync();

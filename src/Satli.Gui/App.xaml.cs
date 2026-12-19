@@ -33,6 +33,7 @@ public partial class App : Application
     /// </summary>
     public static Microsoft.UI.Dispatching.DispatcherQueue DispatcherQueue { get; private set; } = null!;
     public static LogService Logs { get; } = new();
+    internal static PrivacyPolicy Privacy { get; } = new(SettingsService.DefaultDataDirectory);
     internal static OpenAiPlanAccounts AiAccounts { get; } = new(Path.Combine(
         SettingsService.DefaultDataDirectory, "ai-plan.dat"));
     internal static GameInventoryPreloader InventoryPreloader { get; } = new(logs: Logs);
@@ -55,16 +56,7 @@ public partial class App : Application
         UnhandledException += App_UnhandledException;
         try
         {
-            ApplicationDataPaths.MigrateDefaultDirectory();
-        }
-        catch (Exception exception) when (
-            exception is IOException or UnauthorizedAccessException)
-        {
-            LogStartupException(exception);
-        }
-        try
-        {
-            UiText.Initialize(new SettingsService().ReadUiLanguage());
+            UiText.Initialize(new SettingsService().Startup.ReadUiLanguage());
             InitializeComponent();
         }
         catch (Exception exception)
@@ -100,16 +92,43 @@ public partial class App : Application
                 return;
             }
             _mainInstance.Activated += MainInstance_Activated;
-            Window = new MainWindow();
+            var window = new MainWindow();
+            Window = window;
+            if (Privacy.IsAccepted())
+            {
+                PrepareUserData();
+                window.OpenDesktop();
+            }
+            else
+            {
+                window.ShowPrivacyPolicy();
+            }
             WindowActivationService.ShowAndActivate(Window);
-            _ = CleanupLegacyGitHubCredentialsAsync();
-            _ = CleanupCompletedUpdatesAsync();
         }
         catch (Exception exception)
         {
             LogStartupException(exception);
             throw;
         }
+    }
+
+    // Migrate only after consent, before creating a receipt in an otherwise empty destination.
+    internal static void PrepareUserData()
+    {
+        try
+        {
+            ApplicationDataPaths.MigrateDefaultDirectory();
+        }
+        catch (Exception exception) when (exception is IOException or UnauthorizedAccessException)
+        {
+            LogStartupException(exception);
+        }
+    }
+
+    internal static void StartMaintenance()
+    {
+        _ = CleanupLegacyGitHubCredentialsAsync();
+        _ = CleanupCompletedUpdatesAsync();
     }
 
     private static async Task CleanupLegacyGitHubCredentialsAsync()

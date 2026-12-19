@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms</value>
+  </resheader>
+  <data name="PrivacyAccept" xml:space="preserve">
+    <value>Agree and continue</value>
+  </data>
+  <data name="PrivacyAgreement" xml:space="preserve">
+    <value>I have read and agree to the SATLI Privacy Policy.</value>
+  </data>
+  <data name="PrivacyBusy" xml:space="preserve">
+    <value>Wait until the current operation finishes before withdrawing.</value>
+  </data>
+  <data name="PrivacyDecline" xml:space="preserve">
+    <value>Decline and exit</value>
+  </data>
+  <data name="PrivacyOffline" xml:space="preserve">
+    <value>Enable offline mode to start without network access</value>
+  </data>
+  <data name="PrivacyReadError" xml:space="preserve">
+    <value>Cannot load the full policy. Please reinstall SATLI.</value>
+  </data>
+  <data name="PrivacyReadHint" xml:space="preserve">
+    <value>Read to the end before selecting the agreement box.</value>
+  </data>
+  <data name="PrivacyReview" xml:space="preserve">
+    <value>View policy</value>
+  </data>
+  <data name="PrivacyReviewHelp" xml:space="preserve">
+    <value>Review how data is handled or withdraw consent.</value>
+  </data>
+  <data name="PrivacySaveError" xml:space="preserve">
+    <value>Could not save your choice. Check local data folder permissions and try again.</value>
+  </data>
+  <data name="PrivacyTitle" xml:space="preserve">
+    <value>SATLI Privacy Policy</value>
+  </data>
+  <data name="PrivacyWithdraw" xml:space="preserve">
+    <value>Withdraw consent</value>
+  </data>
+  <data name="PrivacyWithdrawExit" xml:space="preserve">
+    <value>Withdraw and exit</value>
+  </data>
+  <data name="PrivacyWithdrawHelp" xml:space="preserve">
+    <value>SATLI will close and ask again the next time you open it. Your data and third-party authorizations will remain.</value>
+  </data>
+</root>

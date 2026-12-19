@@ -29,6 +29,8 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <EmbeddedResource Include="../../docs/PRIVACY.md" LogicalName="Satli.Privacy.zh-CN.md" />
+    <EmbeddedResource Include="../../docs/privacy/*.md" WithCulture="false" LogicalName="Satli.Privacy.%(Filename).md" />
     <Content Include="Assets\AppIcon.ico" />
     <Content Remove="Assets\AppIcon*.source.*" />
   </ItemGroup>

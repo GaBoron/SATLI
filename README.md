@@ -54,6 +54,6 @@
 
 ## 📚 文档
 
-[使用指南](docs/USAGE.md) · [开发与命令行](docs/DEVELOPMENT.md) · [数据与隐私](docs/PRIVACY.md) · [第三方声明](THIRD_PARTY_NOTICES.md)
+[使用指南](docs/USAGE.md) · [开发与命令行](docs/DEVELOPMENT.md) · [隐私条款](docs/PRIVACY.md) / [Privacy Policy](docs/privacy/en-US.md) · [第三方声明](THIRD_PARTY_NOTICES.md)
 
 程序代码采用 [MIT License](LICENSE)。第三方组件及翻译数据的权利归属见 [第三方声明](THIRD_PARTY_NOTICES.md)。

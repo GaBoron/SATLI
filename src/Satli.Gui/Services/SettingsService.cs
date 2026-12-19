@@ -28,41 +28,23 @@ public sealed class SettingsService
 
     public string SettingsPath => _path;
 
-    internal string ReadUiLanguage()
-    {
-        // Select the UI resources before creating any XAML or view models.
-        // Do not decrypt credentials or run settings migrations for this lookup.
-        try
-        {
-            using var stream = File.OpenRead(_path);
-            using var document = JsonDocument.Parse(stream);
-            return document.RootElement.ValueKind == JsonValueKind.Object
-                && document.RootElement.TryGetProperty(nameof(GuiSettings.UiLanguage), out var value)
-                && value.ValueKind == JsonValueKind.String
-                ? UiText.Normalize(value.GetString())
-                : UiText.SystemLanguage;
-        }
-        catch (Exception exception) when (exception is IOException or UnauthorizedAccessException or JsonException)
-        {
-            return UiText.SystemLanguage;
-        }
-    }
+    internal StartupPreferences Startup => new(_path);
 
     public async Task<GuiSettings> LoadAsync()
     {
-        if (!File.Exists(_path))
-        {
-            return new GuiSettings();
-        }
-
         try
         {
             GuiSettings settings;
-            await using (var stream = File.OpenRead(_path))
+            try
             {
+                await using var stream = File.OpenRead(_path);
                 settings = await JsonSerializer.DeserializeAsync(
                     stream,
-                    SatliJsonSerializerContext.Default.GuiSettings) ?? new GuiSettings();
+                    SatliJsonSerializerContext.Default.GuiSettings) ?? throw new JsonException();
+            }
+            catch (Exception exception) when (exception is FileNotFoundException or DirectoryNotFoundException)
+            {
+                return new GuiSettings();
             }
             var requiresRewrite = false;
             var migratedDataDirectory = ApplicationDataPaths.MigrateStoredDataDirectory(
@@ -89,13 +71,10 @@ public sealed class SettingsService
             }
             return settings;
         }
-        catch (JsonException)
+        catch (Exception exception) when (exception is JsonException or IOException or UnauthorizedAccessException)
         {
-            return new GuiSettings();
-        }
-        catch (IOException)
-        {
-            return new GuiSettings();
+            // An unreadable preference must not silently turn networking back on.
+            return new GuiSettings { Offline = true };
         }
     }
 

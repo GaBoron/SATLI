@@ -428,6 +428,19 @@
                         </StackPanel>
                     </Grid>
                 </Border>
+                <Border Style="{StaticResource SettingsCardStyle}">
+                    <Grid Style="{StaticResource SettingsRowStyle}">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <StackPanel VerticalAlignment="Center" Spacing="3">
+                            <TextBlock Text="{x:Bind PrivacyLabel('PrivacyTitle')}" Style="{StaticResource BodyStrongTextBlockStyle}" />
+                            <TextBlock Text="{x:Bind PrivacyLabel('PrivacyReviewHelp')}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextWrapping="Wrap" />
+                        </StackPanel>
+                        <Button Grid.Column="1" Content="{x:Bind PrivacyLabel('PrivacyReview')}" Click="ReviewPrivacy_Click" />
+                    </Grid>
+                </Border>
             </StackPanel>
             </StackPanel>
         </Grid>

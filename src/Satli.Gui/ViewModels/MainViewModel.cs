@@ -123,6 +123,7 @@ public sealed class MainViewModel : ObservableObject
         OnPropertyChanged(nameof(Settings));
         App.Logs.Configure(Settings.LoggingEnabled, Settings.LogLevel, Settings.LogRetentionDays);
         await App.Logs.WriteAsync("信息", "应用", "设置已加载，开始初始化。");
+        await App.Logs.WriteAsync("详细", "隐私", $"已确认本机隐私条款，修订日期={PrivacyPolicy.Revision}。", detailed: true);
         await App.Logs.WriteAsync("详细", "界面语言",
             $"语言首选项={Settings.UiLanguage}；当前界面={UiText.LanguageTag}。", detailed: true);
         ApplyTheme();
@@ -130,7 +131,7 @@ public sealed class MainViewModel : ObservableObject
             _ = LiteUpdates.CheckAsync(Settings);
         await Translations.ScanAsync(refreshCatalog: true);
         App.InventoryPreloader.Start(Settings);
-        if (Settings.CheckForUpdatesOnStartup)
+        if (Settings.CheckForUpdatesOnStartup && !Settings.Offline)
         {
             await CheckForUpdatesCoreAsync(showCurrentResult: false);
         }

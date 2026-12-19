@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms</value>
+  </resheader>
+  <data name="PrivacyAccept" xml:space="preserve">
+    <value>同意并继续</value>
+  </data>
+  <data name="PrivacyAgreement" xml:space="preserve">
+    <value>我已阅读并同意《SATLI 隐私条款》</value>
+  </data>
+  <data name="PrivacyBusy" xml:space="preserve">
+    <value>请等待当前操作完成后再撤回。</value>
+  </data>
+  <data name="PrivacyDecline" xml:space="preserve">
+    <value>不同意并退出</value>
+  </data>
+  <data name="PrivacyOffline" xml:space="preserve">
+    <value>启用离线模式，启动时不联网</value>
+  </data>
+  <data name="PrivacyReadError" xml:space="preserve">
+    <value>无法读取完整条款，请重新安装 SATLI。</value>
+  </data>
+  <data name="PrivacyReadHint" xml:space="preserve">
+    <value>请阅读至文末，再勾选同意。</value>
+  </data>
+  <data name="PrivacyReview" xml:space="preserve">
+    <value>查看条款</value>
+  </data>
+  <data name="PrivacyReviewHelp" xml:space="preserve">
+    <value>查看数据处理方式或撤回同意。</value>
+  </data>
+  <data name="PrivacySaveError" xml:space="preserve">
+    <value>无法保存隐私选择，请检查本机数据目录权限后重试。</value>
+  </data>
+  <data name="PrivacyTitle" xml:space="preserve">
+    <value>SATLI 隐私条款</value>
+  </data>
+  <data name="PrivacyWithdraw" xml:space="preserve">
+    <value>撤回同意</value>
+  </data>
+  <data name="PrivacyWithdrawExit" xml:space="preserve">
+    <value>撤回并退出</value>
+  </data>
+  <data name="PrivacyWithdrawHelp" xml:space="preserve">
+    <value>撤回后将退出 SATLI，下次使用需重新同意。已有数据和第三方授权会保留。</value>
+  </data>
+</root>

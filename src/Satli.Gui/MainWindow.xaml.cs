@@ -1,5 +1,6 @@
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Windowing;
+using Satli_Gui.Pages;
 using Satli_Gui.Services;
 using Windows.Graphics;
 
@@ -23,13 +24,24 @@ public sealed partial class MainWindow : Window
 
         AppWindow.SetIcon(Path.Combine(AppContext.BaseDirectory, "Assets", "AppIcon.ico"));
         RestoreWindowPlacement();
-        AppWindow.Closing += AppWindow_Closing;
         WindowMaterialService.Apply(this, "mica");
-
-        // Navigate the root frame to the main page on startup.
-        RootFrame.Navigate(typeof(MainPage));
         RootFrame.ActualThemeChanged += (_, _) => ApplyTitleBarTheme(RootFrame.ActualTheme);
         ApplyTitleBarTheme(RootFrame.ActualTheme);
+    }
+
+    internal void ShowPrivacyPolicy()
+    {
+        Title = PrivacyPolicy.Label("PrivacyTitle");
+        RootFrame.Navigate(typeof(PrivacyPage));
+    }
+
+    internal void OpenDesktop()
+    {
+        Title = "SATLI";
+        AppWindow.Closing += AppWindow_Closing;
+        RootFrame.Navigate(typeof(MainPage));
+        RootFrame.BackStack.Clear();
+        App.StartMaintenance();
     }
 
     private void RestoreWindowPlacement()

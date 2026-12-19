@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Page
+    x:Class="Satli_Gui.Pages.PrivacyPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:i18n="using:Satli_Gui.Localization"
+    Language="{i18n:Loc Key=UiLanguageTag}">
+    <Grid Padding="24" RowSpacing="14" MaxWidth="860">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+        <Grid ColumnSpacing="12">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <TextBlock x:Name="PolicyTitle" Style="{StaticResource TitleTextBlockStyle}"
+                       TextWrapping="Wrap" AutomationProperties.HeadingLevel="Level1" />
+            <HyperlinkButton Grid.Column="1" x:Name="SwitchLanguage" Click="SwitchLanguage_Click" />
+        </Grid>
+        <Border Grid.Row="1" Style="{StaticResource SettingsCardStyle}">
+            <ScrollViewer x:Name="Reader" HorizontalScrollMode="Disabled" HorizontalScrollBarVisibility="Disabled"
+                          VerticalScrollBarVisibility="Auto" IsTabStop="True"
+                          AutomationProperties.Name="{x:Bind Label('PrivacyTitle')}"
+                          ViewChanged="Reader_ViewChanged" SizeChanged="Reader_SizeChanged">
+                <StackPanel x:Name="Paragraphs" Padding="22,16,24,20" Spacing="12" />
+            </ScrollViewer>
+        </Border>
+        <StackPanel Grid.Row="2" Spacing="8">
+            <InfoBar x:Name="Failure" Severity="Error" IsClosable="False" />
+            <StackPanel x:Name="FirstRun" Spacing="6">
+                <TextBlock x:Name="ReadHint" Text="{x:Bind Label('PrivacyReadHint')}" TextWrapping="Wrap"
+                           Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                <CheckBox x:Name="Agreement" IsEnabled="False" Checked="Agreement_Changed" Unchecked="Agreement_Changed">
+                    <TextBlock Text="{x:Bind Label('PrivacyAgreement')}" TextWrapping="Wrap" />
+                </CheckBox>
+                <CheckBox x:Name="Offline">
+                    <TextBlock Text="{x:Bind Label('PrivacyOffline')}" TextWrapping="Wrap" />
+                </CheckBox>
+                <StackPanel HorizontalAlignment="Right" Orientation="Horizontal" Spacing="10">
+                    <Button x:Name="Decline" Content="{x:Bind Label('PrivacyDecline')}" Click="Decline_Click" />
+                    <Button x:Name="Accept" Content="{x:Bind Label('PrivacyAccept')}" Click="Accept_Click"
+                            Style="{StaticResource AccentButtonStyle}" IsEnabled="False" />
+                </StackPanel>
+            </StackPanel>
+            <StackPanel x:Name="Review" Visibility="Collapsed" Orientation="Horizontal" HorizontalAlignment="Right" Spacing="10">
+                <Button Content="{x:Bind Label('PrivacyWithdraw')}" Click="Withdraw_Click" />
+                <Button Content="{i18n:Loc Key=Back}" Click="Back_Click" />
+            </StackPanel>
+        </StackPanel>
+    </Grid>
+</Page>
