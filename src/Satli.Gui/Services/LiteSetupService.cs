@@ -27,6 +27,7 @@ internal sealed class LiteSetupService
         {
             var status = await client.InspectSetupAsync();
             var connection = status.Connection;
+            App.ViewModel.LiteUpdates.ObserveConnection(settings, connection);
             await App.Logs.WriteAsync("信息", "SATLI-lite 安装",
                 $"安装状态：Millennium={status.MillenniumInstalled}；lite={status.PluginInstalled}；启用={status.PluginEnabled?.ToString() ?? "未知"}；连接={connection.State}。");
             if (requireReady && connection.Connected && startupWarning.Length == 0) return true;

@@ -692,6 +692,9 @@ Descripción: {3} → {4}</value>
   <data name="CheckLiteStatus" xml:space="preserve">
     <value>Consultar estado de lite</value>
   </data>
+  <data name="CheckLiteUpdates" xml:space="preserve">
+    <value>Buscar actualizaciones de SATLI-lite</value>
+  </data>
   <data name="CheckSatliLite" xml:space="preserve">
     <value>Consultar SATLI-lite</value>
   </data>
@@ -709,6 +712,9 @@ Descripción: {3} → {4}</value>
   </data>
   <data name="CheckingLiteInstallation" xml:space="preserve">
     <value>Comprobando la instalación de SATLI-lite…</value>
+  </data>
+  <data name="CheckingLiteUpdates" xml:space="preserve">
+    <value>Buscando actualizaciones del complemento…</value>
   </data>
   <data name="CheckingLiveLiteStatus" xml:space="preserve">
     <value>Consultando el estado de SATLI-lite…</value>
@@ -1272,7 +1278,7 @@ Descripción: {3} → {4}</value>
     <value>No se pueden enviar incidencias a GitHub sin conexión.</value>
   </data>
   <data name="GitHubStartupUpdatesHelp" xml:space="preserve">
-    <value>Consulta GitHub Releases al iniciar. Si hay una actualización, muestra las notas de la versión y un botón de descarga.</value>
+    <value>Busca en GitHub actualizaciones de SATLI y de SATLI-lite, si está instalado.</value>
   </data>
   <data name="GitHubUpdateSourcesUnavailable" xml:space="preserve">
     <value>No se pudieron consultar GitHub Releases, el feed de versiones ni la API de GitHub: {0}</value>
@@ -1530,6 +1536,9 @@ Las traducciones manuales se conservan solo para los ID de API idénticos. Revis
   <data name="LiteMatchesCatalog" xml:space="preserve">
     <value>Coincide con la versión actual del catálogo.</value>
   </data>
+  <data name="LiteNoUpdate" xml:space="preserve">
+    <value>Última versión ejecutada v{0}. No hay actualizaciones.</value>
+  </data>
   <data name="LiteNotImported" xml:space="preserve">
     <value>Conectado · Todavía no se ha importado ninguna traducción de este juego en lite</value>
   </data>
@@ -1698,8 +1707,26 @@ Las traducciones manuales se conservan solo para los ID de API idénticos. Revis
   <data name="LiteTranslationStatusLoaded" xml:space="preserve">
     <value>Estado de la traducción cargado</value>
   </data>
+  <data name="LiteUpdateAvailable" xml:space="preserve">
+    <value>Última versión ejecutada v{0}. Actualización disponible a v{1}.</value>
+  </data>
+  <data name="LiteUpdateFailed" xml:space="preserve">
+    <value>No se pudo buscar una actualización del complemento. Comprueba tu conexión y vuelve a intentarlo.</value>
+  </data>
+  <data name="LiteUpdateNotice" xml:space="preserve">
+    <value>Puedes actualizar SATLI-lite de v{0} a v{1}. La versión anterior puede mostrar mal las traducciones. Actualiza el complemento en los ajustes de SATLI lite en Steam y reinicia Steam.</value>
+  </data>
+  <data name="LiteUpdateOffline" xml:space="preserve">
+    <value>Desactiva el modo sin conexión para buscar actualizaciones.</value>
+  </data>
+  <data name="LiteUpdateRestart" xml:space="preserve">
+    <value>El archivo de SATLI-lite ha cambiado. Reinicia Steam y comprueba la versión de nuevo.</value>
+  </data>
   <data name="LiteVerifyDisplayInSteam" xml:space="preserve">
     <value>. Comprueba que la traducción se muestre en Steam.</value>
+  </data>
+  <data name="LiteVersionUnknown" xml:space="preserve">
+    <value>No se pudo leer la versión. Activa SATLI-lite, reinicia Steam y vuelve a intentarlo.</value>
   </data>
   <data name="LiteWaitCancelled" xml:space="preserve">
     <value>Se canceló la espera. Es posible que siga procesándose una solicitud ya entregada. Actualiza la solicitud original para consultar su estado.</value>
@@ -2990,7 +3017,7 @@ Revisa las traducciones antes de usarlas. Puede que la lista pública no incluya
     <value>La versión {0} está disponible en Microsoft Store.</value>
   </data>
   <data name="StoreStartupUpdatesHelp" xml:space="preserve">
-    <value>Busca actualizaciones del paquete en Microsoft Store al iniciar. Si hay una actualización, muestra las notas de la versión y el enlace a Microsoft Store.</value>
+    <value>Busca actualizaciones de SATLI en Microsoft Store y de SATLI-lite en GitHub si el complemento está instalado.</value>
   </data>
   <data name="StoreUpdateAvailableSentence" xml:space="preserve">
     <value>Hay una actualización disponible en Microsoft Store.</value>

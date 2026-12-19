@@ -76,9 +76,18 @@
                     </Grid.ColumnDefinitions>
                     <StackPanel VerticalAlignment="Center" Spacing="3">
                         <TextBlock Text="SATLI-lite" Style="{StaticResource BodyStrongTextBlockStyle}" />
-                        <TextBlock x:Name="LiteStatusSummary" Text="{i18n:Loc Key=CheckingInstallationStatus}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextTrimming="CharacterEllipsis" />
+                        <TextBlock x:Name="LiteStatusSummary" Text="{i18n:Loc Key=CheckingInstallationStatus}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextWrapping="Wrap" />
+                        <TextBlock Text="{x:Bind ViewModel.LiteUpdates.Status, Mode=OneWay}"
+                                   Visibility="{x:Bind ViewModel.LiteUpdates.StatusVisibility, Mode=OneWay}"
+                                   Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextWrapping="Wrap" />
                     </StackPanel>
-                    <Button x:Name="ManageLiteButton" Grid.Column="1" Content="{i18n:Loc Key=InstallManageSATLILite}" Click="ManageLite_Click" />
+                    <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center" Spacing="8">
+                        <Button x:Name="CheckLiteUpdatesButton" Content="{i18n:Loc Key=CheckForUpdates}"
+                                AutomationProperties.Name="{i18n:Loc Key=CheckLiteUpdates}"
+                                Visibility="Collapsed" IsEnabled="{x:Bind ViewModel.LiteUpdates.CanCheck, Mode=OneWay}"
+                                Click="CheckLiteUpdates_Click" />
+                        <Button x:Name="ManageLiteButton" Content="{i18n:Loc Key=InstallManageSATLILite}" Click="ManageLite_Click" />
+                    </StackPanel>
                 </Grid>
             </Border>
             <Border Style="{StaticResource SettingsCardStyle}">

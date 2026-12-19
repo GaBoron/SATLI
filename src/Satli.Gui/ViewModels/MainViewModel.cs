@@ -58,6 +58,7 @@ public sealed class MainViewModel : ObservableObject
     }
 
     public ApplicationOperationState Operation { get; } = new();
+    public LiteUpdateViewModel LiteUpdates { get; } = new();
     public TranslationManagementViewModel Translations { get; }
     public GuiSettings Settings { get; private set; } = new();
     public string SettingsPath => _settingsService.SettingsPath;
@@ -125,6 +126,8 @@ public sealed class MainViewModel : ObservableObject
         await App.Logs.WriteAsync("详细", "界面语言",
             $"语言首选项={Settings.UiLanguage}；当前界面={UiText.LanguageTag}。", detailed: true);
         ApplyTheme();
+        if (Settings.CheckForUpdatesOnStartup && !Settings.Offline)
+            _ = LiteUpdates.CheckAsync(Settings);
         await Translations.ScanAsync(refreshCatalog: true);
         App.InventoryPreloader.Start(Settings);
         if (Settings.CheckForUpdatesOnStartup)
@@ -174,6 +177,10 @@ public sealed class MainViewModel : ObservableObject
             debug: true);
         await _settingsService.SaveAsync(settings);
         Settings = settings;
+        if (!string.Equals(previous.SteamDirectory, settings.SteamDirectory, StringComparison.OrdinalIgnoreCase)
+            || previous.Offline != settings.Offline
+            || previous.CheckForUpdatesOnStartup && !settings.CheckForUpdatesOnStartup)
+            LiteUpdates.Clear();
         if (previous.UseLegacyBinInstallation != settings.UseLegacyBinInstallation)
             await App.Logs.WriteAsync("信息", "安装方式", settings.UseLegacyBinInstallation ? "已解锁旧方式 BIN 安装。" : "已锁定旧方式 BIN 安装。");
         _updateService.ConfigureNetwork(settings.Network);
@@ -243,6 +250,7 @@ public sealed class MainViewModel : ObservableObject
             return null;
         }
         IsInfoOpen = false;
+        if (showCurrentResult && !Settings.Offline) _ = LiteUpdates.CheckAsync(Settings);
         Operation.SetStatus(UiText.Get("CheckingSoftwareUpdates"));
         var stopwatch = Stopwatch.StartNew();
         await App.Logs.WriteAsync(

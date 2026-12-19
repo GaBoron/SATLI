@@ -692,6 +692,9 @@
   <data name="CheckLiteStatus" xml:space="preserve">
     <value>lite 상태 확인</value>
   </data>
+  <data name="CheckLiteUpdates" xml:space="preserve">
+    <value>SATLI-lite 업데이트 확인</value>
+  </data>
   <data name="CheckSatliLite" xml:space="preserve">
     <value>SATLI-lite 확인</value>
   </data>
@@ -709,6 +712,9 @@
   </data>
   <data name="CheckingLiteInstallation" xml:space="preserve">
     <value>SATLI-lite 설치 여부를 확인하는 중…</value>
+  </data>
+  <data name="CheckingLiteUpdates" xml:space="preserve">
+    <value>플러그인 업데이트 확인 중…</value>
   </data>
   <data name="CheckingLiveLiteStatus" xml:space="preserve">
     <value>SATLI-lite의 현재 상태를 확인하는 중…</value>
@@ -1272,7 +1278,7 @@
     <value>오프라인 모드에서는 GitHub 신고를 제출할 수 없습니다.</value>
   </data>
   <data name="GitHubStartupUpdatesHelp" xml:space="preserve">
-    <value>시작할 때 GitHub Releases를 확인합니다. 새 버전이 있으면 릴리스 정보와 다운로드 버튼을 표시합니다.</value>
+    <value>GitHub에서 SATLI 및 설치된 SATLI-lite의 업데이트를 확인합니다.</value>
   </data>
   <data name="GitHubUpdateSourcesUnavailable" xml:space="preserve">
     <value>GitHub Releases, 릴리스 피드 또는 GitHub API에서 업데이트를 확인하지 못했습니다: {0}</value>
@@ -1530,6 +1536,9 @@ API ID가 정확히 일치하는 항목에만 수동 번역을 유지합니다. 
   <data name="LiteMatchesCatalog" xml:space="preserve">
     <value>현재 카탈로그 버전과 일치합니다.</value>
   </data>
+  <data name="LiteNoUpdate" xml:space="preserve">
+    <value>마지막 실행 버전은 v{0}입니다. 업데이트가 없습니다.</value>
+  </data>
   <data name="LiteNotImported" xml:space="preserve">
     <value>연결됨 · 이 게임의 번역을 lite로 가져오지 않았습니다</value>
   </data>
@@ -1698,8 +1707,26 @@ API ID가 정확히 일치하는 항목에만 수동 번역을 유지합니다. 
   <data name="LiteTranslationStatusLoaded" xml:space="preserve">
     <value>번역 상태를 불러왔습니다</value>
   </data>
+  <data name="LiteUpdateAvailable" xml:space="preserve">
+    <value>마지막 실행 버전은 v{0}입니다. v{1}로 업데이트할 수 있습니다.</value>
+  </data>
+  <data name="LiteUpdateFailed" xml:space="preserve">
+    <value>플러그인 업데이트를 확인할 수 없습니다. 연결을 확인한 후 다시 시도하세요.</value>
+  </data>
+  <data name="LiteUpdateNotice" xml:space="preserve">
+    <value>SATLI-lite를 v{0}에서 v{1}로 업데이트할 수 있습니다. 이전 버전에서는 번역이 제대로 표시되지 않을 수 있습니다. Steam의 SATLI lite 설정에서 플러그인을 업데이트한 후 Steam을 다시 시작하세요.</value>
+  </data>
+  <data name="LiteUpdateOffline" xml:space="preserve">
+    <value>오프라인 모드를 끈 후 업데이트를 확인하세요.</value>
+  </data>
+  <data name="LiteUpdateRestart" xml:space="preserve">
+    <value>SATLI-lite 파일이 변경되었습니다. Steam을 다시 시작한 후 버전을 확인하세요.</value>
+  </data>
   <data name="LiteVerifyDisplayInSteam" xml:space="preserve">
     <value>. Steam에서 번역이 실제로 표시되는지 확인하세요.</value>
+  </data>
+  <data name="LiteVersionUnknown" xml:space="preserve">
+    <value>버전을 읽을 수 없습니다. SATLI-lite를 활성화하고 Steam을 다시 시작한 후 다시 시도하세요.</value>
   </data>
   <data name="LiteWaitCancelled" xml:space="preserve">
     <value>대기를 취소했습니다. 전송된 요청은 계속 처리될 수 있습니다. 기존 요청의 상태를 새로 고쳐 확인하세요.</value>
@@ -2990,7 +3017,7 @@ API ID가 정확히 일치하는 항목에만 수동 번역을 유지합니다. 
     <value>Microsoft Store에서 {0} 버전을 사용할 수 있습니다.</value>
   </data>
   <data name="StoreStartupUpdatesHelp" xml:space="preserve">
-    <value>시작할 때 Microsoft Store의 패키지 업데이트를 확인합니다. 업데이트가 있으면 릴리스 노트와 Store 업데이트 링크를 표시합니다.</value>
+    <value>Microsoft Store에서 SATLI 업데이트를, GitHub에서 설치된 SATLI-lite 업데이트를 확인합니다.</value>
   </data>
   <data name="StoreUpdateAvailableSentence" xml:space="preserve">
     <value>Microsoft Store에서 업데이트를 사용할 수 있습니다.</value>

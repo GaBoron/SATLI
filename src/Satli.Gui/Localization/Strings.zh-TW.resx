@@ -692,6 +692,9 @@
   <data name="CheckLiteStatus" xml:space="preserve">
     <value>查詢 lite 狀態</value>
   </data>
+  <data name="CheckLiteUpdates" xml:space="preserve">
+    <value>檢查 SATLI-lite 更新</value>
+  </data>
   <data name="CheckSatliLite" xml:space="preserve">
     <value>查詢 SATLI-lite</value>
   </data>
@@ -709,6 +712,9 @@
   </data>
   <data name="CheckingLiteInstallation" xml:space="preserve">
     <value>正在檢查 SATLI-lite 安裝…</value>
+  </data>
+  <data name="CheckingLiteUpdates" xml:space="preserve">
+    <value>正在檢查外掛更新…</value>
   </data>
   <data name="CheckingLiveLiteStatus" xml:space="preserve">
     <value>正在查詢 SATLI-lite 實際狀態…</value>
@@ -1272,7 +1278,7 @@
     <value>離線模式下無法提交 GitHub 報告。</value>
   </data>
   <data name="GitHubStartupUpdatesHelp" xml:space="preserve">
-    <value>啟動後檢查 GitHub Releases；發現新版時顯示釋出說明和下載按鈕。</value>
+    <value>從 GitHub 檢查 SATLI 和已安裝的 SATLI-lite 更新。</value>
   </data>
   <data name="GitHubUpdateSourcesUnavailable" xml:space="preserve">
     <value>無法從 GitHub Releases 頁面、釋出訂閱或 API 獲取更新資訊：{0}</value>
@@ -1530,6 +1536,9 @@
   <data name="LiteMatchesCatalog" xml:space="preserve">
     <value>與當前目錄版本一致。</value>
   </data>
+  <data name="LiteNoUpdate" xml:space="preserve">
+    <value>上次執行 v{0}，未發現更新。</value>
+  </data>
   <data name="LiteNotImported" xml:space="preserve">
     <value>已連線 · lite 尚未匯入此遊戲的譯文</value>
   </data>
@@ -1698,8 +1707,26 @@
   <data name="LiteTranslationStatusLoaded" xml:space="preserve">
     <value>已讀取譯文狀態</value>
   </data>
+  <data name="LiteUpdateAvailable" xml:space="preserve">
+    <value>上次執行 v{0}，可更新至 v{1}。</value>
+  </data>
+  <data name="LiteUpdateFailed" xml:space="preserve">
+    <value>無法檢查外掛更新，請檢查網路後重試。</value>
+  </data>
+  <data name="LiteUpdateNotice" xml:space="preserve">
+    <value>SATLI-lite v{0} → v{1}。舊版可能影響譯文顯示，請在 Steam 的「SATLI lite → 外掛更新」中安裝新版並重新啟動 Steam。</value>
+  </data>
+  <data name="LiteUpdateOffline" xml:space="preserve">
+    <value>請關閉離線模式後檢查更新。</value>
+  </data>
+  <data name="LiteUpdateRestart" xml:space="preserve">
+    <value>SATLI-lite 檔案已變更。請重新啟動 Steam 後再檢查版本。</value>
+  </data>
   <data name="LiteVerifyDisplayInSteam" xml:space="preserve">
     <value>。實際頁面顯示請在 Steam 中確認。</value>
+  </data>
+  <data name="LiteVersionUnknown" xml:space="preserve">
+    <value>無法讀取外掛版本，請啟用 SATLI-lite 並重新啟動 Steam 後重試。</value>
   </data>
   <data name="LiteWaitCancelled" xml:space="preserve">
     <value>已取消等待；已投遞請求仍可能繼續處理，請重新整理原請求狀態。</value>
@@ -2990,7 +3017,7 @@
     <value>Microsoft Store 中有新版本 v{0}。</value>
   </data>
   <data name="StoreStartupUpdatesHelp" xml:space="preserve">
-    <value>啟動後向 Microsoft Store 檢查套件更新；發現新版時顯示釋出說明和 Store 更新入口。</value>
+    <value>從 Microsoft Store 檢查 SATLI 更新，從 GitHub 檢查已安裝的 SATLI-lite 更新。</value>
   </data>
   <data name="StoreUpdateAvailableSentence" xml:space="preserve">
     <value>Microsoft Store 中有可用更新。</value>

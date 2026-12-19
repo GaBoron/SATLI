@@ -692,6 +692,9 @@ Description: {3} → {4}</value>
   <data name="CheckLiteStatus" xml:space="preserve">
     <value>Check lite status</value>
   </data>
+  <data name="CheckLiteUpdates" xml:space="preserve">
+    <value>Check for SATLI-lite updates</value>
+  </data>
   <data name="CheckSatliLite" xml:space="preserve">
     <value>Check SATLI-lite</value>
   </data>
@@ -709,6 +712,9 @@ Description: {3} → {4}</value>
   </data>
   <data name="CheckingLiteInstallation" xml:space="preserve">
     <value>Checking SATLI-lite installation…</value>
+  </data>
+  <data name="CheckingLiteUpdates" xml:space="preserve">
+    <value>Checking for plugin updates…</value>
   </data>
   <data name="CheckingLiveLiteStatus" xml:space="preserve">
     <value>Checking SATLI-lite status…</value>
@@ -1272,7 +1278,7 @@ Description: {3} → {4}</value>
     <value>GitHub reports cannot be submitted in offline mode.</value>
   </data>
   <data name="GitHubStartupUpdatesHelp" xml:space="preserve">
-    <value>Checks GitHub Releases at startup. Shows release notes and a download button when an update is found.</value>
+    <value>Check GitHub for updates to SATLI and SATLI-lite, if installed.</value>
   </data>
   <data name="GitHubUpdateSourcesUnavailable" xml:space="preserve">
     <value>Could not check GitHub Releases, its release feed, or the GitHub API: {0}</value>
@@ -1530,6 +1536,9 @@ Manual translations are kept only for identical API IDs. Review any entries whos
   <data name="LiteMatchesCatalog" xml:space="preserve">
     <value>Matches the current catalog version.</value>
   </data>
+  <data name="LiteNoUpdate" xml:space="preserve">
+    <value>Last run was v{0}. No updates found.</value>
+  </data>
   <data name="LiteNotImported" xml:space="preserve">
     <value>Connected · No translation for this game has been imported into lite</value>
   </data>
@@ -1698,8 +1707,26 @@ Manual translations are kept only for identical API IDs. Review any entries whos
   <data name="LiteTranslationStatusLoaded" xml:space="preserve">
     <value>Translation status loaded</value>
   </data>
+  <data name="LiteUpdateAvailable" xml:space="preserve">
+    <value>Last run was v{0}. Update to v{1} available.</value>
+  </data>
+  <data name="LiteUpdateFailed" xml:space="preserve">
+    <value>Could not check for plugin updates. Check your connection and try again.</value>
+  </data>
+  <data name="LiteUpdateNotice" xml:space="preserve">
+    <value>SATLI-lite v{1} is available. Version {0} may display translations incorrectly. Open Plugin updates in SATLI lite settings in Steam, install the update and restart Steam.</value>
+  </data>
+  <data name="LiteUpdateOffline" xml:space="preserve">
+    <value>Turn off offline mode to check for updates.</value>
+  </data>
+  <data name="LiteUpdateRestart" xml:space="preserve">
+    <value>The SATLI-lite file has changed. Restart Steam and check the version again.</value>
+  </data>
   <data name="LiteVerifyDisplayInSteam" xml:space="preserve">
     <value>. Confirm that the translation is displayed in Steam.</value>
+  </data>
+  <data name="LiteVersionUnknown" xml:space="preserve">
+    <value>Plugin version unavailable. Enable SATLI-lite, restart Steam and try again.</value>
   </data>
   <data name="LiteWaitCancelled" xml:space="preserve">
     <value>Waiting cancelled. A delivered request may still be processed. Refresh the original request to check its status.</value>
@@ -2990,7 +3017,7 @@ Review translations before use. The public list may omit hidden or unpublished a
     <value>Version {0} is available in Microsoft Store.</value>
   </data>
   <data name="StoreStartupUpdatesHelp" xml:space="preserve">
-    <value>Checks Microsoft Store for package updates at startup. Shows release notes and the Store update link when an update is found.</value>
+    <value>Check Microsoft Store for SATLI updates and GitHub for SATLI-lite updates if the plugin is installed.</value>
   </data>
   <data name="StoreUpdateAvailableSentence" xml:space="preserve">
     <value>An update is available in Microsoft Store.</value>

@@ -28,6 +28,12 @@ public sealed class LiteClient
 
     public string PluginPath => LitePluginInstaller.PluginPath(_steam);
     public string SteamDirectory => _steam;
+    private string ProtocolPath => Path.Combine(_root, "protocol.json");
+
+    // The plugin publishes its version at startup. Its self-updater can replace the package
+    // while the previous version is still running, even with a healthy heartbeat.
+    internal bool PackageChangedSinceStartup() =>
+        File.GetLastWriteTimeUtc(PluginPath) > File.GetLastWriteTimeUtc(ProtocolPath);
 
     public async Task<LiteSetupStatus> InspectSetupAsync(CancellationToken cancellationToken = default)
     {
@@ -51,7 +57,7 @@ public sealed class LiteClient
             return new("millennium_missing", "尚未安装 Millennium。SATLI 可下载并安装 Millennium 和 SATLI-lite，已有组件会保留。", []);
         if (!File.Exists(PluginPath))
             return new("not_installed", "未安装 SATLI-lite。", []);
-        var protocol = await ReadAsync(Path.Combine(_root, "protocol.json"), 65536, cancellationToken).ConfigureAwait(false);
+        var protocol = await ReadAsync(ProtocolPath, 65536, cancellationToken).ConfigureAwait(false);
         if (protocol is null)
             return new("uninitialized", "已检测到 SATLI-lite 安装包，尚未取得外部协议。请在 Steam → Millennium → Plugins 启用并重启 Steam；若仍无协议，请在 lite 中检查更新。", []);
         if (!IsProtocolV1(protocol)

@@ -692,6 +692,9 @@
   <data name="CheckLiteStatus" xml:space="preserve">
     <value>SATLI-lite の状態を確認</value>
   </data>
+  <data name="CheckLiteUpdates" xml:space="preserve">
+    <value>SATLI-lite の更新を確認</value>
+  </data>
   <data name="CheckSatliLite" xml:space="preserve">
     <value>SATLI-lite を確認</value>
   </data>
@@ -709,6 +712,9 @@
   </data>
   <data name="CheckingLiteInstallation" xml:space="preserve">
     <value>SATLI-lite のインストールを確認中…</value>
+  </data>
+  <data name="CheckingLiteUpdates" xml:space="preserve">
+    <value>プラグインの更新を確認中…</value>
   </data>
   <data name="CheckingLiveLiteStatus" xml:space="preserve">
     <value>SATLI-lite の現在の状態を確認中…</value>
@@ -1272,7 +1278,7 @@
     <value>オフラインモードでは GitHub に報告を送信できません。</value>
   </data>
   <data name="GitHubStartupUpdatesHelp" xml:space="preserve">
-    <value>起動時に GitHub Releases を確認します。更新がある場合は、リリースノートとダウンロードボタンを表示します。</value>
+    <value>GitHub で SATLI とインストール済みの SATLI-lite の更新を確認します。</value>
   </data>
   <data name="GitHubUpdateSourcesUnavailable" xml:space="preserve">
     <value>GitHub Releases のページ、フィード、API から更新情報を取得できませんでした：{0}</value>
@@ -1530,6 +1536,9 @@
   <data name="LiteMatchesCatalog" xml:space="preserve">
     <value>現在のカタログのバージョンと一致します。</value>
   </data>
+  <data name="LiteNoUpdate" xml:space="preserve">
+    <value>前回の起動は v{0} です。更新はありません。</value>
+  </data>
   <data name="LiteNotImported" xml:space="preserve">
     <value>接続済み · このゲームの翻訳は SATLI-lite にインポートされていません</value>
   </data>
@@ -1698,8 +1707,26 @@
   <data name="LiteTranslationStatusLoaded" xml:space="preserve">
     <value>翻訳の状態を読み込みました</value>
   </data>
+  <data name="LiteUpdateAvailable" xml:space="preserve">
+    <value>前回の起動は v{0} です。v{1} に更新できます。</value>
+  </data>
+  <data name="LiteUpdateFailed" xml:space="preserve">
+    <value>プラグインの更新を確認できません。接続を確認して再試行してください。</value>
+  </data>
+  <data name="LiteUpdateNotice" xml:space="preserve">
+    <value>SATLI-lite を v{0} から v{1} に更新できます。旧版では訳文が正しく表示されないことがあります。Steam の SATLI lite 設定でプラグインを更新し、Steam を再起動してください。</value>
+  </data>
+  <data name="LiteUpdateOffline" xml:space="preserve">
+    <value>オフラインモードを解除してから更新を確認してください。</value>
+  </data>
+  <data name="LiteUpdateRestart" xml:space="preserve">
+    <value>SATLI-lite のファイルが変更されました。Steam を再起動してバージョンを再確認してください。</value>
+  </data>
   <data name="LiteVerifyDisplayInSteam" xml:space="preserve">
     <value>。翻訳が表示されるかは Steam で確認してください。</value>
+  </data>
+  <data name="LiteVersionUnknown" xml:space="preserve">
+    <value>バージョンを取得できません。SATLI-lite を有効にし、Steam を再起動して再試行してください。</value>
   </data>
   <data name="LiteWaitCancelled" xml:space="preserve">
     <value>待機をキャンセルしました。送信済みのリクエストは引き続き処理されることがあります。元のリクエストの状態を更新して確認してください。</value>
@@ -2990,7 +3017,7 @@
     <value>Microsoft Store でバージョン {0} が利用できます。</value>
   </data>
   <data name="StoreStartupUpdatesHelp" xml:space="preserve">
-    <value>起動時に Microsoft Store でパッケージの更新を確認します。更新が見つかると、リリースノートと Microsoft Store の更新リンクを表示します。</value>
+    <value>SATLI の更新は Microsoft Store で、インストール済みの SATLI-lite の更新は GitHub で確認します。</value>
   </data>
   <data name="StoreUpdateAvailableSentence" xml:space="preserve">
     <value>Microsoft Store で更新できます。</value>

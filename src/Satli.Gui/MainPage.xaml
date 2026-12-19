@@ -56,11 +56,23 @@
         <Grid>
             <Grid.RowDefinitions>
                 <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
                 <RowDefinition Height="3" />
                 <RowDefinition Height="*" />
                 <RowDefinition Height="Auto" />
             </Grid.RowDefinitions>
             <InfoBar
+                Margin="24,12,24,0"
+                IsOpen="{x:Bind ViewModel.LiteUpdates.IsNoticeOpen, Mode=TwoWay}"
+                Message="{x:Bind ViewModel.LiteUpdates.Notice, Mode=OneWay}"
+                Severity="Warning">
+                <InfoBar.ActionButton>
+                    <HyperlinkButton Content="{i18n:Loc Key=OpenReleasePage}"
+                                     NavigateUri="{x:Bind ViewModel.LiteUpdates.ReleasePage}" />
+                </InfoBar.ActionButton>
+            </InfoBar>
+            <InfoBar
+                Grid.Row="1"
                 Margin="24,12,24,8"
                 IsOpen="{x:Bind ViewModel.IsInfoOpen, Mode=TwoWay}"
                 Message="{x:Bind ViewModel.InfoMessage, Mode=OneWay}"
@@ -73,15 +85,15 @@
                 </InfoBar.ActionButton>
             </InfoBar>
             <ProgressBar
-                Grid.Row="1"
+                Grid.Row="2"
                 Visibility="{x:Bind ViewModel.Operation.GameLoading.Visibility, Mode=OneWay}"
                 IsIndeterminate="{x:Bind ViewModel.Operation.GameLoading.IsIndeterminate, Mode=OneWay}"
                 Maximum="{x:Bind ViewModel.Operation.GameLoading.Maximum, Mode=OneWay}"
                 Value="{x:Bind ViewModel.Operation.GameLoading.Value, Mode=OneWay}"
                 AutomationProperties.Name="{i18n:Loc Key=GameLoadingProgress}" />
-            <Frame x:Name="ContentFrame" Grid.Row="2" />
+            <Frame x:Name="ContentFrame" Grid.Row="3" />
             <TextBlock
-                Grid.Row="3"
+                Grid.Row="4"
                 Margin="24,8,24,12"
                 Foreground="{ThemeResource TextFillColorSecondaryBrush}"
                 Text="{x:Bind ViewModel.Operation.StatusMessage, Mode=OneWay}"

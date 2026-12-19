@@ -15,21 +15,36 @@ public sealed partial class SettingsPage
         if (!_isInitializing) await ApplySettingsAsync();
     }
 
-    private async Task RefreshLiteDescriptionAsync()
+    private async Task RefreshLiteDescriptionAsync(bool observeConnection = true)
     {
         var inspection = ++_liteInspection;
         var settings = ViewModel.Settings;
         try
         {
             var status = await Task.Run(async () => await LiteWorkflowService.Client(settings).InspectSetupAsync());
-            if (inspection == _liteInspection) LiteStatusSummary.Text = LiteSetupStatusDisplay.SummaryFor(status);
+            if (inspection != _liteInspection || settings != ViewModel.Settings) return;
+            LiteStatusSummary.Text = LiteSetupStatusDisplay.SummaryFor(status);
+            CheckLiteUpdatesButton.Visibility = status.PluginInstalled ? Visibility.Visible : Visibility.Collapsed;
+            if (!status.PluginInstalled) ViewModel.LiteUpdates.Clear();
+            else if (observeConnection) ViewModel.LiteUpdates.ObserveConnection(settings, status.Connection);
         }
         catch (Exception exception)
         {
-            if (inspection == _liteInspection) LiteStatusSummary.Text = UiText.Get("LiteStatusUnconfirmedHelp");
+            if (inspection == _liteInspection && settings == ViewModel.Settings)
+            {
+                LiteStatusSummary.Text = UiText.Get("LiteStatusUnconfirmedHelp");
+                CheckLiteUpdatesButton.Visibility = Visibility.Collapsed;
+                ViewModel.LiteUpdates.Clear();
+            }
             await App.Logs.WriteAsync("警告", "SATLI-lite 安装", "设置页安装检测未完成；可检查 Steam 目录后重试。");
             await App.Logs.WriteExceptionDetailsAsync("SATLI-lite 安装", exception);
         }
+    }
+
+    private async void CheckLiteUpdates_Click(object sender, RoutedEventArgs e)
+    {
+        await ViewModel.LiteUpdates.CheckAsync(ViewModel.Settings);
+        await RefreshLiteDescriptionAsync(observeConnection: false);
     }
 
     private async void ManageLite_Click(object sender, RoutedEventArgs e)
