@@ -1,0 +1,84 @@
+name: Preview builds and tests
+
+on:
+  push:
+    branches: ['**']
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    name: Existing Windows tests
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Test SATLI Core
+        run: dotnet test test/Satli.Core.Tests/Satli.Core.Tests.csproj --configuration Release
+
+      - name: Test SATLI workflows
+        run: dotnet test test/Satli.Workflow.Tests/Satli.Workflow.Tests.csproj --configuration Release
+
+  preview:
+    name: Build Windows x64 preview
+    if: github.event_name != 'pull_request'
+    runs-on: windows-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Publish unpackaged Windows x64 app
+        run: >
+          dotnet publish src/Satli.Gui/Satli.Gui.csproj
+          --configuration Release --runtime win-x64 --self-contained true
+          -p:Platform=x64 -p:PublishSingleFile=false --output build/preview
+
+      - name: Create portable preview archive
+        id: package
+        run: |
+          $publish = 'build/preview'
+          if (-not (Test-Path -LiteralPath "$publish/SATLI.exe" -PathType Leaf)) {
+            throw 'SATLI.exe was not found in the publish output.'
+          }
+          $sha = $env:GITHUB_SHA.Substring(0, 7)
+          $name = "SATLI-$sha.zip"
+          $path = "build/$name"
+          Compress-Archive -Path "$publish/*" -DestinationPath $path
+          "name=$name" >> $env:GITHUB_OUTPUT
+          "path=$path" >> $env:GITHUB_OUTPUT
+
+      - name: Upload preview archive
+        id: upload
+        uses: actions/upload-artifact@v7
+        with:
+          path: ${{ steps.package.outputs.path }}
+          archive: false
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Link the download
+        env:
+          ARTIFACT_NAME: ${{ steps.package.outputs.name }}
+          ARTIFACT_URL: ${{ steps.upload.outputs.artifact-url }}
+        run: |
+          "### Windows x64 portable preview" >> $env:GITHUB_STEP_SUMMARY
+          "[$env:ARTIFACT_NAME]($env:ARTIFACT_URL)" >> $env:GITHUB_STEP_SUMMARY
+          "Extract the ZIP, then run SATLI.exe. This is an unsigned preview, not a Store build or installer." >> $env:GITHUB_STEP_SUMMARY
+          "Commit: $env:GITHUB_SHA. GitHub sign-in required; expires after 14 days." >> $env:GITHUB_STEP_SUMMARY
