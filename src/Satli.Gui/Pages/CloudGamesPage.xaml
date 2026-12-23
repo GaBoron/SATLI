@@ -65,11 +65,15 @@
                     <Border Style="{StaticResource GameCardStyle}">
                         <Grid ColumnSpacing="16">
                             <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
                                 <ColumnDefinition Width="*" />
                                 <ColumnDefinition Width="Auto" />
                                 <ColumnDefinition Width="Auto" />
                             </Grid.ColumnDefinitions>
-                            <StackPanel Spacing="6">
+                            <controls:GameHeaderImage
+                                VerticalAlignment="Center"
+                                AppId="{x:Bind AppId}" />
+                            <StackPanel Grid.Column="1" Spacing="6" VerticalAlignment="Center">
                                 <TextBlock Text="{x:Bind GameName}" TextTrimming="CharacterEllipsis" Style="{StaticResource BodyStrongTextBlockStyle}" />
                                 <TextBlock Text="{x:Bind CloudMetadataText}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Style="{StaticResource CaptionTextBlockStyle}" TextWrapping="Wrap" />
                                 <TextBlock Text="{x:Bind LiteStateText, Mode=OneWay}" Visibility="{x:Bind ProtectionVisibility, Mode=OneWay}" TextWrapping="Wrap" Style="{StaticResource CaptionTextBlockStyle}" />
@@ -78,11 +82,11 @@
                                 <InfoBar IsOpen="{x:Bind HasCatalogWarning}" IsClosable="False" Severity="Warning" Message="{x:Bind CatalogWarningText}" />
                             </StackPanel>
                             <controls:TranslationAssetBadges
-                                Grid.Column="1"
+                                Grid.Column="2"
                                 VerticalAlignment="Center"
                                 HasBin="{x:Bind HasBinAsset}"
                                 HasJson="{x:Bind HasJsonAsset}" />
-                            <CommandBar Grid.Column="2" VerticalAlignment="Center" DefaultLabelPosition="Right" IsDynamicOverflowEnabled="True">
+                            <CommandBar Grid.Column="3" VerticalAlignment="Center" DefaultLabelPosition="Right" IsDynamicOverflowEnabled="True">
                                 <AppBarButton Icon="Download" Label="{i18n:Loc Key=Install}" Click="Install_Click" Tag="{x:Bind}" AutomationProperties.Name="{i18n:Loc Key=ChooseBINOrJSONInstallation}" />
                                 <AppBarButton Icon="View" Label="{i18n:Loc Key=ViewAchievements}" Click="ViewAchievements_Click" Tag="{x:Bind}" IsEnabled="{x:Bind HasJsonAsset}" />
                                 <CommandBar.SecondaryCommands>

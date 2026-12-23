@@ -54,6 +54,7 @@ public sealed partial class AchievementEditorPage : Page
             App.ViewModel.ShowInfo(UiText.Get("AchievementEditorMissingGame"), InfoBarSeverity.Error);
             return;
         }
+        GameHeader.AppId = _game.AppId;
         Frame.Navigating += Frame_Navigating;
         App.Window.AppWindow.Closing += AppWindow_Closing;
         await LoadAsync();

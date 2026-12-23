@@ -42,6 +42,7 @@ public sealed class MainViewModel : ObservableObject
             if (args.PropertyName == nameof(TranslationManagementViewModel.DetectedSteamDirectory))
             {
                 OnPropertyChanged(nameof(CurrentSteamDirectory));
+                App.SteamHeaders.NotifySettingsChanged(Settings, Translations.DetectedSteamDirectory);
             }
         };
         Translations.UpdatesDetected += (count, usedCache) => ShowInfo(
@@ -120,6 +121,7 @@ public sealed class MainViewModel : ObservableObject
     {
         Settings = await _settingsService.LoadAsync();
         _updateService.ConfigureNetwork(Settings.Network);
+        App.SteamHeaders.NotifySettingsChanged(Settings, Translations.DetectedSteamDirectory);
         OnPropertyChanged(nameof(Settings));
         App.Logs.Configure(Settings.LoggingEnabled, Settings.LogLevel, Settings.LogRetentionDays);
         await App.Logs.WriteAsync("信息", "应用", "设置已加载，开始初始化。");
@@ -185,6 +187,7 @@ public sealed class MainViewModel : ObservableObject
         if (previous.UseLegacyBinInstallation != settings.UseLegacyBinInstallation)
             await App.Logs.WriteAsync("信息", "安装方式", settings.UseLegacyBinInstallation ? "已解锁旧方式 BIN 安装。" : "已锁定旧方式 BIN 安装。");
         _updateService.ConfigureNetwork(settings.Network);
+        App.SteamHeaders.NotifySettingsChanged(settings, Translations.DetectedSteamDirectory);
         OnPropertyChanged(nameof(Settings));
         OnPropertyChanged(nameof(CurrentSteamDirectory));
         OnPropertyChanged(nameof(CurrentDataDirectory));

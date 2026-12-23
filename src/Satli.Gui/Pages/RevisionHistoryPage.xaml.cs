@@ -32,6 +32,7 @@ public sealed partial class RevisionHistoryPage : Page
             App.ViewModel.ShowInfo(UiText.Get("RevisionHistoryMissingGame"), InfoBarSeverity.Error);
             return;
         }
+        GameHeader.AppId = _game.AppId;
         TitleText.Text = UiText.Format("RevisionHistoryForGame", _game.GameName);
         await LoadAsync();
     }

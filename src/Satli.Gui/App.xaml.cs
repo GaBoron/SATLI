@@ -37,6 +37,7 @@ public partial class App : Application
     internal static OpenAiPlanAccounts AiAccounts { get; } = new(Path.Combine(
         SettingsService.DefaultDataDirectory, "ai-plan.dat"));
     internal static GameInventoryPreloader InventoryPreloader { get; } = new(logs: Logs);
+    internal static SteamHeaderImageService SteamHeaders { get; } = new(logs: Logs);
     private static readonly Lazy<MainViewModel> ViewModelInstance = new(() => new MainViewModel());
     public static MainViewModel ViewModel => ViewModelInstance.Value;
 
