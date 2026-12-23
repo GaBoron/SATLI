@@ -8,9 +8,16 @@ namespace Satli_Gui.Pages;
 
 public sealed partial class AchievementEditorPage
 {
+    private bool NeedsDraftCheckpoint =>
+        _inspection is not null && (HasUnsavedChanges || _draftNeedsRevision);
+
     private async void Back_Click(object sender, RoutedEventArgs e)
     {
-        if (!await SaveDraftCheckpointAsync() || HasUnsavedChanges)
+        if (_isBusy)
+        {
+            return;
+        }
+        if (NeedsDraftCheckpoint && (!await SaveDraftCheckpointAsync() || HasUnsavedChanges))
         {
             return;
         }
@@ -24,7 +31,7 @@ public sealed partial class AchievementEditorPage
     private async void Frame_Navigating(object? sender, NavigatingCancelEventArgs e)
     {
         if (_isBusy) { e.Cancel = true; return; }
-        if (_allowNavigation || (!HasUnsavedChanges && !_draftNeedsRevision))
+        if (_allowNavigation || !NeedsDraftCheckpoint)
         {
             return;
         }
@@ -47,7 +54,7 @@ public sealed partial class AchievementEditorPage
     private async void AppWindow_Closing(AppWindow sender, AppWindowClosingEventArgs args)
     {
         if (_isBusy) { args.Cancel = true; return; }
-        if (_allowClose || (!HasUnsavedChanges && !_draftNeedsRevision))
+        if (_allowClose || !NeedsDraftCheckpoint)
         {
             return;
         }
