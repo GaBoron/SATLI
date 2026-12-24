@@ -906,7 +906,7 @@
     <value>ダーク</value>
   </data>
   <data name="DebugLogsHelp" xml:space="preserve">
-    <value>フルパス、実行環境、スタックトレースを含みます。再起動後は「詳細」に戻ります。</value>
+    <value>フルパス、実行環境、スタックトレースに加え、SATLI-lite の接続状態と表示処理の統計を記録します。再起動後は「詳細」に戻ります。</value>
   </data>
   <data name="DebugThisSession" xml:space="preserve">
     <value>デバッグ（今回の起動のみ）</value>

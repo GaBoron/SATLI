@@ -8,6 +8,54 @@ namespace Satli.Workflow.Tests;
 public sealed class LiteImportWorkflowTests
 {
     [Fact]
+    public async Task DebugMonitorLogsChangesOnlyAndStopsWhenDisabled()
+    {
+        await using var mailbox = new Mailbox();
+        var messages = System.Threading.Channels.Channel.CreateUnbounded<string>();
+        var monitor = new Satli_Gui.Services.LiteDiagnosticMonitor(message => messages.Writer.WriteAsync(message).AsTask());
+        using var timeout = new CancellationTokenSource(TimeSpan.FromSeconds(12));
+        try
+        {
+            monitor.Configure(true, "fixture", () => mailbox.Client);
+            Assert.Contains("尚未连接", await messages.Reader.ReadAsync(timeout.Token));
+            await Task.Delay(2500, timeout.Token);
+            mailbox.Pulse(false);
+            Assert.Contains("有效心跳", await messages.Reader.ReadAsync(timeout.Token));
+            monitor.Configure(false, "fixture", () => mailbox.Client);
+            mailbox.Pulse(true);
+            await Task.Delay(2500, timeout.Token);
+            Assert.False(messages.Reader.TryRead(out _));
+        }
+        finally { monitor.Stop(); }
+    }
+
+    [Fact]
+    public async Task RuntimeDiagnosticsAcceptOnlyFreshTypedCounters()
+    {
+        await using var mailbox = new Mailbox();
+        Assert.Null((await mailbox.Client.ReadDisplayDiagnosticsAsync())!.Counters);
+        var path = Path.Combine(Path.GetDirectoryName(mailbox.Inbox)!, "runtime.json");
+        var runtime = JsonNode.Parse(await File.ReadAllTextAsync(path))!.AsObject();
+        runtime["frontend_attached"] = true;
+        runtime["display"] = JsonNode.Parse("""
+            {"activity_hook":true,"notification_hook":false,"activity_maps":1,
+             "activity_reads":3,"activity_changed":2,"cache_reads":0,"cache_changed":0,
+             "notifications":1,"notifications_changed":1,"errors":0,"text":"private"}
+            """);
+        await File.WriteAllTextAsync(path, runtime.ToJsonString());
+        var snapshot = await mailbox.Client.ReadDisplayDiagnosticsAsync();
+        Assert.True(snapshot!.FrontendAttached);
+        Assert.Equal(new LiteDisplayCounters(true, false, 1, 3, 2, 0, 0, 1, 1, 0), snapshot.Counters);
+        Assert.DoesNotContain("private", snapshot.ToString());
+        runtime["display"]!["activity_changed"] = "private";
+        await File.WriteAllTextAsync(path, runtime.ToJsonString());
+        Assert.Null((await mailbox.Client.ReadDisplayDiagnosticsAsync())!.Counters);
+        runtime["heartbeat_at"] = 0;
+        await File.WriteAllTextAsync(path, runtime.ToJsonString());
+        Assert.Null(await mailbox.Client.ReadDisplayDiagnosticsAsync());
+    }
+
+    [Fact]
     public async Task SlowQueryContinuesToInstallOriginalVariantAndLanguageOnce()
     {
         await using var mailbox = new Mailbox { FirstQueryDelay = TimeSpan.FromSeconds(9) };

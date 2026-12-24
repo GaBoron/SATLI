@@ -85,6 +85,20 @@ public sealed class LiteClient
         return new("connected", "已连接 SATLI-lite。", versions, true, pluginVersion);
     }
 
+    public async Task<LiteDisplayDiagnostics?> ReadDisplayDiagnosticsAsync(CancellationToken cancellationToken = default)
+    {
+        var runtime = await ReadAsync(Path.Combine(_root, "runtime.json"), 65536, cancellationToken).ConfigureAwait(false);
+        if (runtime is null || !IsProtocolV1(runtime)
+            || runtime["heartbeat_at"] is not JsonValue heartbeat || !heartbeat.TryGetValue<long>(out var time)
+            || DateTimeOffset.UtcNow.ToUnixTimeSeconds() - time is < 0 or > 15
+            || !IsBoolean(runtime["backend_running"], true) || !IsBoolean(runtime["accepting_requests"], true))
+            return null;
+
+        var session = Guid.TryParse(runtime["session_id"]?.ToString(), out var id) ? id : Guid.Empty;
+        return new(session, IsBoolean(runtime["frontend_attached"], true),
+            LiteDisplayCounters.Parse(runtime["display"] as JsonObject));
+    }
+
     public IReadOnlyList<string> KnownAppIds() => !Directory.Exists(_tracking) ? []
         : Directory.EnumerateFiles(_tracking, "*.json")
             .Select(Path.GetFileNameWithoutExtension).OfType<string>()

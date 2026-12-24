@@ -906,7 +906,7 @@
     <value>어둡게</value>
   </data>
   <data name="DebugLogsHelp" xml:space="preserve">
-    <value>전체 경로, 실행 환경, 스택 추적이 포함됩니다. 재시작하면 ‘상세’로 돌아갑니다.</value>
+    <value>전체 경로, 실행 환경, 스택 추적과 SATLI-lite 연결 상태 및 표시 처리 통계가 포함됩니다. 재시작하면 ‘상세’로 돌아갑니다.</value>
   </data>
   <data name="DebugThisSession" xml:space="preserve">
     <value>디버그(이번 세션)</value>

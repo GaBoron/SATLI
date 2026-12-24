@@ -1,6 +1,6 @@
 # SATLI Privacy Policy
 
-Revised 2026-12-19. This policy accompanies the SATLI desktop app that includes it and applies to your use once you agree.
+Revised 2026-12-24. This policy accompanies the SATLI desktop app that includes it and applies to your use once you agree.
 
 The developer and maintainer of SATLI uses the name GaBoron. For privacy questions, rights requests or complaints, email SATLI.support@proton.me. Please keep personal information out of public issues.
 
@@ -96,7 +96,7 @@ The developer must retain support materials received only as long as needed to h
 
 Standard activity logging is enabled by default with a 30-day retention period. You may disable it or choose 7, 30 or 90 days in Settings. The app clears expired activity logs on startup and when settings change. Scheduled cleanup does not run while the app is closed. Disabling logging does not immediately delete existing logs. You can clear them on the Logs page.
 
-Standard logs record key actions, cancellations, update and connection results and error summaries. Detailed logs may include App IDs, game and file names, version numbers and counts. Session-only debug logs may include full paths, runtime details, command events, timings and stack traces. Startup errors may be written separately and fall outside activity log retention settings.
+Standard logs record key actions, cancellations, update and connection results and error summaries. Detailed logs may include App IDs, game and file names, version numbers and counts. Session-only debug logs may include full paths, runtime details, command events, timings and stack traces. During debugging, SATLI reads the local SATLI-lite heartbeat for connection and hook status, processing counts for activity, cache and notifications, and error counts. It logs the first reading and changes only. These statistics contain no achievement text or player identifiers. Startup errors may be written separately and fall outside activity log retention settings.
 
 Logs are designed to exclude passwords, keys, tokens, authorization links, sign-in email addresses, achievement and translation text, AI request and response bodies and prefilled form content. Paths, file names and third-party error messages may still indirectly identify a user. Enabling logging does not automatically send logs to the developer. Review them and remove sensitive details before sharing.
 

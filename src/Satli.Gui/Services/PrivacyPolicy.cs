@@ -9,7 +9,7 @@ namespace Satli_Gui.Services;
 /// <summary>One consent per Windows data directory and policy revision, independent of app updates and language.</summary>
 internal sealed class PrivacyPolicy(string directory)
 {
-    public const string Revision = "2026-12-19";
+    public const string Revision = "2026-12-24";
     private static readonly ResourceManager Labels = new("Satli_Gui.Localization.Privacy", typeof(PrivacyPolicy).Assembly);
     private readonly string _path = Path.Combine(directory, "privacy-consent.txt");
 

@@ -35,6 +35,7 @@
     <Compile Include="../../src/Satli.Gui/Services/OpenAiPlanAuthorization.cs" Link="OpenAiPlanAuthorization.cs" />
     <Compile Include="../../src/Satli.Gui/Services/SteamMutationWorkflow.cs" Link="SteamMutationWorkflow.cs" />
     <Compile Include="../../src/Satli.Gui/Services/SteamProcessController.cs" Link="SteamProcessController.cs" />
+    <Compile Include="../../src/Satli.Gui/Services/LiteDiagnosticMonitor.cs" Link="LiteDiagnosticMonitor.cs" />
     <Compile Include="../../src/Satli.Gui/Services/LiteComponentSetupWorkflow.cs" Link="LiteComponentSetupWorkflow.cs" />
   </ItemGroup>
 </Project>

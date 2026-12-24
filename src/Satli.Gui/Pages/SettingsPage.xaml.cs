@@ -312,7 +312,7 @@ public sealed partial class SettingsPage : Page
         var content = new StackPanel { Spacing = 12, MaxWidth = 480 };
         content.Children.Add(new TextBlock
         {
-            Text = "Debug 仅用于复现和追踪难以定位的软件问题。它会尽可能记录每次操作的参数、执行步骤、CLI 原始事件、耗时、标准错误和完整异常信息。",
+            Text = "Debug 仅用于复现和追踪难以定位的软件问题。它会尽可能记录每次操作的参数、执行步骤、CLI 原始事件、耗时、标准错误和完整异常信息。保持 SATLI 打开时，还会记录本机 SATLI-lite 的连接状态和显示处理计数。",
             TextWrapping = TextWrapping.Wrap,
         });
         content.Children.Add(new TextBlock

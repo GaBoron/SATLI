@@ -906,7 +906,7 @@
     <value>深色</value>
   </data>
   <data name="DebugLogsHelp" xml:space="preserve">
-    <value>包含完整路径、运行环境和异常堆栈。重启后恢复为“详细”。</value>
+    <value>包含完整路径、运行环境和异常堆栈，以及 SATLI-lite 的连接状态和显示统计。重启后恢复为“详细”。</value>
   </data>
   <data name="DebugThisSession" xml:space="preserve">
     <value>调试（本次）</value>

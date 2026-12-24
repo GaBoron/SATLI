@@ -906,7 +906,7 @@
     <value>深色</value>
   </data>
   <data name="DebugLogsHelp" xml:space="preserve">
-    <value>包含完整路徑、執行環境和例外堆疊。重新啟動後恢復為「詳細」。</value>
+    <value>包含完整路徑、執行環境和例外堆疊，以及 SATLI-lite 的連線狀態和顯示統計。重新啟動後恢復為「詳細」。</value>
   </data>
   <data name="DebugThisSession" xml:space="preserve">
     <value>除錯（本次）</value>

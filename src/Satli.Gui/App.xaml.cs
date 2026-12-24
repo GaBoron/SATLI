@@ -95,6 +95,10 @@ public partial class App : Application
             _mainInstance.Activated += MainInstance_Activated;
             var window = new MainWindow();
             Window = window;
+            window.Closed += (_, _) =>
+            {
+                if (ViewModelInstance.IsValueCreated) ViewModel.LiteDiagnostics.Stop();
+            };
             if (Privacy.IsAccepted())
             {
                 PrepareUserData();

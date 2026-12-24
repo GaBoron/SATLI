@@ -906,7 +906,7 @@ Descripción: {3} → {4}</value>
     <value>Oscuro</value>
   </data>
   <data name="DebugLogsHelp" xml:space="preserve">
-    <value>Incluye rutas completas, datos del sistema y trazas de pila. Vuelve a Detallado al reiniciar.</value>
+    <value>Incluye rutas completas, datos del sistema y trazas de pila, además del estado de conexión y las estadísticas de visualización de SATLI-lite. Vuelve a Detallado al reiniciar.</value>
   </data>
   <data name="DebugThisSession" xml:space="preserve">
     <value>Depuración (esta sesión)</value>

@@ -10,6 +10,8 @@ namespace Satli_Gui.ViewModels;
 
 public sealed class MainViewModel : ObservableObject
 {
+    internal LiteDiagnosticMonitor LiteDiagnostics { get; } = new(message =>
+        App.Logs.WriteAsync("调试", "SATLI-lite 运行时", message, debug: true));
     private readonly SettingsService _settingsService = new();
     private readonly UpdateService _updateService = new();
     private readonly StoreUpdateService _storeUpdateService;
@@ -192,6 +194,8 @@ public sealed class MainViewModel : ObservableObject
         OnPropertyChanged(nameof(CurrentSteamDirectory));
         OnPropertyChanged(nameof(CurrentDataDirectory));
         App.Logs.Configure(settings.LoggingEnabled, settings.LogLevel, settings.LogRetentionDays);
+        LiteDiagnostics.Configure(App.Logs.IsDebugEnabled, settings.SteamDirectory,
+            () => LiteWorkflowService.Client(settings));
         if (enablingDebug)
         {
             await WriteDebugSessionHeaderAsync();

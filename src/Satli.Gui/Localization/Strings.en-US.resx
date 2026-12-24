@@ -906,7 +906,7 @@ Description: {3} → {4}</value>
     <value>Dark</value>
   </data>
   <data name="DebugLogsHelp" xml:space="preserve">
-    <value>Includes full paths, system details and stack traces. Resets to Detailed on restart.</value>
+    <value>Includes full paths, system details and stack traces, plus SATLI-lite connection status and display counters. Resets to Detailed on restart.</value>
   </data>
   <data name="DebugThisSession" xml:space="preserve">
     <value>Debug (this session)</value>
