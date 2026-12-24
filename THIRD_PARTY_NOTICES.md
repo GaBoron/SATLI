@@ -1,59 +1,54 @@
-# Third-Party Notices
+# 第三方声明
 
-This document summarizes the third-party software and content distributed with or accessed by SATLI. Each project retains its own copyright and license terms.
+本文档汇总 SATLI 随附或访问的第三方软件及内容。各项目均保留其自身的著作权和许可证条款。
 
-## Desktop application
+## 桌面应用程序
 
-### Framework and libraries
+### 框架与库
 
-The Windows desktop interface uses the following dependencies:
+Windows 桌面界面使用以下依赖：
 
-- Microsoft Windows App SDK — MIT License
-- Microsoft Windows SDK Build Tools — MIT License
-- CommunityToolkit.Mvvm — MIT License
-- [Microsoft IdentityModel](https://github.com/AzureAD/azure-activedirectory-identitymodel-extensions-for-dotnet) (Microsoft, 8.19.1) — MIT License, used to validate OpenID Connect ID tokens
-- [Microsoft.Bcl.Cryptography](https://github.com/dotnet/runtime) (Microsoft, 10.0.16) — MIT License, cryptographic support for IdentityModel
-- Markdig — BSD 2-Clause License; used to render GitHub Release Markdown
+- Microsoft Windows App SDK — MIT 许可证
+- Microsoft Windows SDK Build Tools — MIT 许可证
+- CommunityToolkit.Mvvm — MIT 许可证
+- [Microsoft IdentityModel](https://github.com/AzureAD/azure-activedirectory-identitymodel-extensions-for-dotnet)（Microsoft，8.19.1）— MIT 许可证，用于验证 OpenID Connect ID 令牌
+- [Microsoft.Bcl.Cryptography](https://github.com/dotnet/runtime)（Microsoft，10.0.16）— MIT 许可证，为 IdentityModel 提供密码学支持
+- Markdig — BSD 2-Clause 许可证，用于渲染 GitHub Release 中的 Markdown 内容
 
-### Distribution packaging
+### 分发与打包
 
-The independently distributed Windows installer is built with Inno Setup and includes the official Simplified Chinese message file from the Inno Setup source repository. Inno Setup and its message files remain subject to the Inno Setup license and their respective copyright notices.
+独立分发的 Windows 安装程序使用 Inno Setup 构建，并包含来自 Inno Setup 源代码仓库的官方简体中文消息文件。Inno Setup 及其消息文件仍受 Inno Setup 许可证及各自版权声明的约束。
 
-### Command-line and core runtime
+### 命令行与核心运行时
 
-SATLI's command core and shared business logic are implemented with .NET and run
-inside the desktop application. A separate command-line host is available in the
-source tree for development and automation and is not included in desktop packages.
-No Python runtime, Dulwich, urllib3, or Git installation is included or required.
+SATLI 的命令行核心与共用业务逻辑基于 .NET 实现，并在桌面应用程序内部运行。源代码仓库另提供一个独立的命令行宿主，供开发与自动化使用，不包含在桌面发行包中。
 
-### Optional AI services
+SATLI 不随附也不要求安装 Python 运行时、Dulwich、urllib3 或 Git。
 
-SATLI can send translation requests to a service the user selects. Each provider's terms and usage limits apply.
-The optional [GitHub Copilot CLI](https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-command-reference)
-integration uses a separately installed client. SATLI does not distribute that client or any model weights.
+### 可选 AI 服务
 
-### Steam display integration
+SATLI 可向用户选定的服务发送翻译请求，适用相应服务提供商的条款及用量限制。
 
-SATLI can download the independent MIT-licensed
-[SATLI-lite](https://github.com/GaBoron/SATLI-lite) plugin from its official GitHub Releases
-when the user confirms installation in Settings or during JSON display management.
-No display plugin or its JavaScript/Lua build dependencies are bundled.
-SATLI-lite requires the MIT-licensed
-[Millennium](https://github.com/SteamClientHomebrew/Millennium) framework.
-When the user confirms setup, SATLI downloads missing Millennium components from
-the framework's official GitHub Releases, verifies the published asset digest,
-and installs the Windows archive into the selected Steam directory. Existing
-installations are preserved. Neither Millennium nor its standalone installer is
-bundled with SATLI; Millennium retains its own copyright and [MIT license](https://github.com/SteamClientHomebrew/Millennium/blob/main/LICENSE.md).
+可选的 [GitHub Copilot CLI](https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-command-reference) 集成功能使用单独安装的客户端。SATLI 不分发该客户端或任何模型权重。
 
-## Translation data and game content
+### Steam 显示集成
 
-SATLI downloads community-maintained achievement schema files from [GaBoron/steam-achievement-translation-library](https://github.com/GaBoron/steam-achievement-translation-library). That repository has its own mixed-rights notice.
+用户在设置中或进行 JSON 显示管理时确认安装后，SATLI 可从官方 GitHub Releases 下载采用 MIT 许可证的独立插件 [SATLI-lite](https://github.com/GaBoron/SATLI-lite)。
 
-Original game content, achievement text, Steam schema content, names, and trademarks remain the property of their respective rights holders.
+SATLI 不随附任何显示插件及其 JavaScript/Lua 构建依赖。
 
-## Acknowledgements
+SATLI-lite 依赖采用 MIT 许可证的 [Millennium](https://github.com/SteamClientHomebrew/Millennium) 框架。用户确认配置后，SATLI 从该框架的官方 GitHub Releases 下载缺失的组件，验证发布资产的校验摘要，并将 Windows 压缩包安装至选定的 Steam 目录。已有安装将予以保留。
 
-Thanks to GitHub user [KneeArcher](https://github.com/KneeArcher) for sharing a prototype in translation-library Issue #94 and for helping define the desired workflow. The contributor explicitly licensed the source ZIP attached to that issue under the MIT License in [this comment](https://github.com/GaBoron/steam-achievement-translation-library/issues/94#issuecomment-4935293487). The initial SATLI implementation remains an independent clean-room implementation and does not copy the prototype's source.
+SATLI 不随附 Millennium 或其独立安装程序；Millennium 保留其自身的著作权及 [MIT 许可证](https://github.com/SteamClientHomebrew/Millennium/blob/main/LICENSE.md)。
 
-The separate MIT-licensed [PanVena/SteamAchievementLocalizer](https://github.com/PanVena/SteamAchievementLocalizer) project edits and authors Steam achievement localizations. SATLI integrates translation discovery, import, editing, installation, restoration, and management in one Windows application.
+## 翻译数据与游戏内容
+
+SATLI 从 [GaBoron/steam-achievement-translation-library](https://github.com/GaBoron/steam-achievement-translation-library) 下载由社区维护的成就架构文件。该仓库具有独立的混合权利声明。
+
+原始游戏内容、成就文本、Steam 架构内容、名称及商标均归各自权利人所有。
+
+## 致谢
+
+感谢 GitHub 用户 [KneeArcher](https://github.com/KneeArcher) 在翻译库的 Issue #94 中分享原型，并协助明确所需的工作流程。该贡献者在[此评论](https://github.com/GaBoron/steam-achievement-translation-library/issues/94#issuecomment-4935293487)中明确声明，该 Issue 所附的源代码 ZIP 压缩包采用 MIT 许可证。SATLI 的初始实现仍为独立的洁净室实现，未复制该原型的源代码。
+
+采用 MIT 许可证的独立项目 [PanVena/SteamAchievementLocalizer](https://github.com/PanVena/SteamAchievementLocalizer) 用于编辑和制作 Steam 成就本地化内容。SATLI 则在一个 Windows 应用程序中集成了翻译查找、导入、编辑、安装、恢复与管理功能。
