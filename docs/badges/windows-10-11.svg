@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="139" height="24" viewBox="0 0 139 24" role="img" aria-label="Windows 10 / 11">
+<svg xmlns="http://www.w3.org/2000/svg" width="112" height="20" viewBox="0 0 112 20" role="img" aria-label="Windows 10 / 11">
   <title>Windows 10 / 11</title>
-  <rect width="139" height="24" rx="6" fill="#0969DA"/>
-  <path transform="translate(8 5) scale(0.875)" d="M1 2h14v9H1ZM8 11v3m-3 0h6" fill="none" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-  <text x="26" y="17" fill="white" font-family="Arial, Liberation Sans, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="13" font-weight="600">Windows 10 / 11</text>
+  <rect width="112" height="20" rx="5" fill="#0969DA"/>
+  <path transform="translate(6 4) scale(0.75)" d="M1 2h14v9H1ZM8 11v3m-3 0h6" fill="none" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="21" y="14" textLength="85" lengthAdjust="spacingAndGlyphs" fill="white" font-family="Arial, Liberation Sans, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="11" font-weight="600">Windows 10 / 11</text>
 </svg>
