@@ -11,17 +11,17 @@
 <p align="center">在 Windows 上查找、安装、编辑和管理 Steam 成就翻译。</p>
 
 <p align="center">
-  <a href="https://apps.microsoft.com/detail/9PB7V9S03K80"><img src="docs/assets/badges/store.svg" alt="Microsoft Store"></a>
-  <a href="https://github.com/GaBoron/SATLI/releases/latest"><img src="docs/assets/badges/release.svg" alt="最新版本"></a>
-  <img src="docs/assets/badges/windows.svg" alt="Windows 10 / 11">
-  <a href="LICENSE"><img src="docs/assets/badges/license.svg" alt="MIT License"></a>
+  <a href="https://apps.microsoft.com/detail/9PB7V9S03K80"><img src="docs/assets/badges/solid/store.svg" alt="Microsoft Store"></a>
+  <a href="https://github.com/GaBoron/SATLI/releases/latest"><img src="docs/assets/badges/solid/release.svg" alt="最新版本"></a>
+  <img src="docs/assets/badges/solid/windows.svg" alt="Windows 10 / 11">
+  <a href="LICENSE"><img src="docs/assets/badges/solid/license.svg" alt="MIT License"></a>
 </p>
 
 <p align="center">
-  <a href="docs/USAGE.md"><img src="docs/assets/badges/guide.svg" alt="使用指南"></a>
-  <a href="https://github.com/GaBoron/SATLI/issues/new/choose"><img src="docs/assets/badges/issues.svg" alt="反馈问题"></a>
-  <a href="https://www.ifdian.net/a/gaboron"><img src="docs/assets/badges/sponsor.svg" alt="赞助开发者"></a>
-  <a href="mailto:SATLI.support@proton.me"><img src="docs/assets/badges/support.svg" alt="获取支持"></a>
+  <a href="docs/USAGE.md"><img src="docs/assets/badges/solid/guide.svg" alt="使用指南"></a>
+  <a href="https://github.com/GaBoron/SATLI/issues/new/choose"><img src="docs/assets/badges/solid/issues.svg" alt="反馈问题"></a>
+  <a href="https://www.ifdian.net/a/gaboron"><img src="docs/assets/badges/solid/sponsor.svg" alt="赞助开发者"></a>
+  <a href="mailto:SATLI.support@proton.me"><img src="docs/assets/badges/solid/support.svg" alt="获取支持"></a>
 </p>
 
 > [!IMPORTANT]

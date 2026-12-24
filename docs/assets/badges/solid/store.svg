@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="164" height="38" viewBox="0 0 164 38" role="img" aria-label="Microsoft Store">
+  <title>Microsoft Store</title>
+  <rect fill="#0067b8" x=".5" y=".5" width="163" height="37" rx="9"/>
+  <g stroke="#ffffff" transform="translate(12 9) scale(.833333)" fill="none" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="14" rx="2"/><path d="M8 7V5a4 4 0 0 1 8 0v2M9 11h6v6H9zM12 11v6M9 14h6"/></g>
+  <text fill="#ffffff" x="42" y="19" dominant-baseline="central" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="13.5" font-weight="600">Microsoft Store</text>
+</svg>
