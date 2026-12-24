@@ -8,7 +8,7 @@
   <sub>Steam Achievement Translation &amp; Localization Integrator</sub>
 </p>
 
-<p align="center">在 Windows 上查找、安装、编辑和管理 Steam 成就翻译。</p>
+<p align="center">在 Windows 上获取、应用、制作和分享 Steam 成就翻译。</p>
 
 <p align="center">
   <a href="https://apps.microsoft.com/detail/9PB7V9S03K80"><img src="docs/assets/badges/solid/store.svg" alt="Microsoft Store"></a>
@@ -24,30 +24,45 @@
   <a href="mailto:SATLI.support@proton.me"><img src="docs/assets/badges/solid/support.svg" alt="获取支持"></a>
 </p>
 
-> [!IMPORTANT]
-> Steam 更新可能覆盖本机 BIN 成就缓存。如果只是希望在 Steam 中显示译文，建议使用独立的 [SATLI lite](https://github.com/GaBoron/SATLI-lite) 插件，无需改写 BIN；SATLI 桌面版也能管理 lite 译文，并保留 BIN 编辑、备份和恢复能力。
+SATLI 是 Steam 成就翻译的管理工具。你可以下载社区译本，让成就名称和说明显示为熟悉的语言，也可以自己翻译并分享给其他玩家。它不是成就解锁器。
 
 ## 快速开始
 
-1. 从 Microsoft Store 安装 SATLI，或在 [Releases](https://github.com/GaBoron/SATLI/releases/latest) 下载独立安装版。
-2. 打开软件，在“云端”页搜索游戏并预览译本。
-3. 选择“JSON（lite）”在 Steam 中显示译文。SATLI 会下载安装缺少的 Millennium 和 lite，已有组件会保留；随后按指引启用插件。BIN 安装默认锁定，可在设置中开启“使用旧方式安装”后解锁。
+1. 推荐从 [Microsoft Store](https://apps.microsoft.com/detail/9PB7V9S03K80) 安装；也可以在 [GitHub Releases](https://github.com/GaBoron/SATLI/releases/latest) 下载独立安装版。
+2. 打开 SATLI，在「云端」页面搜索游戏，进入「查看成就」，预览合适的译本。
+3. 点击「安装」，默认选择 **JSON（lite）**。如果缺少 Millennium 或 SATLI lite，软件会提示下载安装；按指引在 Steam 中启用插件即可。
 
-需要 Windows 10 2004 或更新版本、x64 处理器及 Steam。安装渠道、权限与操作说明见 [使用指南](docs/USAGE.md)。
+系统要求：Windows 10 2004 或更新版本、x64 处理器。具体安装步骤见[使用指南](docs/USAGE.md)。
+
+## 选择译文显示方式
+
+| 方式 | 有什么区别 |
+| --- | --- |
+| **JSON（推荐）** | 通过 SATLI lite 在 Steam 中显示译文，不修改本机 BIN 成就缓存。 |
+| BIN（旧方式） | 修改 Steam 本机成就缓存，支持校验、备份与恢复。默认锁定，可在设置中解锁。 |
+
+Steam 更新可能覆盖 BIN 缓存，因此建议优先使用 JSON。如果只需要在 Steam 中下载、显示译文，不想安装桌面管理器，也可以独立使用 [SATLI lite](https://github.com/GaBoron/SATLI-lite)。
 
 ## 主要功能
 
-| 功能 | 说明 |
+| 功能 | 能做什么 |
 | --- | --- |
-| 译本查找 | 搜索社区译本，预览不同语言与版本，支持离线缓存 |
-| 安装与恢复 | 校验并安装 BIN，自动备份、检查状态和恢复文件 |
-| lite 集成 | 安装和连接 SATLI lite，发送 JSON 译文、查看状态并编辑已有译文 |
-| 翻译制作 | 编辑 BIN 或创建无 BIN 的 JSON 工程，支持 AI 参考翻译、导入和导出 |
-| 社区协作 | 请求译本、导出投稿文件及报告过期或无效译本 |
+| 查找译本 | 按游戏名或 App ID 搜索社区翻译，预览语言与版本，支持离线缓存 |
+| 管理译本 | 管理已安装的 JSON 与 BIN，查看状态、编辑译文、备份或恢复 BIN |
+| 制作翻译 | 从公开成就数据、已有 JSON 或真实 BIN 开始，编辑名称和说明，支持 AI 辅助及导出 |
+| 社区协作 | 请求缺少的译本，贡献或更新翻译，报告过期或不生效的文件 |
 
-## 翻译与项目生态
+## 制作和贡献译本
 
-[SATLI lite](https://github.com/GaBoron/SATLI-lite) 负责 Steam 内的译文显示；[Steam 成就翻译库](https://github.com/GaBoron/steam-achievement-translation-library) 提供社区译本及投稿入口；[Steam Achievement Localizer Skill](https://github.com/GaBoron/steam-achievement-localizer-skill) 可辅助研究与制作译文。具体投稿步骤见 [翻译库贡献指南](https://github.com/GaBoron/steam-achievement-translation-library/blob/main/docs/CONTRIBUTING.md)，SATLI 内的操作方式见 [使用指南](docs/USAGE.md#请求或贡献翻译)。
+在「翻译制作」页面创建 JSON 工程，无需安装对应游戏；也可在「本地」页面编辑真实 BIN。翻译完成后导出独立 JSON 或标准投稿 ZIP，人工校对，再按[贡献指南](https://github.com/GaBoron/steam-achievement-translation-library/blob/main/docs/CONTRIBUTING.md)提交。
+
+可以手动翻译，也可以使用 SATLI 的 AI 辅助功能；不需要为了制作译本而购买 AI 服务。
+
+相关项目：
+
+- [Steam 成就翻译库](https://github.com/GaBoron/steam-achievement-translation-library)：提供社区译本下载、请愿和投稿入口。
+- [SATLI lite](https://github.com/GaBoron/SATLI-lite)：在 Steam 中显示 JSON 译文。
+- [Steam Achievement Localizer Skill](https://github.com/GaBoron/steam-achievement-localizer-skill)：供 AI 编程助手研究、制作及校验成就翻译。
 
 ## 文档
 
