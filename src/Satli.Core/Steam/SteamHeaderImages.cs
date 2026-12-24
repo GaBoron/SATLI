@@ -336,7 +336,7 @@ public static class SteamHeaderImages
             using var timeoutCts = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
             timeoutCts.CancelAfter(PerRequestTimeout);
             using var request = new HttpRequestMessage(HttpMethod.Get, uri);
-            request.Headers.UserAgent.ParseAdd("SATLI/4.1.0");
+            request.Headers.UserAgent.ParseAdd("SATLI/4.1.1");
             using var response = await client.SendAsync(
                 request,
                 HttpCompletionOption.ResponseHeadersRead,
@@ -380,7 +380,7 @@ public static class SteamHeaderImages
             using var timeoutCts = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
             timeoutCts.CancelAfter(PerRequestTimeout);
             using var request = new HttpRequestMessage(HttpMethod.Get, uri);
-            request.Headers.UserAgent.ParseAdd("SATLI/4.1.0");
+            request.Headers.UserAgent.ParseAdd("SATLI/4.1.1");
             using var response = await client.SendAsync(
                 request,
                 HttpCompletionOption.ResponseHeadersRead,
