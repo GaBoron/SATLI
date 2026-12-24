@@ -11,13 +11,10 @@
 <p align="center">在 Windows 上查找、安装、编辑和管理 Steam 成就翻译。</p>
 
 <p align="center">
+  <a href="https://apps.microsoft.com/detail/9PB7V9S03K80"><img src="docs/assets/badges/store.svg" alt="Microsoft Store"></a>
   <a href="https://github.com/GaBoron/SATLI/releases/latest"><img src="docs/assets/badges/release.svg" alt="最新版本"></a>
   <img src="docs/assets/badges/windows.svg" alt="Windows 10 / 11">
   <a href="LICENSE"><img src="docs/assets/badges/license.svg" alt="MIT License"></a>
-</p>
-
-<p align="center">
-  <a href="https://get.microsoft.com/installer/download/9pb7v9s03k80?referrer=appbadge" target="_self"><img src="https://get.microsoft.com/images/zh-cn%20dark.svg" width="200" alt="从 Microsoft Store 获取"></a>
 </p>
 
 <p align="center">

@@ -1,14 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="130" height="38" viewBox="0 0 130 38" role="img" aria-label="最新版本">
   <title>最新版本</title>
   <style>
-    .surface { fill: #f6f8fa; stroke: #d0d7de; }
-    .icon { stroke: #24292f; }
-    .label { fill: #24292f; }
-    @media (prefers-color-scheme: dark) {
-      .surface { fill: #21262d; stroke: #484f58; }
-      .icon { stroke: #f0f6fc; }
-      .label { fill: #f0f6fc; }
-    }
+    .surface { fill: #5b4fc4; }
+    .icon { stroke: #fff; }
+    .label { fill: #fff; }
   </style>
   <rect class="surface" x=".5" y=".5" width="129" height="37" rx="9"/>
   <g class="icon" transform="translate(12 9) scale(.833333)" fill="none" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></g>
