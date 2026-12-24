@@ -66,6 +66,14 @@ Steam 更新可能覆盖 BIN 缓存，因此建议优先使用 JSON。如果只�
 
 ## 文档
 
-[使用指南](docs/USAGE.md) · [开发与命令行](docs/DEVELOPMENT.md) · [隐私条款](docs/PRIVACY.md) / [Privacy Policy](docs/privacy/en-US.md) · [第三方声明](THIRD_PARTY_NOTICES.md)
+| 文档 | 内容 |
+| --- | --- |
+| [使用指南](docs/USAGE.md) | 安装、下载译本、显示译文、制作翻译与常见问题 |
+| [贡献指南](https://github.com/GaBoron/steam-achievement-translation-library/blob/main/docs/CONTRIBUTING.md) | 投稿流程、文件要求与审核规则 |
+| [开发与命令行](docs/DEVELOPMENT.md) | 开发环境、源码构建与命令行用法 |
+| [隐私条款](docs/PRIVACY.md) · [English](docs/privacy/en-US.md) | 数据处理与隐私保护 |
+| [第三方声明](THIRD_PARTY_NOTICES.md) | 第三方软件及内容的权利声明 |
 
-程序代码采用 [MIT License](LICENSE)。第三方组件及翻译数据的权利归属见 [第三方声明](THIRD_PARTY_NOTICES.md)。
+## 许可证
+
+程序代码采用 [MIT License](LICENSE)。第三方组件及翻译数据的权利归属见[第三方声明](THIRD_PARTY_NOTICES.md)。
