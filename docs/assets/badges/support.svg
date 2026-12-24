@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="136" height="38" viewBox="0 0 136 38" role="img" aria-label="获取支持">
+  <title>获取支持</title>
+  <style>
+    .surface { fill: #f6f8fa; stroke: #d0d7de; }
+    .icon { stroke: #24292f; }
+    .label { fill: #24292f; }
+    @media (prefers-color-scheme: dark) {
+      .surface { fill: #21262d; stroke: #484f58; }
+      .icon { stroke: #f0f6fc; }
+      .label { fill: #f0f6fc; }
+    }
+  </style>
+  <rect class="surface" x=".5" y=".5" width="135" height="37" rx="9"/>
+  <g class="icon" transform="translate(12 9) scale(.833333)" fill="none" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></g>
+  <text class="label" x="42" y="19" dominant-baseline="central" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="13.5" font-weight="600">获取支持</text>
+</svg>
