@@ -9,8 +9,6 @@ namespace Satli.Cli;
 /// </summary>
 public static class CliApplication
 {
-    private static readonly object MigrationLock = new();
-
     public static async Task<int> RunAsync(
         IReadOnlyList<string> arguments,
         TextWriter output,
@@ -33,10 +31,15 @@ public static class CliApplication
                 && !args.Contains("-h", StringComparer.Ordinal)
                 && !args.Contains("--version", StringComparer.Ordinal))
             {
-                lock (MigrationLock)
+                DataDirectoryMigration.MigrateDefault(result =>
                 {
-                    DataDirectoryMigration.MigrateDefault();
-                }
+                    if (!result.HasWarnings) return;
+                    if (jsonLines)
+                        events.Emit(CommandDispatcher.Operation(args), "warning",
+                            new System.Text.Json.Nodes.JsonObject { ["message"] = result.Message });
+                    else
+                        error.WriteLine($"警告：{result.Message}");
+                });
             }
 
             if (args.Contains("--version", StringComparer.Ordinal))

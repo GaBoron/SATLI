@@ -101,7 +101,7 @@ public partial class App : Application
             };
             if (Privacy.IsAccepted())
             {
-                PrepareUserData();
+                await Task.Run(PrepareUserData);
                 window.OpenDesktop();
             }
             else
@@ -117,12 +117,14 @@ public partial class App : Application
         }
     }
 
+    internal static Satli.Core.State.MigrationReport? Migration { get; private set; }
+
     // Migrate only after consent, before creating a receipt in an otherwise empty destination.
     internal static void PrepareUserData()
     {
         try
         {
-            ApplicationDataPaths.MigrateDefaultDirectory();
+            ApplicationDataPaths.MigrateDefaultDirectory(result => Migration = result);
         }
         catch (Exception exception) when (exception is IOException or UnauthorizedAccessException)
         {

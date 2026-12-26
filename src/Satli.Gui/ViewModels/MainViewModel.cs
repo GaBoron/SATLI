@@ -126,6 +126,10 @@ public sealed class MainViewModel : ObservableObject
         App.SteamHeaders.NotifySettingsChanged(Settings, Translations.DetectedSteamDirectory);
         OnPropertyChanged(nameof(Settings));
         App.Logs.Configure(Settings.LoggingEnabled, Settings.LogLevel, Settings.LogRetentionDays);
+        if (App.Migration is { } migration)
+        {
+            await App.Logs.WriteAsync(migration.HasWarnings ? "警告" : "信息", "数据迁移", migration.Message);
+        }
         await App.Logs.WriteAsync("信息", "应用", "设置已加载，开始初始化。");
         await App.Logs.WriteAsync("详细", "隐私", $"已确认本机隐私条款，修订日期={PrivacyPolicy.Revision}。", detailed: true);
         await App.Logs.WriteAsync("详细", "界面语言",
