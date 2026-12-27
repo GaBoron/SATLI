@@ -20,12 +20,20 @@ public sealed partial class TranslationManagementViewModel
         RunLiteImportAsync(game, () => _lite.ApplyAsync(root, game, variantId, language, _settings(), local),
             local ? UiText.Get("TrustedLocalSnapshot") : UiText.Get("OnlineJson"));
 
+    public Task SendEditedLiteAsync(XamlRoot root, GameItem game, string language, JsonObject translation) =>
+        SendEditedLiteCoreAsync(root, game, language, () => Task.FromResult(translation));
+
     public Task SendEditedLiteAsync(XamlRoot root, GameItem game, string language, IReadOnlyList<CorePreviewRow> rows,
         string variantId = "local-edit") =>
+        // The editor supplies an immutable text snapshot, with no invented BIN hash or draft writeback.
+        SendEditedLiteCoreAsync(root, game, language,
+            () => Task.Run(() => LiteTranslation.FromRows(game.AppId, variantId, rows)));
+
+    private Task SendEditedLiteCoreAsync(XamlRoot root, GameItem game, string language,
+        Func<Task<JsonObject>> buildTranslation) =>
         RunLiteImportAsync(game, async () =>
         {
-            // The editor supplies an immutable text snapshot, with no invented BIN hash or draft writeback.
-            var translation = await Task.Run(() => LiteTranslation.FromRows(game.AppId, variantId, rows));
+            var translation = await buildTranslation();
             var preview = await Task.Run(() => LitePreview(game, translation));
             return await _lite.ApplyTranslationAsync(root, game, translation, preview,
                 language, _settings(), "edited");

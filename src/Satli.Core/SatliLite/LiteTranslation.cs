@@ -1,5 +1,6 @@
 using System.Text.Json.Nodes;
 using Satli.Core.Formats;
+using Satli.Core.TranslationProjects;
 
 namespace Satli.Core.SatliLite;
 
@@ -12,4 +13,7 @@ public static class LiteTranslation
     public static JsonObject FromRows(string appId, string variantId,
         IReadOnlyList<AchievementPreviewRow> rows, string? sourceSha256 = null) =>
         TranslationJson.FromRows(appId, variantId, rows, sourceSha256);
+
+    public static JsonObject FromProject(TranslationProject project) =>
+        project.Build(forPublication: true);
 }

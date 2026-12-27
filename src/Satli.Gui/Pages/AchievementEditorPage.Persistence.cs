@@ -1,6 +1,8 @@
+using System.Text.Json.Nodes;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Satli.Core;
+using Satli.Core.SatliLite;
 using Satli_Gui.Models;
 using Satli_Gui.Services;
 using Satli_Gui.Localization;
@@ -49,7 +51,8 @@ public sealed partial class AchievementEditorPage
         {
             if (!await SaveDraftCheckpointAsync(force: true)) return;
             await App.Logs.WriteAsync("信息", "SATLI-lite", "开始发送前的 JSON 工程校验。");
-            try { await Task.Run(() => project.Build(forPublication: true)); }
+            JsonObject translation;
+            try { translation = await Task.Run(() => LiteTranslation.FromProject(project)); }
             catch (Exception exception)
             {
                 App.ViewModel.ShowInfo(UiText.Format("TranslationValidationFailed", exception.Message), InfoBarSeverity.Error);
@@ -61,6 +64,11 @@ public sealed partial class AchievementEditorPage
                 return;
             }
             await App.Logs.WriteAsync("信息", "SATLI-lite", "发送前的 JSON 工程校验通过。");
+            await App.Logs.WriteAsync("详细", "SATLI-lite",
+                $"JSON 工程译本已构建。App ID={project.AppId}；语言数={translation["languages"]?.AsArray().Count ?? 0}；目标语言={_targetLanguage}。",
+                detailed: true);
+            await RunBusyAsync(() => App.ViewModel.Translations.SendEditedLiteAsync(XamlRoot, _game, _targetLanguage, translation));
+            return;
         }
         var rows = _inspection.Rows.Select(row => new Satli.Core.Formats.AchievementPreviewRow(row.Index, row.ApiName,
             new Dictionary<string, Satli.Core.Formats.AchievementTranslation>(StringComparer.Ordinal)
@@ -68,7 +76,7 @@ public sealed partial class AchievementEditorPage
                 [_targetLanguage] = new(row.TargetName, row.TargetDescription),
             })).ToArray();
         await RunBusyAsync(() => App.ViewModel.Translations.SendEditedLiteAsync(XamlRoot, _game, _targetLanguage, rows,
-            _project?.VariantId ?? "local-edit"));
+            "local-edit"));
     }
 
     private async void Save_Click(object sender, RoutedEventArgs e)

@@ -1,6 +1,8 @@
 using System.Text.Json.Nodes;
 using Satli.Core.FileSystem;
+using Satli.Core.Formats;
 using Satli.Core.SatliLite;
+using Satli.Core.TranslationProjects;
 using Xunit;
 
 namespace Satli.Workflow.Tests;
@@ -135,6 +137,38 @@ public sealed class LiteImportWorkflowTests
         Assert.Equal(2, confirmations);
         Assert.Equal("revision-1", mailbox.LastImport!["conflict"]!["expected_revision"]!.ToString());
         Assert.Single(mailbox.Requests, request => request["operation"]!.ToString() == "import");
+    }
+
+    [Fact]
+    public async Task MultiLanguageProjectImportPreservesOtherLanguagesWhileSettingTargetLanguage()
+    {
+        var source = TranslationJson.FromRows("570", "reviewed", [new(1, "ACH_ONE", new Dictionary<string, AchievementTranslation>(StringComparer.Ordinal)
+        {
+            ["english"] = new("First Blood", "Win your first match."),
+            ["japanese"] = new("初勝利", "最初の試合に勝つ。"),
+            ["schinese"] = new("旧译名", "旧说明"),
+        })]);
+        var project = TranslationProject.Create(source, "Dota 2", "schinese", "test fixture");
+        project.Edits["ACH_ONE"] = new("首胜", "赢得你的第一场比赛。");
+
+        var translation = LiteTranslation.FromProject(project);
+        await using var mailbox = new Mailbox();
+        var result = await new LiteImportWorkflow(mailbox.Client).ApplyAsync("570", translation, project.TargetLanguage, "edited",
+            () => Task.FromResult(true), _ => throw new Exception("no existing translation"));
+
+        Assert.True(result!.Succeeded);
+        Assert.Equal("schinese", mailbox.LastImport!["language"]!.ToString());
+        var sent = mailbox.LastImport["translation"]!.AsObject();
+        Assert.Equal("reviewed", sent["variant_id"]!.ToString());
+        Assert.Equal(["english", "japanese", "schinese"],
+            sent["languages"]!.AsArray().Select(item => item!.GetValue<string>()).ToArray());
+        var translations = sent["achievements"]!["ACH_ONE"]!["translations"]!.AsObject();
+        Assert.Equal("First Blood", translations["english"]!["name"]!.GetValue<string>());
+        Assert.Equal("Win your first match.", translations["english"]!["description"]!.GetValue<string>());
+        Assert.Equal("初勝利", translations["japanese"]!["name"]!.GetValue<string>());
+        Assert.Equal("最初の試合に勝つ。", translations["japanese"]!["description"]!.GetValue<string>());
+        Assert.Equal("首胜", translations["schinese"]!["name"]!.GetValue<string>());
+        Assert.Equal("赢得你的第一场比赛。", translations["schinese"]!["description"]!.GetValue<string>());
     }
 
     private static JsonObject Translation() => JsonNode.Parse("""
