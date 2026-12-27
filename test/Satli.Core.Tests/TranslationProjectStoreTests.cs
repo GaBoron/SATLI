@@ -62,6 +62,69 @@ public sealed class TranslationProjectStoreTests : IDisposable
         Assert.Equal("New name", Assert.Single((await Store.LoadAllAsync()).Projects).GameName);
     }
 
+    [Fact]
+    public async Task SaveRefusesToOverwriteWhenAnotherInstanceSavedNewerContent()
+    {
+        var source = TranslationJson.FromRows("570", "default",
+            [new(1, "FIRST", new Dictionary<string, AchievementTranslation> { ["english"] = new("First", "Win.") })]);
+        var initial = TranslationProject.Create(source, "Game", "schinese", "source.json");
+        initial.Edits["FIRST"] = new("初版", "初版描述");
+        await Store.SaveAsync(initial);
+
+        var instanceA = Assert.Single((await Store.LoadAllAsync()).Projects);
+        var instanceB = Assert.Single((await Store.LoadAllAsync()).Projects);
+
+        instanceA.Edits["FIRST"] = new("A的新内容", "A的新描述");
+        await Store.SaveAsync(instanceA);
+
+        instanceB.Edits["FIRST"] = new("B的旧内容", "B的旧描述");
+        await Assert.ThrowsAsync<InvalidDataException>(() => Store.SaveAsync(instanceB));
+
+        var current = Assert.Single((await Store.LoadAllAsync()).Projects);
+        Assert.Equal("A的新内容", current.Edits["FIRST"].Name);
+        Assert.Equal("A的新描述", current.Edits["FIRST"].Description);
+
+        // Instance A holds the updated fingerprint and can continue saving.
+        instanceA.Edits["FIRST"] = new("A的二次保存", "A的二次描述");
+        await Store.SaveAsync(instanceA);
+        var latest = Assert.Single((await Store.LoadAllAsync()).Projects);
+        Assert.Equal("A的二次保存", latest.Edits["FIRST"].Name);
+    }
+
+    [Fact]
+    public async Task SaveRefusesUnsavedProjectWithCollidingId()
+    {
+        var existing = new TranslationProject { AppId = "570", GameName = "Original" };
+        await Store.SaveAsync(existing);
+
+        var colliding = new TranslationProject { Id = existing.Id, AppId = "570", GameName = "Overwrite" };
+        await Assert.ThrowsAsync<InvalidDataException>(() => Store.SaveAsync(colliding));
+
+        Assert.Equal("Original", Assert.Single((await Store.LoadAllAsync()).Projects).GameName);
+    }
+
+    [Fact]
+    public async Task PendingProjectWithSourcePreservesFingerprintAcrossSave()
+    {
+        var pending = new TranslationProject { AppId = "570", GameName = "Game", TargetLanguage = "schinese" };
+        await Store.SaveAsync(pending);
+
+        var source = TranslationJson.FromRows("570", "default",
+            [new(1, "FIRST", new Dictionary<string, AchievementTranslation> { ["english"] = new("First", "Win.") })]);
+        var retrievedAt = DateTimeOffset.UtcNow;
+        var ready = pending.WithSource(source, "Game", "Steam 公开页面 · english", retrievedAt);
+        await Store.SaveAsync(ready);
+
+        var loaded = Assert.Single((await Store.LoadAllAsync()).Projects);
+        Assert.Equal(pending.Id, loaded.Id);
+        Assert.True(loaded.IsReady);
+        Assert.Equal(retrievedAt, loaded.RetrievedAt);
+
+        // A stale pending reference cannot overwrite the promoted draft.
+        pending.PreparationError = "stale error";
+        await Assert.ThrowsAsync<InvalidDataException>(() => Store.SaveAsync(pending));
+    }
+
     public void Dispose()
     {
         if (_root.Parent?.FullName != Path.TrimEndingDirectorySeparator(Path.GetFullPath(Path.GetTempPath())))

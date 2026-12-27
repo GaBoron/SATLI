@@ -123,11 +123,9 @@ public sealed partial class TranslationProjectsPage : Page
                 timeout.CancelAfter(TimeSpan.FromSeconds(60));
                 var languages = language.Split(',', StringSplitOptions.TrimEntries | StringSplitOptions.RemoveEmptyEntries);
                 var source = await Task.Run(() => SteamPublicAchievements.FetchManyAsync(client, pending.AppId, languages, pending.VariantId, timeout.Token));
-                var pendingId = pending.Id;
-                pending = TranslationProject.Create(source.Translation,
-                    string.IsNullOrWhiteSpace(GameNameBox.Text) ? source.GameName : pending.GameName, Target, source.Source);
-                pending.Id = pendingId;
-                pending.RetrievedAt = source.RetrievedAt;
+                pending = pending.WithSource(source.Translation,
+                    string.IsNullOrWhiteSpace(GameNameBox.Text) ? source.GameName : pending.GameName,
+                    source.Source, source.RetrievedAt);
                 if (source.Warnings?.Count > 0)
                 {
                     App.ViewModel.ShowInfo(string.Join("\n", source.Warnings), InfoBarSeverity.Warning);

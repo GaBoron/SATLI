@@ -68,6 +68,18 @@ public sealed class TranslationProject
                 item => new AchievementTranslation(item.Value!["name"]!.GetValue<string>(),
                     item.Value!["description"]!.GetValue<string>()), StringComparer.Ordinal))).ToArray();
 
+    /// <summary>Populates a pending record with fetched source data while preserving identity and stored fingerprint.</summary>
+    public TranslationProject WithSource(JsonObject original, string gameName, string source, DateTimeOffset retrievedAt)
+    {
+        var next = Create(original, gameName, TargetLanguage, source);
+        if (next.AppId != AppId || next.VariantId != VariantId)
+            throw new UsageException("新来源的 App ID 或 Variant 与工程不一致。");
+        next.Id = Id;
+        next.RetrievedAt = retrievedAt;
+        next.StoredFingerprint = StoredFingerprint;
+        return next;
+    }
+
     /// <summary>Explicit migration copies only exact API IDs. The caller retains the old project on disk.</summary>
     public TranslationProject Rebase(JsonObject original, string source)
     {

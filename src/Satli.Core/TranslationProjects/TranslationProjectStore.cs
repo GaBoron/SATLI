@@ -23,13 +23,32 @@ public sealed class TranslationProjectStore(string directory)
             {
                 Validate(project);
                 var path = ProjectPath(project.Id);
-                if (project.StoredFingerprint is not null && !File.Exists(path))
-                    throw new InvalidDataException("草稿已移除或无法访问，不能覆盖保存。");
+                FileOperations.EnsureNoReparsePoints(path);
+                if (project.StoredFingerprint is { } fingerprint)
+                {
+                    if (!File.Exists(path))
+                        throw new InvalidDataException("草稿已移除或无法访问，不能覆盖保存。");
+                    if (new FileInfo(path).Length > MaximumFileBytes || FileOperations.Sha256(path) != fingerprint)
+                        throw new InvalidDataException("草稿已更改，请重新加载最新内容后再保存。");
+                }
+                else if (File.Exists(path))
+                {
+                    throw new InvalidDataException("草稿已存在，不能覆盖保存。");
+                }
+                var previousSavedAt = project.SavedAt;
                 project.SavedAt = DateTimeOffset.UtcNow;
-                var bytes = JsonSerializer.SerializeToUtf8Bytes(project, new JsonSerializerOptions
-                    { Encoder = System.Text.Encodings.Web.JavaScriptEncoder.UnsafeRelaxedJsonEscaping });
-                FileOperations.WriteDurable(path, bytes);
-                project.StoredFingerprint = FileOperations.Sha256(bytes);
+                try
+                {
+                    var bytes = JsonSerializer.SerializeToUtf8Bytes(project, new JsonSerializerOptions
+                        { Encoder = System.Text.Encodings.Web.JavaScriptEncoder.UnsafeRelaxedJsonEscaping });
+                    FileOperations.WriteDurable(path, bytes);
+                    project.StoredFingerprint = FileOperations.Sha256(bytes);
+                }
+                catch
+                {
+                    project.SavedAt = previousSavedAt;
+                    throw;
+                }
             });
         }
         finally { WriteGate.Release(); }
