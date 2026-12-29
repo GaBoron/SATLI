@@ -9,8 +9,8 @@ namespace Satli_Gui.Services;
 
 public static class TranslationPetitionDialogService
 {
-    private static readonly Uri ContributionUri = new(
-        "https://github.com/GaBoron/steam-achievement-translation-library/issues/new?template=translation_contribution_zh.yml");
+    private static readonly Uri ContributionUri = GitHubIssueUriBuilder.Build(
+        [new("template", GitHubIssueUriBuilder.ContributionTemplate)]);
 
     public static async Task RunAsync(XamlRoot xamlRoot, GameItem? game = null)
     {
@@ -22,8 +22,9 @@ public static class TranslationPetitionDialogService
 
         try
         {
-            var input = await EditAsync(xamlRoot, game);
-            if (input is null)
+            await App.Logs.WriteAsync("信息", "翻译请愿", "开始准备翻译请愿。");
+            var petition = await EditAsync(xamlRoot, game);
+            if (petition is null)
             {
                 await App.Logs.WriteAsync(
                     "详细",
@@ -33,23 +34,26 @@ public static class TranslationPetitionDialogService
                 return;
             }
 
-            var workflow = new TranslationPetitionWorkflowService();
-            var normalized = workflow.NormalizeInput(input);
-            var output = PickDestination(normalized.AppId);
-            if (output is null
-                || !await App.ViewModel.Translations.ExportPetitionAsync(normalized.AppId, output))
+            var output = PickDestination(petition.AppId);
+            if (output is null)
             {
+                await App.Logs.WriteAsync("详细", "翻译请愿", "用户取消导出请愿 ZIP。", detailed: true);
+                return;
+            }
+            if (!await App.ViewModel.Translations.ExportPetitionAsync(petition.AppId, output))
+            {
+                await App.Logs.WriteAsync("警告", "翻译请愿", "未完成 ZIP 导出，已停止准备表单。");
                 return;
             }
 
-            var draft = workflow.Prepare(normalized, output);
-            await workflow.OpenAsync(draft);
+            var draft = await Task.Run(() => petition.Prepare(output));
+            await GitHubIssueLauncher.OpenAsync(
+                draft.IssueFormUri, "OpenTranslationPetitionFailed", draft.ZipPath);
             await App.Logs.WriteAsync("信息", "翻译请愿", "已导出请愿 ZIP，并打开预填的 GitHub 表单。");
             await App.Logs.WriteAsync(
                 "详细",
                 "翻译请愿",
-                $"请愿已准备。App ID={normalized.AppId}；游戏={normalized.GameName}；" +
-                $"目标语言={normalized.TargetLanguages}；文件={Path.GetFileName(draft.ZipPath)}。",
+                $"请愿已准备。App ID={petition.AppId}；文件={Path.GetFileName(draft.ZipPath)}。",
                 detailed: true);
             App.ViewModel.ShowInfo(
                 UiText.Get("TranslationPetitionDraftReady"),
@@ -58,15 +62,14 @@ public static class TranslationPetitionDialogService
         catch (Exception exception)
         {
             App.ViewModel.ShowInfo(UiText.Format("TranslationPetitionPreparationFailed", exception.Message), InfoBarSeverity.Error);
-            await App.Logs.WriteExceptionDetailsAsync("翻译请愿", exception);
+            await App.Logs.WriteAsync("错误", "翻译请愿", $"请愿准备或打开失败。异常类型={exception.GetType().Name}。");
         }
     }
 
-    private static async Task<TranslationPetitionInput?> EditAsync(
+    private static async Task<TranslationPetition?> EditAsync(
         XamlRoot xamlRoot,
         GameItem? game)
     {
-        var workflow = new TranslationPetitionWorkflowService();
         var gameName = new TextBox
         {
             Header = UiText.Get("GameName"),
@@ -140,11 +143,7 @@ public static class TranslationPetitionDialogService
         };
         dialog.Resources["ContentDialogMaxWidth"] = 660d;
 
-        TranslationPetitionInput ReadInput() => new(
-            gameName.Text,
-            appId.Text,
-            targetLanguages.Text,
-            notes.Text);
+        TranslationPetition? petition = null;
         void UpdateReady() => dialog.IsPrimaryButtonEnabled =
             !string.IsNullOrWhiteSpace(gameName.Text)
             && !string.IsNullOrWhiteSpace(appId.Text)
@@ -156,7 +155,8 @@ public static class TranslationPetitionDialogService
         {
             try
             {
-                workflow.NormalizeInput(ReadInput());
+                petition = new TranslationPetition(
+                    gameName.Text, appId.Text, targetLanguages.Text, notes.Text);
                 validation.Text = string.Empty;
             }
             catch (ArgumentException exception)
@@ -167,7 +167,7 @@ public static class TranslationPetitionDialogService
         };
         UpdateReady();
         return await dialog.ShowAsync() == ContentDialogResult.Primary
-            ? workflow.NormalizeInput(ReadInput())
+            ? petition
             : null;
     }
 

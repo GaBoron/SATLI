@@ -10,7 +10,6 @@ namespace Satli_Gui.Pages;
 public sealed partial class CloudGamesPage : Page
 {
     private readonly Dictionary<string, GitHubReportDraft> _reportDrafts = [];
-    private readonly GitHubReportWorkflowService _reports = new();
 
     public GameInventoryViewModel ViewModel { get; } = new(GameInventoryScope.Cloud);
 
@@ -84,8 +83,8 @@ public sealed partial class CloudGamesPage : Page
                 return;
             }
             _reportDrafts[game.AppId] = draft;
-            var issueFormUri = _reports.Prepare(draft);
-            await _reports.OpenAsync(issueFormUri);
+            var issueFormUri = GitHubReportWorkflowService.Prepare(draft);
+            await GitHubIssueLauncher.OpenAsync(issueFormUri, "GitHubReportDraftOpenFailed");
             await App.Logs.WriteAsync("信息", "GitHub 报告", "已打开预填的文件错误报告草稿。");
             await App.Logs.WriteAsync(
                 "详细",
@@ -99,7 +98,7 @@ public sealed partial class CloudGamesPage : Page
         catch (Exception exception)
         {
             App.ViewModel.ShowInfo(UiText.Format("GitHubReportFailed", exception.Message), InfoBarSeverity.Error);
-            await App.Logs.WriteExceptionDetailsAsync("GitHub 报告", exception);
+            await App.Logs.WriteAsync("错误", "GitHub 报告", $"报告准备或打开失败。异常类型={exception.GetType().Name}。");
         }
     }
 

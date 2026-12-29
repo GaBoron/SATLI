@@ -1,8 +1,6 @@
-using System.Diagnostics;
 using System.Security.Cryptography;
 using Satli.Core.Formats;
 using Satli_Gui.Models;
-using Windows.System;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Satli_Gui.Localization;
@@ -24,7 +22,7 @@ public sealed class ContributionWorkflowService
         {
             await App.Logs.WriteAsync("信息", "翻译投稿", "开始校验已导出的投稿附件。");
             var catalogGame = App.ViewModel.Translations.Games.FirstOrDefault(item => item.AppId == game.AppId) ?? game;
-            var draft = await PrepareAsync(catalogGame, result, sourceNotes);
+            var draft = await Task.Run(() => Prepare(catalogGame, result, sourceNotes));
             var attachmentType = Path.GetExtension(draft.AttachmentPath).Equals(".json", StringComparison.OrdinalIgnoreCase)
                 ? "JSON" : "ZIP";
             var dialog = new ContentDialog
@@ -38,7 +36,8 @@ public sealed class ContributionWorkflowService
             };
             if (await dialog.ShowAsync() == ContentDialogResult.Primary)
             {
-                await OpenAsync(draft);
+                await GitHubIssueLauncher.OpenAsync(
+                    draft.IssueFormUri, "SubmissionFormOpenFailed", draft.AttachmentPath);
                 await App.Logs.WriteAsync("信息", "翻译投稿", "已打开预填的 GitHub 投稿表单。");
             }
             else await App.Logs.WriteAsync("信息", "翻译投稿", "用户稍后投稿；已导出附件保留。");
@@ -54,10 +53,7 @@ public sealed class ContributionWorkflowService
         }
     }
 
-    public Task<ContributionDraft> PrepareAsync(GameItem game, SchemaEditResult result, string? sourceNotes = null) =>
-        Task.Run(() => Prepare(game, result, sourceNotes));
-
-    public ContributionDraft Prepare(GameItem game, SchemaEditResult result, string? sourceNotes = null)
+    private static ContributionDraft Prepare(GameItem game, SchemaEditResult result, string? sourceNotes)
     {
         if (string.IsNullOrWhiteSpace(result.Output))
         {
@@ -106,7 +102,7 @@ public sealed class ContributionWorkflowService
             : $"修正 {result.ChangedNames} 项成就名称和 {result.ChangedDescriptions} 项成就说明。";
         var template = isUpdate
             ? "translation_update_zh.yml"
-            : "translation_contribution_zh.yml";
+            : GitHubIssueUriBuilder.ContributionTemplate;
         var title = $"[{(isUpdate ? "翻译更新" : "翻译投稿")}] {game.GameName} ({game.AppId})";
         var fields = new Dictionary<string, string?>
         {
@@ -128,20 +124,9 @@ public sealed class ContributionWorkflowService
         }
         return new ContributionDraft(
             attachmentPath,
-            GitHubIssueFormUriBuilder.Build(template, title, fields),
+            GitHubIssueUriBuilder.BuildForm(template, title, fields),
             isUpdate,
             string.Join(", ", languages),
             summary);
-    }
-
-    public async Task OpenAsync(ContributionDraft draft)
-    {
-        if (!await Launcher.LaunchUriAsync(draft.IssueFormUri))
-        {
-            throw new InvalidOperationException(UiText.Get("SubmissionFormOpenFailed"));
-        }
-        var startInfo = new ProcessStartInfo("explorer.exe") { UseShellExecute = true };
-        startInfo.ArgumentList.Add($"/select,{draft.AttachmentPath}");
-        Process.Start(startInfo);
     }
 }

@@ -16,6 +16,9 @@
     <PackageReference Include="xunit.runner.visualstudio" Version="3.1.5" PrivateAssets="all" />
     <ProjectReference Include="../../src/Satli.Core/Satli.Core.csproj" />
     <!-- These workflows are source-linked so the tests can run without launching WinUI. -->
+    <Compile Include="../../src/Satli.Gui/Services/GitHubIssueUriBuilder.cs" Link="GitHubIssueUriBuilder.cs" />
+    <Compile Include="../../src/Satli.Gui/Services/TranslationPetition.cs" Link="TranslationPetition.cs" />
+    <Compile Include="../../src/Satli.Gui/Services/SchemaZipArchive.cs" Link="SchemaZipArchive.cs" />
     <Compile Include="../../src/Satli.Gui/Services/PrivacyPolicy.cs" Link="PrivacyPolicy.cs" />
     <Compile Include="../../src/Satli.Gui/Services/StartupPreferences.cs" Link="StartupPreferences.cs" />
     <EmbeddedResource Include="../../docs/PRIVACY.md" LogicalName="Satli.Privacy.zh-CN.md" />

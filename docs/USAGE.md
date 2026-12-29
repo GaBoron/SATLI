@@ -84,13 +84,13 @@ JSON 工程支持翻译与校对，完成后可导出独立 JSON 或发送给 li
 
 也可使用 [Steam Achievement Localizer Skill](https://github.com/GaBoron/steam-achievement-localizer-skill) 制作译本，再将其生成的文件导入 SATLI。
 
-### 请求或贡献翻译
+### 请求翻译、投稿与报告问题
 
-- **请求翻译：** 在云端查找不到译本时选择“未找到游戏？”，按提示填写语言、导出原始 schema ZIP，并在打开的 GitHub 表单中自行上传和提交。
-- **贡献翻译：** 导出独立 JSON 或标准 ZIP，通过翻译库提供的新投稿或更新入口提交。
-- **报告问题：** 在“云端”页选择游戏并点击“报告”，填写过期或不生效的情况，然后在浏览器中确认提交。
+- **请求翻译**　在“云端”页选择“未找到游戏？”，填写游戏名、App ID 和目标语言代码。多种语言可用逗号或分号分隔，例如 `schinese, tchinese`。按默认文件名保存原始 schema ZIP。
+- **贡献翻译**　导出独立 JSON 或标准 ZIP，核对投稿提示中的类型、语言和修改摘要。已有社区译本时，SATLI 会预填更新表单。选择稍后投稿也会保留导出的文件。
+- **报告问题**　在“云端”页选择游戏，点击“报告”，说明译本过期或不生效的情况。
 
-SATLI 只负责准备文件和打开表单，不会代替用户登录 GitHub、上传附件或提交 Issue。完整投稿条件见 [翻译库贡献指南](https://github.com/GaBoron/steam-achievement-translation-library/blob/main/docs/CONTRIBUTING.md)。
+打开表单时，GitHub 可能已收到预填的文字，请勿填写敏感信息。请愿和投稿会在资源管理器中选中附件，请自行上传到 GitHub，核对内容后提交 Issue。详见[翻译库贡献指南](https://github.com/GaBoron/steam-achievement-translation-library/blob/main/docs/CONTRIBUTING.md)。
 
 ## 更新与网络
 

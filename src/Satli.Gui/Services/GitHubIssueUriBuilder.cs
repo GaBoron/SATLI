@@ -5,7 +5,20 @@ public static class GitHubIssueUriBuilder
     private const string IssueBase =
         "https://github.com/GaBoron/steam-achievement-translation-library/issues/new";
 
-    public static Uri Build(IEnumerable<KeyValuePair<string, string?>> fields)
+    public const string ContributionTemplate = "translation_contribution_zh.yml";
+
+    public static Uri BuildForm(
+        string template,
+        string title,
+        IEnumerable<KeyValuePair<string, string?>> fields)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(template);
+        ArgumentException.ThrowIfNullOrWhiteSpace(title);
+
+        return Build([new("template", template), new("title", title), .. fields]);
+    }
+
+    public static Uri Build(KeyValuePair<string, string?>[] fields)
     {
         var query = string.Join(
             "&",

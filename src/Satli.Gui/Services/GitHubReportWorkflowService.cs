@@ -1,12 +1,11 @@
 using Satli_Gui.Models;
-using Windows.System;
 using Satli_Gui.Localization;
 
 namespace Satli_Gui.Services;
 
-public sealed class GitHubReportWorkflowService
+internal static class GitHubReportWorkflowService
 {
-    public Uri Prepare(GitHubReportDraft draft)
+    public static Uri Prepare(GitHubReportDraft draft)
     {
         Validate(draft);
         var normalized = draft with { GameName = SingleLine(draft.GameName) };
@@ -17,15 +16,7 @@ public sealed class GitHubReportWorkflowService
         ]);
     }
 
-    public async Task OpenAsync(Uri issueFormUri)
-    {
-        if (!await Launcher.LaunchUriAsync(issueFormUri))
-        {
-            throw new InvalidOperationException(UiText.Get("GitHubReportDraftOpenFailed"));
-        }
-    }
-
-    public static void Validate(GitHubReportDraft draft)
+    private static void Validate(GitHubReportDraft draft)
     {
         if (string.IsNullOrWhiteSpace(draft.GameName)
             || !draft.AppId.All(char.IsAsciiDigit)
