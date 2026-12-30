@@ -24,7 +24,18 @@ public sealed class TransactionManager
         SchemaVariant variant,
         string sourceKind = "catalog",
         string? gameName = null,
-        bool dryRun = false)
+        bool dryRun = false) =>
+        Install(appId, target, source, variant, sourceKind, gameName, dryRun, FileOperations.ReplaceStaged);
+
+    internal JsonObject Install(
+        string appId,
+        string target,
+        string source,
+        SchemaVariant variant,
+        string sourceKind,
+        string? gameName,
+        bool dryRun,
+        Action<string, string> replaceStaged)
     {
         if (sourceKind is not ("catalog" or "local-import"))
         {
@@ -48,7 +59,8 @@ public sealed class TransactionManager
         var stage = Path.Combine(Path.GetDirectoryName(target)!, $".{Path.GetFileName(target)}.{transactionId}.tmp");
         var previousExists = File.Exists(target);
         string? previousSha256 = null;
-        var replaced = false;
+        var recordPersisted = false;
+        var keepBackup = false;
         try
         {
             if (previousExists)
@@ -65,8 +77,6 @@ public sealed class TransactionManager
             Directory.CreateDirectory(Path.GetDirectoryName(target)!);
             FileOperations.CopyDurable(source, stage);
             CatalogRepository.VerifySchemaFile(stage, variant);
-            FileOperations.ReplaceStaged(stage, target);
-            replaced = true;
             var transaction = new JsonObject
             {
                 ["id"] = transactionId,
@@ -83,14 +93,41 @@ public sealed class TransactionManager
                 ["snapshot"] = previousExists ? Relative(snapshot) : null,
                 ["installed_snapshot"] = Relative(installedSnapshot),
             };
+            // Persist the recovery record before mutating target so any crash or failure
+            // during replacement leaves either the untouched original file or a valid record.
+            Store.AddTransaction(appId, transaction);
+            recordPersisted = true;
+            keepBackup = true;
             try
             {
-                Store.AddTransaction(appId, transaction);
+                replaceStaged(stage, target);
             }
-            catch (TransactionException exception)
+            catch (Exception exception) when (exception is SatliException
+                or IOException
+                or UnauthorizedAccessException)
             {
-                RollbackInstall(target, snapshot, previousExists, variant.Sha256);
-                throw new TransactionException($"写入状态失败，已回滚目标文件：{exception.Message}", exception);
+                if (TargetMatchesOriginal(target, previousExists, previousSha256))
+                {
+                    try
+                    {
+                        Store.RemoveTransaction(appId, transactionId);
+                        recordPersisted = false;
+                        keepBackup = false;
+                    }
+                    catch (TransactionException)
+                    {
+                        keepBackup = true;
+                    }
+                }
+                else
+                {
+                    keepBackup = true;
+                }
+                if (exception is SatliException)
+                {
+                    throw;
+                }
+                throw new TransactionException($"安装 {appId} 失败：{exception.Message}", exception);
             }
             return transaction;
         }
@@ -100,18 +137,14 @@ public sealed class TransactionManager
         }
         catch (Exception exception) when (exception is IOException or UnauthorizedAccessException)
         {
-            if (replaced)
-            {
-                RollbackInstall(target, snapshot, previousExists, variant.Sha256);
-            }
             throw new TransactionException($"安装 {appId} 失败：{exception.Message}", exception);
         }
         finally
         {
-            RecycleBin.FileIfExists(stage);
-            if (!replaced)
+            TryRecycleFile(stage);
+            if (!keepBackup && !recordPersisted)
             {
-                RecycleBin.DirectoryIfExists(backupDirectory);
+                TryRecycleDirectory(backupDirectory);
             }
         }
     }
@@ -293,27 +326,45 @@ public sealed class TransactionManager
         return candidate;
     }
 
-    private static void RollbackInstall(
-        string target,
-        string snapshot,
-        bool previousExists,
-        string installedHash)
+    private static bool TargetMatchesOriginal(string target, bool previousExists, string? previousSha256)
     {
-        if (previousExists)
+        try
         {
-            if (!File.Exists(snapshot))
+            if (!previousExists)
             {
-                throw new TransactionException($"回滚备份不存在：{snapshot}");
+                return !File.Exists(target);
             }
-            FileOperations.CopyDurable(snapshot, target);
+            return File.Exists(target)
+                && string.Equals(
+                    FileOperations.Sha256(target),
+                    previousSha256,
+                    StringComparison.OrdinalIgnoreCase);
         }
-        else if (File.Exists(target))
+        catch (Exception exception) when (exception is IOException or UnauthorizedAccessException)
         {
-            if (FileOperations.Sha256(target) != installedHash)
-            {
-                throw new TransactionException("目标文件已变化，不能安全移除");
-            }
-            FileOperations.RecycleFile(target);
+            return false;
+        }
+    }
+
+    private static void TryRecycleFile(string path)
+    {
+        try
+        {
+            RecycleBin.FileIfExists(path);
+        }
+        catch
+        {
+        }
+    }
+
+    private static void TryRecycleDirectory(string path)
+    {
+        try
+        {
+            RecycleBin.DirectoryIfExists(path);
+        }
+        catch
+        {
         }
     }
 

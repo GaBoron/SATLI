@@ -73,6 +73,36 @@ public sealed class StateStore
         Save(state);
     }
 
+    public void RemoveTransaction(string appId, string transactionId)
+    {
+        var state = Load();
+        var apps = state["apps"]!.AsObject();
+        if (apps[appId] is not JsonObject appObject
+            || appObject["transactions"] is not JsonArray transactions)
+        {
+            return;
+        }
+        var removed = false;
+        for (var index = transactions.Count - 1; index >= 0; index--)
+        {
+            if (transactions[index] is JsonObject item
+                && String(item, "id") == transactionId)
+            {
+                transactions.RemoveAt(index);
+                removed = true;
+            }
+        }
+        if (!removed)
+        {
+            return;
+        }
+        if (transactions.Count == 0)
+        {
+            apps.Remove(appId);
+        }
+        Save(state);
+    }
+
     public void MarkRestored(
         string appId,
         string transactionId,

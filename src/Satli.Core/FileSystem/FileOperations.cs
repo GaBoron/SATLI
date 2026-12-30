@@ -74,7 +74,13 @@ public static class FileOperations
         RecycleBin.FileIfExists(path);
     }
 
-    public static void ReplaceStaged(string stage, string target)
+    public static void ReplaceStaged(string stage, string target) =>
+        ReplaceStaged(stage, target, RecycleBin.FileIfExists);
+
+    internal static void ReplaceStaged(
+        string stage,
+        string target,
+        Action<string> cleanupBackup)
     {
         var targetExisted = File.Exists(target);
         var targetReadOnly = targetExisted && IsReadOnly(target);
@@ -97,7 +103,7 @@ public static class FileOperations
                 }
                 finally
                 {
-                    RecycleBin.FileIfExists(replacedBackup);
+                    TryCleanupTransientFile(replacedBackup, cleanupBackup);
                 }
             }
             else
@@ -120,6 +126,23 @@ public static class FileOperations
             throw new TransactionException(
                 $"替换目标文件失败（阶段=replace）：{stage} -> {target}：{exception.Message}",
                 exception);
+        }
+    }
+
+    private static void TryCleanupTransientFile(string path, Action<string> cleanup)
+    {
+        if (!File.Exists(path))
+        {
+            return;
+        }
+        try
+        {
+            cleanup(path);
+        }
+        catch
+        {
+            // Transient backup/temp cleanup is best-effort and must not fail a committed
+            // replacement or mask an earlier failure.
         }
     }
 
@@ -163,7 +186,7 @@ public static class FileOperations
         }
         finally
         {
-            RecycleBin.FileIfExists(temporary);
+            TryCleanupTransientFile(temporary, RecycleBin.FileIfExists);
         }
     }
 
@@ -198,7 +221,7 @@ public static class FileOperations
         }
         finally
         {
-            RecycleBin.FileIfExists(temporary);
+            TryCleanupTransientFile(temporary, RecycleBin.FileIfExists);
         }
     }
 }

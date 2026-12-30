@@ -16,4 +16,7 @@
     <DebugSymbols>false</DebugSymbols>
     <DebugType>None</DebugType>
   </PropertyGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="Satli.Core.Tests" />
+  </ItemGroup>
 </Project>
